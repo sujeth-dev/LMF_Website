@@ -15,6 +15,7 @@ export function PortalNav({ label, items }: { label: string; items: NavItem[] })
       if (on) nav.current!.scrollLeft = on.offsetLeft - nav.current!.offsetLeft - 16;
     };
     show();
+    document.fonts.ready.then(show); // Labels change width when the font arrives.
     addEventListener("resize", show);
     return () => removeEventListener("resize", show);
   }, [path]);

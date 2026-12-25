@@ -58,7 +58,7 @@ export async function check(page: Page) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => { scrollTo(100, 0); return scrollX; }), `sideways scroll at ${width} on ${page.url()}`).toBe(0);
     await expect(page.locator("h1")).toHaveCount(1);
-    const faults = await page.evaluate(() => {
+    const faults = () => page.evaluate(() => {
       const box = (e: Element) => e.getBoundingClientRect();
       const small = [...document.querySelectorAll("input[type=checkbox]")].filter((e) => box(e).width < 20 || box(e).height < 20).map(() => "small tick box");
       const cut = [...document.querySelectorAll("h1,h2,p,a,button,input,select,label,.st,.kv b")]
@@ -69,7 +69,7 @@ export async function check(page: Page) {
       const lost = nav ? [...nav.querySelectorAll("a")].filter((a) => a.scrollWidth > a.clientWidth + 1 || (a.ariaCurrent && (box(a).left < box(nav).left - 1 || box(a).left + 60 > box(nav).right))).map((a) => `menu: ${a.textContent}`) : [];
       return [...small, ...cut, ...lost];
     });
-    expect(faults, `${page.url()} at ${width}`).toEqual([]);
+    await expect.poll(faults, { message: `${page.url()} at ${width}`, timeout: 3000 }).toEqual([]);
     if (/\/(member|trainer|admin)/.test(page.url())) await expect(page.getByRole("button", { name: "Log out" })).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
     expect(violations.map((v) => `${page.url()} ${width} ${v.id}: ${v.nodes.map((n) => n.target + " " + (n.any[0]?.message ?? "")).join(" | ")}`)).toEqual([]);
