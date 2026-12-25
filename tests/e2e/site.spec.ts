@@ -191,3 +191,13 @@ test("search engines get the same facts the pages show, and previews stay unlist
   expect(await (await request.get("/sitemap.xml")).text()).not.toContain("<loc>");
   expect(await (await request.get("/robots.txt")).text()).not.toContain("Sitemap");
 });
+
+test("everyone can find the login from the home page, on any screen", async ({ page }) => {
+  for (const width of [1440, 1000, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await expect(page.locator("footer").getByRole("link", { name: "Trainer and staff login" })).toHaveAttribute("href", "/login");
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Log in" }).click();
+    await expect(page.getByText("One login for members, trainers and LMF staff.")).toBeVisible();
+  }
+});

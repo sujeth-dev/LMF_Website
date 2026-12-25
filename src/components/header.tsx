@@ -12,7 +12,7 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function Header({ hours }: { hours: { opens: string; closes: string } | null }) {
+export function Header({ hours, login }: { hours: { opens: string; closes: string } | null; login: boolean }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   return (
@@ -34,7 +34,7 @@ export function Header({ hours }: { hours: { opens: string; closes: string } | n
             );
           })}
         </ul>
-        <div className="nr">{hours && <OpenNow {...hours} />}</div>
+        <div className="nr">{hours && <OpenNow {...hours} />}{login && <Link className="pill sm" href="/login">Log in</Link>}</div>
         <button
           className="menu"
           type="button"

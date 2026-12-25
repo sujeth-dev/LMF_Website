@@ -96,7 +96,8 @@ export function CheckoutForm({ planSlug, linkId, isMember, initial, waiver, term
       </div>
       <div className="fld">
         <div className="check">
-          <input type="checkbox" id={`${uid}-accept`} name="accept" value="yes" {...err("accept").props} />
+          {/* The form is redrawn after each reply, which would wipe a tick made while waiting. */}
+          <input type="checkbox" id={`${uid}-accept`} name="accept" value="yes" disabled={pending} {...err("accept").props} />
           <span><label htmlFor={`${uid}-accept`}>{waiver.label}</label>{" "}<a href="/terms" target="_blank" rel="noopener">Read the Terms &amp; Conditions</a></span>
         </div>
         {err("accept").node}

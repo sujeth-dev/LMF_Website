@@ -4,6 +4,8 @@ Newest first.
 
 ## 25 Dec 2026: Phase 5, Razorpay and search
 
+- "Log in" button in the header on every screen, "Trainer and staff login" in the footer, and a login page that says who it is for.
+- Fixed: a waiver tick made while a discount code was being checked was lost.
 - Razorpay behind the existing checkout: orders, payment window, signed return, webhooks and full refunds. Off until keys are added; previews keep the pretend payments.
 - Migration `razorpay` applied to the `LMF` staging project.
 - Titles, canonical links, share picture, sitemap, structured data and caching. Nothing is listed by search engines until launch.

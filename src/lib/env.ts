@@ -17,3 +17,6 @@ export const siteUrl = (env: Env = process.env) =>
 
 /** Search engines may list only the full site in production: never previews or the landing page. */
 export const isIndexable = (env: Env = process.env) => isProduction(env) && siteMode(env) === "full";
+
+/** Whether logging in can work here, so that no link leads to a closed door. */
+export const loginOpen = (env: Env = process.env) => Boolean(env.SUPABASE_URL && env.SUPABASE_SECRET_KEY);

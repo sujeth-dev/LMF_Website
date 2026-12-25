@@ -49,7 +49,7 @@ export function LoginForm({ notice }: { notice?: string }) {
   return (
     <form action={action} className="lbox" style={{ minHeight: 0, padding: 0 }} noValidate>
       <div className="lsteps" aria-hidden="true"><i className="on" /><i /></div>
-      <div><h1>Log in.</h1><p style={{ marginTop: 8 }}>Use the same email or number you gave when you paid.</p></div>
+      <div><h1>Log in.</h1><p style={{ marginTop: 8 }}>One login for members, trainers and LMF staff. It opens your own portal.</p></div>
       {notice && <p className="err" role="alert">{notice}</p>}
       {/* A plain link: the visit goes to Google and must not be prefetched. */}
       <a className="pill block google" href="/auth/google"><GoogleIcon />Continue with Google</a>
@@ -58,6 +58,7 @@ export function LoginForm({ notice }: { notice?: string }) {
         <label htmlFor="phone">Mobile number</label>
         <input className="inp" id="phone" name="phone" type="tel" autoComplete="tel" placeholder="98765 43210" key={state.phone} defaultValue={state.phone} aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "login-error" : undefined} />
       </div>
+      <p className="small" style={{ textAlign: "left" }}><b>Members:</b> use the email or number you gave when you paid.<br /><b>Trainers and staff:</b> use the one LMF added for you.</p>
       {message}
       <div className="lact"><button className="pill red block" name="intent" value="send" disabled={pending}>Send code</button></div>
     </form>
