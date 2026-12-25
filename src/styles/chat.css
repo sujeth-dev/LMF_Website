@@ -25,3 +25,8 @@
 @media(max-width:520px){
   .chatbox{right:0;left:0;bottom:0;width:100%;height:min(86dvh,680px);border-radius:var(--r) var(--r) 0 0;padding-bottom:env(safe-area-inset-bottom)}
 }
+/* On phones the button is the icon alone, so it covers less of the page. */
+@media(max-width:760px){
+  .chatbtn{width:52px;padding:0;justify-content:center}
+  .chatbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}

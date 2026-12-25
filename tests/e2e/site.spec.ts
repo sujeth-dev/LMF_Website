@@ -201,3 +201,12 @@ test("everyone can find the login from the home page, on any screen", async ({ p
     await expect(page.getByText("One login for members, trainers and LMF staff.")).toBeVisible();
   }
 });
+
+test("the numbers under the headline show before the first scroll", async ({ page }) => {
+  for (const [width, height] of [[1920, 950], [1366, 650], [1280, 600], [390, 664], [360, 640]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const stats = (await page.getByRole("group", { name: "LMF in numbers" }).boundingBox())!;
+    expect(stats.y + stats.height, `${width}x${height}`).toBeLessThanOrEqual(height);
+  }
+});

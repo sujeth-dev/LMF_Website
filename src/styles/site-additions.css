@@ -95,3 +95,23 @@ html{overflow-x:clip}
   nav[aria-label=Main] .wrap{grid-template-columns:minmax(0,1fr) auto auto;gap:12px}
   nav[aria-label=Main] .nr{display:flex}
 }
+
+/* Home: a smaller headline, sized by the screen's height too, so the numbers show before the first scroll. */
+@media(min-width:761px){
+  .hero .wrap{padding-top:clamp(36px,7svh,88px)}
+  .hero h1{font-size:clamp(54px,min(7vw,12.5svh),108px)}
+  .hero .under{margin-top:clamp(18px,3svh,36px)}
+  .hero .stats{margin-top:clamp(24px,5svh,64px)}
+  .hero .stat{padding-block:clamp(16px,3svh,26px) clamp(28px,5svh,40px)}
+}
+@media(max-width:760px){
+  .hero .round{width:92px;top:16px}
+  .hero .wrap{padding-top:44px}
+  .hero h1{font-size:min(48px,11vw)}
+  .hero .under{margin-top:18px;gap:18px}
+  .hero .stats{margin-top:24px}
+  .hero .stat{padding-block:12px}
+  .hero .stat:nth-child(n+3){padding-bottom:26px}
+  .hero .stat b{font-size:28px}
+  .hero .stat span{margin-top:4px}
+}

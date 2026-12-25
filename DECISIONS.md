@@ -61,6 +61,7 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D53 | Only a full refund marks a payment as refunded; a partial one made in Razorpay's dashboard is logged | The site offers full refunds only |
 | D54 | Public pages may be listed only when production runs with `SITE_MODE=full`; `SITE_URL` sets the address in links and the sitemap | Launch is one switch |
 | D55 | One "Log in" button in the header for members, trainers and staff | Owner's request; v5 had none. The account decides which portal opens, so nobody can pick the wrong door |
+| D56 | The home headline is smaller than v5 and also sized by screen height; on phones the chat button is an icon | Owner's request: the numbers must show before the first scroll |
 
 ## Assumptions to confirm
 
