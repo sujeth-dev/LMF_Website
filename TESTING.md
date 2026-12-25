@@ -11,8 +11,8 @@ Status: ✅ passed · ❌ failed · ⬜ not run. Record only checks that were ac
 | L1 | Renders at 360, 768, 844 (landscape) and 1440 px with no sideways scroll | ✅ Chromium | 25 Dec 2026 |
 | L2 | No failed requests or console errors | ✅ Chromium, local server | 25 Dec 2026 |
 | L3 | Official logo, brand fonts and colours display | ✅ by eye, 360 and 1440 px | 25 Dec 2026 |
-| L4 | Live Vercel URL loads over HTTPS | ⬜ deployed; URL not yet opened | |
-| L5 | Planning files are not served on the live URL | ⬜ URL needed | |
+| L4 | Live Vercel URL loads over HTTPS, no errors at 390 and 1440 px | ✅ Chromium | 25 Dec 2026, `7d3767c` |
+| L5 | Planning files, site pages and private paths all return to the landing page | ✅ | 25 Dec 2026, `7d3767c` |
 | L6 | Safari, Firefox and a real phone | ⬜ | |
 
 ### Brand assets
@@ -23,7 +23,7 @@ Status: ✅ passed · ❌ failed · ⬜ not run. Record only checks that were ac
 | B2 | v5's 20 inner pages with the extracted styles match the design at 1440 and 390 px | ✅ no pixel differs by more than 10 of 255 | 25 Dec 2026 |
 | B3 | Landing page after the move: L1 and L2 repeated at 360, 768, 844 and 1440 px | ✅ Chromium | 25 Dec 2026 |
 | B4 | Vercel's build output holds only `index.html`, `brand/` and `images/` | ✅ `vercel build`, run locally | 25 Dec 2026 |
-| B5 | Same on the live URL | ⬜ URL needed | |
+| B5 | Same on the live URL | ✅ replaced by L5 now that the app serves the site | 25 Dec 2026 |
 
 ### Phase 1: public website
 

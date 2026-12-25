@@ -86,7 +86,7 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 **Hosted checks still to do**
 
 - [ ] Add the Supabase values to Vercel, then open the preview and send one test enquiry
-- [ ] After merging, confirm production still shows the landing page
+- [x] After merging, confirm production still shows the landing page
 
 **Acceptance criteria**
 
