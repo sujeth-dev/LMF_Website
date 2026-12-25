@@ -35,6 +35,7 @@ Newest first.
 
 | Date | Commit | Environment | URL | Result |
 |---|---|---|---|---|
+| 25 Dec 2026 | `7d3767c` | Vercel, from `main` | https://lmfwebsite.vercel.app (from the GitHub repo page) | Vercel and GitHub Actions report success; page not opened |
 | 25 Dec 2026 | `ad18537` | Vercel, branch preview | Not recorded yet | Vercel and GitHub Actions report success; page not opened |
 | 25 Dec 2026 | `6533db9` | Vercel, from `main` | Not recorded yet | Vercel reports success; page not opened |
 | 25 Dec 2026 | `26d0e7b` | Vercel, from `main` | Not recorded yet | Vercel reports success; page not opened |

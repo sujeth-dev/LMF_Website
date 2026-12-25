@@ -7,7 +7,7 @@
 | Phase | Status |
 |---|---|
 | Landing page | Merged to `main`; Vercel reports the deployment succeeded; live URL not yet opened and checked |
-| 1. Foundation and public website | Built and tested locally; not merged; not yet checked on a hosted preview |
+| 1. Foundation and public website | Merged to `main`; tested locally and in CI; hosted site not yet opened and checked |
 | 2. Authentication, dummy payments, onboarding | Not started |
 | 3. Portals | Not started |
 | 4. AI chat | Not started |
@@ -27,7 +27,7 @@
 
 | Blocker | Who | Holds up |
 |---|---|---|
-| Live URL not recorded or checked | Owner to share the URL | Closing the landing page milestone |
+| Live URL (https://lmfwebsite.vercel.app) not opened and checked | Owner | Closing the landing page milestone |
 | `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `LEAD_HASH_SECRET` in Vercel | Owner | Hosted previews use built-in placeholder content and cannot save enquiries until then |
 | Google Maps Embed API key | Owner | Embedded maps; directions links work without it |
 | Supabase project is in Frankfurt | Owner to decide | Mumbai is closer to visitors; easiest to change before real data exists |
