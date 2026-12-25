@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 25 Dec 2026: merged to `main`
+
+- Landing page and planning documents merged with the owner's approval.
+
 ## 25 Dec 2026: planning documents
 
 - Added the six-phase plan and tracking files; stored the requirements unchanged.

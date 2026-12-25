@@ -2,7 +2,7 @@
 
 **Updated:** 25 Dec 2026
 **Current:** preliminary milestone. Phase 1 not started; waiting for the go-ahead.
-**Branch:** `claude/nifty-brahmagupta-iqhi8a`
+**Branch:** work on `claude/nifty-brahmagupta-iqhi8a`; merged to `main` on 25 Dec 2026
 
 | Phase | Status |
 |---|---|
@@ -25,7 +25,6 @@
 | Blocker | Who | Holds up |
 |---|---|---|
 | No Vercel project linked to the repo | Owner | Live landing page, all previews |
-| Work is on a branch; `main` has only the README | Owner to approve merge | Production deployment |
 | Go-ahead for Phase 1 | Owner | Everything after this |
 | Supabase staging project and keys | Owner | Live data in Phase 1; schema work can start on local Postgres |
 | Build environment cannot reach Supabase, Vercel or Razorpay hosts | Owner, environment network settings | Checking hosted services from agent sessions |
