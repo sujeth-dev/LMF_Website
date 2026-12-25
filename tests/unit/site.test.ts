@@ -30,7 +30,7 @@ describe("enquiry checks", () => {
     ["bad email", { email: "x@" }, "email"],
     ["long message", { message: "x".repeat(1001) }, "message"],
     ["unknown program", { program_slug: "made-up" }, "program_slug"],
-    ["unknown source", { source: "chat" }, "source"],
+    ["unknown source", { source: "lapsed" }, "source"],
   ])("rejects %s", (_, change, field) => {
     const r = leadSchema.safeParse({ ...lead, ...change });
     expect(r.error?.issues.map((i) => i.path[0])).toEqual([field]);

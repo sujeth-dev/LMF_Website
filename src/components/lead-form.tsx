@@ -6,7 +6,7 @@ import { submitLead } from "@/lib/lead-action";
 import type { LeadField, LeadState } from "@/lib/leads";
 
 type Props = {
-  variant: "visit" | "enquiry" | "coach";
+  variant: "visit" | "enquiry" | "coach" | "chat";
   branches: { slug: string; name: string }[];
   phone?: { href: string; label: string };
 };
@@ -14,6 +14,7 @@ type Props = {
 const copy = {
   visit: { title: "Book a visit", button: "Request a visit", consent: "LMF can call or WhatsApp me about this visit.", done: "Visit requested." },
   enquiry: { title: "Send an enquiry", button: "Send enquiry", consent: "LMF can call or WhatsApp me about this enquiry.", done: "Enquiry sent." },
+  chat: { title: "Send an enquiry", button: "Send enquiry", consent: "LMF can call or WhatsApp me about this enquiry.", done: "Enquiry sent." },
   coach: { title: "Talk to a coach first", button: "Request a call", consent: "LMF can call or WhatsApp me about online coaching.", done: "Request sent." },
 };
 const visitGoals = ["Build strength", "Lose fat", "Build muscle", "Get fit for a sport"];
@@ -27,6 +28,7 @@ export function LeadForm({ variant, branches, phone }: Props) {
   const form = useRef<HTMLFormElement>(null);
   const requestId = useRef<HTMLInputElement>(null);
   const t = copy[variant];
+  const general = variant === "enquiry" || variant === "chat";
 
   // One id per form opened, so a double click or a retry saves a single lead.
   useEffect(() => {
@@ -76,8 +78,8 @@ export function LeadForm({ variant, branches, phone }: Props) {
     <form className="formcard card" action={action} ref={form} noValidate key={`${asked}-${JSON.stringify(v)}`}>
       <h3>{t.title}</h3>
       <input type="hidden" name="request_id" ref={requestId} defaultValue={v.request_id ?? ""} />
-      <input type="hidden" name="source" value={variant === "coach" ? "coach_first" : "form"} />
-      {variant !== "enquiry" && <input type="hidden" name="interest" value={variant === "visit" ? "gym" : "online"} />}
+      <input type="hidden" name="source" value={variant === "coach" ? "coach_first" : variant === "chat" ? "chat" : "form"} />
+      {!general && <input type="hidden" name="interest" value={variant === "visit" ? "gym" : "online"} />}
       <div className="hp" aria-hidden="true">
         <label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
       </div>
@@ -100,7 +102,7 @@ export function LeadForm({ variant, branches, phone }: Props) {
           {error("email")}
         </div>
       )}
-      {variant === "enquiry" && choice("interest", "I am interested in", [{ value: "gym", label: "Gym training" }, { value: "online", label: "Online coaching" }])}
+      {general && choice("interest", "I am interested in", [{ value: "gym", label: "Gym training" }, { value: "online", label: "Online coaching" }])}
       {variant === "visit" && branches.length > 1 && choice("branch_slug", "Branch", branches.map((b) => ({ value: b.slug, label: b.name })))}
       {variant === "visit" && (
         <div className="fld">
@@ -119,8 +121,8 @@ export function LeadForm({ variant, branches, phone }: Props) {
           </select>
         </div>
       )}
-      {variant !== "enquiry" && choice("preferred_time", variant === "visit" ? "Best time to visit" : "Best time to call", plain(["Morning", "Afternoon", "Evening"]))}
-      {variant === "enquiry" && (
+      {!general && choice("preferred_time", variant === "visit" ? "Best time to visit" : "Best time to call", plain(["Morning", "Afternoon", "Evening"]))}
+      {general && (
         <div className="fld">
           <label htmlFor={`${uid}-message`}>Your question (optional)</label>
           <textarea className="inp" {...bind("message")} maxLength={1000} />

@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 // Default: the full site as a preview shows it.
 // VERCEL_ENV=production: the same code built as production, in both site modes.
 const production = process.env.VERCEL_ENV === "production";
+// CHAT_AI_KEY: the launch question set, with the real AI.
+const chat = Boolean(process.env.CHAT_AI_KEY);
 // Separate ports, so both runs can go at the same time from two checkouts.
 const [port, backend] = production ? [3200, 54400] : [3100, 54399];
 const site = `http://localhost:${port}`;
@@ -16,8 +18,8 @@ const env = {
 };
 
 export default defineConfig({
-  testDir: "tests/e2e",
-  testMatch: production ? "production.spec.ts" : /(site|portal|roles)\.spec\.ts/,
+  testDir: chat ? "tests/chat" : "tests/e2e",
+  testMatch: chat ? "questions.spec.ts" : production ? "production.spec.ts" : /(site|portal|roles|chat)\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: "list",

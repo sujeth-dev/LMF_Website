@@ -16,7 +16,7 @@ const optional = (max: number) =>
 
 export const leadSchema = z.object({
   request_id: z.uuid().optional().or(z.literal("").transform(() => undefined)),
-  source: z.enum(["form", "coach_first"]),
+  source: z.enum(["form", "coach_first", "chat"]),
   name: z.string({ error: "Enter your name." }).trim().min(2, "Enter your name.").max(80, "Please shorten your name."),
   phone: z.string({ error: "Enter a mobile number." }).transform((v, ctx) => {
     const phone = normalisePhone(v);

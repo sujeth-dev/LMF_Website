@@ -53,14 +53,27 @@ export const plans: Plan[] = [
   ),
 ];
 
+const answers = (section: string, first: number, list: [string, string][]): Faq[] =>
+  list.map(([question, answer], i) => ({ id: id(4, first + i), section, question, answer, sort: first + i, is_placeholder: true }));
+
 export const faqs: Faq[] = [
-  ["How does online coaching work?", "You answer a short intake, your coach builds your plan, and you train on your own schedule. Your coach reviews your progress and updates the plan."],
-  ["Do I need a gym?", "No. Plans can be written for home, a gym or both. Tell us what equipment you have."],
-  ["How do check-ins happen?", "Through the member portal and WhatsApp, on a schedule you agree with your coach."],
-  ["Can I switch programs later?", "Yes. Talk to your coach and they move you to the program that fits."],
-].map(([question, answer], i) => ({
-  id: id(4, i + 1), section: "online", question, answer, sort: i + 1, is_placeholder: true,
-}));
+  ...answers("online", 1, [
+    ["How does online coaching work?", "You answer a short intake, your coach builds your plan, and you train on your own schedule. Your coach reviews your progress and updates the plan."],
+    ["Do I need a gym?", "No. Plans can be written for home, a gym or both. Tell us what equipment you have."],
+    ["How do check-ins happen?", "Through the member portal and WhatsApp, on a schedule you agree with your coach."],
+    ["Can I switch programs later?", "Yes. Talk to your coach and they move you to the program that fits."],
+  ]),
+  // Answered by the chat only. They describe how this website works; LMF still has to approve the wording.
+  ...answers("chat", 11, [
+    ["How do I join online coaching?", "Choose a program and length on the Plans page, enter your details, read and accept the health waiver, and pay."],
+    ["What happens after I pay?", "Log in with the same email or mobile number you paid with and fill in your profile. LMF then assigns your trainer, who writes your plan."],
+    ["How do I join the gym?", "Book a visit or send an enquiry on this website, and LMF contacts you."],
+    ["I'm a beginner, can I join?", "Yes. You tell us your training experience when you set up your profile, and your coach plans around it."],
+    ["Is there an age limit?", "Online coaching is for people aged 18 and over."],
+    ["How do I renew?", "Open Membership in the member portal and press Renew. The new plan starts the day after your current one ends."],
+    ["I paid but it shows pending.", "The Membership page shows the latest status. If money has left your account, please contact LMF before paying again."],
+  ]),
+];
 
 const coach = (n: number, branch: number, rest: Partial<Trainer>): Trainer => ({
   id: id(5, n), slug: `trainer-${n}`, display_name: "[Trainer name]",

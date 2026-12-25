@@ -1,0 +1,3 @@
+# The chat function checks the website's server key itself.
+[functions.chat]
+verify_jwt = false

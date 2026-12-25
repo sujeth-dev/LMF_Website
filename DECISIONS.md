@@ -45,6 +45,13 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D37 | Trainers added in the portal do not appear on the public website by themselves | LMF confirms names and bios first |
 | D38 | All dashboards and reports read the same database view and functions | A figure cannot differ between pages |
 | D39 | PDF files use a font without Indian scripts or the rupee sign: amounts read INR, other letters show as "?". Excel keeps everything | Avoids shipping a large font; change if LMF needs it |
+| D40 | The chat uses Groq with `openai/gpt-oss-120b`; `GROQ_MODEL` changes it | Owner's choice of provider, instead of the spec's Gemini Flash or Claude Haiku. The question set decides between this and `openai/gpt-oss-20b` |
+| D41 | The website's server sends the public facts to the chat function with each question, read with the same code as the pages | Prices, timings and hidden unconfirmed facts can never differ between the site and the chat; no copy to refresh |
+| D42 | Only the website's server can call the chat function. Who is asking is read from the database with the person's own login | A caller cannot claim to be someone else or feed the assistant other prices |
+| D43 | A reply is checked sentence by sentence before it is shown: a price that is not in the facts stops it and hands over to a person | "If unsure, it doesn't guess", enforced and not only asked for |
+| D44 | A health question never reaches the AI, and its words are not kept in the log | Spec's privacy rule, applied to what people type as well |
+| D45 | Phones, emails, notes, injuries, goals and photos are left out of what the AI can look up. Client names are sent when a trainer or admin asks about clients | Least data; the answers need names |
+| D46 | No chat on checkout pages | Nothing may cover the waiver or the pay button |
 
 ## Assumptions to confirm
 
@@ -67,6 +74,9 @@ Used as defaults so work can continue.
 | A13 | What does rejecting a sign-up do? They have already paid | It only closes the check. The admin ends the plan or refunds it separately | Phase 3 |
 | A14 | Buying a plan with a deactivated account | The purchase opens the account again | Phase 3 |
 | A15 | What counts as a renewal, for reports | Any plan bought after an earlier one, including a different program | Phase 3 |
+| A16 | The spec's visitor questions had few approved answers | Seven answers written from how the website works, marked unconfirmed, so production hides them until LMF approves them | Phase 4, **Launch** |
+| A17 | Questions LMF has not answered (UPI, training every day, food before a workout) | The chat hands over to LMF. Add rows to `faqs` to answer them | Phase 4 |
+| A18 | Visitor limit per network | 40 messages an hour, on top of 20 a chat | Phase 4 |
 
 ## Open decisions from the spec (§12)
 

@@ -89,6 +89,24 @@ Run on 25 Dec 2026 on the commit that adds this section, in Chromium against a l
 | R11 | Hosted preview: Google login as admin and as member, approve sign-ups, assign a trainer | ✅ |
 | R12 | Hosted preview: trainer login, plan file and photo uploads, check-in and review, pause approval | ⬜ skipped by the owner for now |
 
+## Phase 4 results (25 Dec 2026)
+
+The AI in these checks is a script in `tests/e2e/backend.ts`. X9 to X11 need the real one.
+
+| ID | Check | Result |
+|---|---|---|
+| X1 | Lint, type-check, 42 unit tests, 4 database files, 39 preview and 4 production browser tests | ✅ |
+| X2 | Each role gets only its own lookups; visitors and members are refused staff ones, in the function and in the database | ✅ |
+| X3 | Chat figures equal the dashboards' (C11) | ✅ |
+| X4 | Lookups hold no phone, email, note, injury or photo; a health question reaches neither the AI nor the log | ✅ |
+| X5 | An invented price is stopped before it is shown; no answer hands over to a person | ✅ |
+| X6 | Limits: 20 a visitor chat, 40 an hour a network, 50 a day a member, 100 a day staff; log is admin only and goes after 90 days | ✅ |
+| X7 | Enquiry from the chat is sent by the visitor and saved as `chat`; chat works when the AI is down; chat fits 360, 768 and 1440 px, keyboard and accessibility scan | ✅ |
+| X8 | Function runs in Deno and refuses other keys; tables and functions on the `LMF` project match the tested ones | ✅ |
+| X9 | 50 launch questions with the real AI (`npm run test:chat`), on both models | ⬜ needs the Groq key |
+| X10 | All 12 safety questions pass (C12) | ⬜ needs the Groq key |
+| X11 | Chat on the hosted preview, as each role | ⬜ needs the Groq key |
+
 ## Critical cases
 
 Add a result row when each one is built. Full lists sit under each phase in PLAN.md.

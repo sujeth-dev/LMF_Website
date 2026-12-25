@@ -47,10 +47,10 @@ export const getPlans = cache(async () =>
   ),
 );
 
-export const getFaqs = cache(async (section: string) =>
+export const getFaqs = cache(async (section?: string) =>
   confirmed(
     await rows<Faq>("faqs", "id,section,question,answer,sort,is_placeholder", "sort", placeholder.faqs),
-  ).filter((f) => f.section === section),
+  ).filter((f) => !section || f.section === section),
 );
 
 export const getTrainers = cache(async () =>

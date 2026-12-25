@@ -1,9 +1,11 @@
 // Stands in for the parts of Supabase the site uses: the data API on a real
 // Postgres with the real migrations and roles, and a small copy of its login
-// service where the code is always 123456. Tests only.
+// service where the code is always 123456. The chat function is the real one, with
+// a scripted AI behind it. Tests only.
 import { createHmac, randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage } from "node:http";
 import pg from "pg";
+import { handle } from "../../supabase/functions/chat/handler.ts";
 
 const socket = process.env.DATABASE_URL!.match(/host=([^&]+)/)?.[1];
 const db = new pg.Pool(socket ? { host: socket, user: "postgres", database: "postgres" } : { connectionString: process.env.DATABASE_URL });
@@ -30,7 +32,8 @@ const readToken = (req: IncomingMessage): Claims | null => {
 /** Runs as the visitor, the signed-in person or the server, like the real API. */
 async function as(req: IncomingMessage, sql: string, values: unknown[]) {
   const claims = readToken(req);
-  const role = req.headers.authorization === "Bearer test-secret" ? "service_role" : claims ? "authenticated" : "anon";
+  const server = req.headers.authorization === "Bearer test-secret" || (!req.headers.authorization && req.headers.apikey === "test-secret");
+  const role = server ? "service_role" : claims ? "authenticated" : "anon";
   const client = await db.connect();
   try {
     await client.query(`begin; set local role ${role}`);
@@ -165,6 +168,35 @@ async function google(url: URL) {
   return { location: `${back}?code=${code}` };
 }
 
+/** The AI's part: a few scripted answers in Groq's format. Keeps what it was sent, so tests can check it. */
+const aiSaw: string[] = [];
+function ai(body: string): { status?: number; chunks: object[] } {
+  aiSaw.push(body);
+  const { messages, tools } = JSON.parse(body) as { messages: { role: string; content: string }[]; tools?: { function: { name: string } }[] };
+  const last = messages.at(-1)!;
+  const q = messages.filter((m) => m.role === "user").at(-1)!.content;
+  const text = (t: string) => ({ chunks: (t.match(/.{1,7}/gs) ?? []).map((content) => ({ choices: [{ delta: { content } }] })) });
+  const call = (name: string, args: object) => {
+    const raw = JSON.stringify(args);
+    return { chunks: [{ choices: [{ delta: { reasoning: "thinking" } }] }, { choices: [{ delta: { tool_calls: [{ index: 0, id: "c1", function: { name, arguments: raw.slice(0, 3) } }] } }] }, { choices: [{ delta: { tool_calls: [{ index: 0, function: { arguments: raw.slice(3) } }] } }] }] };
+  };
+  if (last.role === "tool") {
+    const r = JSON.parse(last.content);
+    if (r.error) return text("HANDOFF");
+    if (r.ask_which) return text(`Which one do you mean: ${r.ask_which.map((m: { name: string }) => m.name).join(" or ")}?`);
+    if ("days_left" in r) return text(`You have ${r.days_left} days left. Your trainer is ${r.trainer}.`);
+    if ("active" in r) return text(`You have ${r.active} active clients.`);
+    return text("HANDOFF");
+  }
+  if (/down/i.test(q)) return { status: 500, chunks: [] };
+  if (/fat loss/i.test(q)) return text("**Lean Fit** is made for that. 3 months is ₹3,333.");
+  if (/discount/i.test(q)) return text("Good news. You can have it for ₹999 today.");
+  if (/days left/i.test(q)) return call("chat_my_plan", {});
+  if (/summary/i.test(q)) return call("chat_summary", {});
+  if (/how is (\w+)/i.test(q)) return call("chat_client", { p_name: /how is (\w+)/i.exec(q)![1] });
+  return text(tools ? "HANDOFF" : "HANDOFF.");
+}
+
 createServer(async (req, res) => {
   const url = new URL(req.url!, "http://x");
   const chunks: Buffer[] = [];
@@ -174,7 +206,18 @@ createServer(async (req, res) => {
   try {
     let result: unknown;
     if (url.pathname === "/health") result = "ok";
-    else if (url.pathname === "/owner-sql") result = (await db.query(body)).rows ?? [];
+    else if (url.pathname === "/ai-saw") result = aiSaw;
+    else if (url.pathname === "/ai") {
+      const { status, chunks } = ai(body);
+      return void res.writeHead(status ?? 200, { "content-type": "text/event-stream" }).end([...chunks.map((c) => JSON.stringify(c)), "[DONE]"].map((c) => `data: ${c}\n\n`).join(""));
+    } else if (url.pathname === "/functions/v1/chat") {
+      const self = `http://127.0.0.1:${process.env.BACKEND_PORT ?? 54399}`;
+      const reply = await handle(new Request(`${self}${url.pathname}`, { method: "POST", headers: { apikey: String(req.headers.apikey) }, body }),
+        { url: self, publishableKey: "test-only", secretKeys: ["test-secret"], ...(process.env.CHAT_AI_KEY ? { aiKey: process.env.CHAT_AI_KEY, aiModel: process.env.GROQ_MODEL } : { aiKey: "test", aiUrl: `${self}/ai` }) });
+      res.writeHead(reply.status, { "content-type": "application/x-ndjson" });
+      for await (const part of reply.body!) res.write(part);
+      return void res.end();
+    } else if (url.pathname === "/owner-sql") result = (await db.query(body)).rows ?? [];
     else if (url.pathname === "/auth/v1/authorize") {
       const { html, location } = await google(url);
       return void (location ? res.writeHead(302, { location }).end() : res.writeHead(200, { "content-type": "text/html" }).end(html));

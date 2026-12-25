@@ -196,15 +196,15 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 **Objective:** a read-only assistant for all four user types whose facts match the site and dashboards.
 **Depends on:** Phase 3; AI provider key; WhatsApp front-desk number (decision 9).
 
-- [ ] Migrations: `chat_sessions`, `chat_messages`; admin-only access; 90-day deletion **[Proposed]**
-- [ ] Edge Function: login and role check, rate limits (§8.5), health keywords to WhatsApp, streaming
-- [ ] Knowledge base built from `plans`, `branches`, `faqs`; refreshed when they change
-- [ ] Role tools as read-only database functions run with the user's own access, never the service key
-- [ ] Chat widget with View plans, Enquire, Renew and WhatsApp buttons; works when the AI is down
-- [ ] Visitor lead form (`source = chat`), submitted by the visitor and never by the AI
-- [ ] Privacy filter: injuries, health conditions and photos never sent to the model
-- [ ] 50-question test set (§8.6), run on both candidate models; choose on accuracy and cost
-- [ ] Cross-module pass: site, checkout, portals, leads and chat all consistent
+- [x] Migrations: `chat_sessions`, `chat_messages`; admin-only access; 90-day deletion **[Proposed]**
+- [x] Edge Function: login and role check, rate limits (§8.5), health keywords to WhatsApp, streaming
+- [x] Knowledge base built from `plans`, `branches`, `faqs`; refreshed when they change
+- [x] Role tools as read-only database functions run with the user's own access, never the service key
+- [x] Chat widget with View plans, Enquire, Renew and WhatsApp buttons; works when the AI is down
+- [x] Visitor lead form (`source = chat`), submitted by the visitor and never by the AI
+- [x] Privacy filter: injuries, health conditions and photos never sent to the model
+- [ ] 50-question test set (§8.6), run on both candidate models; choose on accuracy and cost (written; needs the AI key to run)
+- [x] Cross-module pass: site, checkout, portals, leads and chat all consistent
 
 **Acceptance criteria**
 

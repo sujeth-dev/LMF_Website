@@ -1,13 +1,16 @@
 import Link from "next/link";
 import type { Viewer } from "@/lib/auth";
 import { logOut } from "@/lib/auth-actions";
+import { getFacts } from "@/lib/data";
 import { initials } from "@/lib/format";
 import { Toasts } from "./action-form";
+import { Chat } from "./chat";
 import { PortalNav, type NavItem } from "./portal-nav";
 
 const labels = { client: "Member", trainer: "Trainer", admin: "Admin" };
 
-export function PortalShell({ viewer, nav, children }: { viewer: Viewer; nav: NavItem[]; children: React.ReactNode }) {
+export async function PortalShell({ viewer, nav, children }: { viewer: Viewer; nav: NavItem[]; children: React.ReactNode }) {
+  const { phone, whatsapp } = await getFacts();
   return (
     <div className="app">
       <aside className="side">
@@ -20,6 +23,7 @@ export function PortalShell({ viewer, nav, children }: { viewer: Viewer; nav: Na
         </div>
       </aside>
       <main className="main">{children}</main>
+      <Chat role={viewer.role} phone={phone} whatsapp={whatsapp} />
       <Toasts />
     </div>
   );

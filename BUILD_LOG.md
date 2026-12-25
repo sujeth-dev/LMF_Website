@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 25 Dec 2026: Phase 4, AI chat
+
+- "Ask LMF" on the website and in all three portals. Answers come from the site's own prices, timings and FAQs, or from read-only lookups with the person's own access.
+- Supabase function `chat`, migration `chat` (log, limits, lookups, nightly delete after 90 days) and seven FAQ answers, on the `LMF` staging project.
+- Enquiry form inside the chat, saved with source `chat`.
+- Launch question set written. Not run: no AI key yet.
+
 ## 25 Dec 2026: Phase 3 merged to `main`
 
 - Merged with the owner's approval. Trainer login and file uploads on the hosted preview are still to be tried.

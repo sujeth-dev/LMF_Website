@@ -1,0 +1,27 @@
+/* Chat, composed from v5 cards, pills and fields. v5 has no chat page. */
+.chat .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.chatbtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:var(--ink4);color:var(--white);font:700 15px var(--body);box-shadow:var(--shadow-card);cursor:pointer}
+.chatbtn:hover{border-color:var(--white)}
+.chatbox{position:fixed;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:41;display:flex;flex-direction:column;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100dvh - 110px));border-radius:var(--r);border:1px solid var(--line-strong);background:var(--ink2);box-shadow:var(--shadow-raised);overflow:hidden}
+.chatbox[hidden]{display:none}
+.chatbox header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card-grad)}
+.chatbox header div{flex:1;min-width:0;display:grid}
+.chatbox header b{font:700 15px var(--disp);color:var(--white)}
+.chatbox header span{font-size:13px;color:var(--text-body)}
+.chatbox header button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;cursor:pointer}
+.chatlog{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:12px}
+.chatlog>div{display:grid;gap:10px;justify-items:start}
+.chatlog .mine{justify-items:end}
+.chatlog .msg{margin:0;max-width:88%;padding:10px 14px;border-radius:4px 16px 16px 16px;background:var(--ink4);color:var(--text-soft);font:500 15px/1.5 var(--body-inr);white-space:pre-line;overflow-wrap:anywhere}
+.chatlog .mine .msg{border-radius:16px 4px 16px 16px;background:var(--white);color:var(--black)}
+.chatlog .chatacts{display:flex;flex-wrap:wrap;gap:8px}
+.chatask{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chatask .inp{flex:1;min-width:0;font-size:16px}
+.chatform{flex:1;overflow-y:auto;padding:12px;display:grid;gap:8px;align-content:start}
+.chatform .formcard{padding:18px;box-shadow:none}
+.chatform .row2{grid-template-columns:minmax(0,1fr)}
+/* The last lines of a page can always be scrolled clear of the button. */
+.app .main{padding-bottom:96px}
+@media(max-width:520px){
+  .chatbox{right:0;left:0;bottom:0;width:100%;height:min(86dvh,680px);border-radius:var(--r) var(--r) 0 0;padding-bottom:env(safe-area-inset-bottom)}
+}

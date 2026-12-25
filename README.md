@@ -8,6 +8,7 @@ npm run dev        # full site with placeholder content; no database needed
 npm run lint && npm run typecheck && npm test
 npm run test:db    # migration and access rules; needs local Postgres
 npm run test:e2e   # browser tests as a preview; test:e2e:production for production
+npm run test:chat  # launch questions with the real AI; needs CHAT_AI_KEY
 ```
 
 Settings are listed in `.env.example`. Site text that LMF edits lives in the database. To confirm a fact, correct the row and set `is_placeholder` to false.
