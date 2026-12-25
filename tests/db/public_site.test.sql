@@ -21,8 +21,7 @@ set role anon;
 select pg_temp.ok((select count(*) from public.plans) = 18, 'anon sees active plans only');
 select pg_temp.ok((select count(*) from public.branches) = 2, 'anon reads branches');
 select pg_temp.ok((select count(display_name) from public.trainers) = 7, 'anon reads public trainer columns');
-select pg_temp.denied('select whatsapp_number from public.trainers');
-select pg_temp.denied('select capacity from public.trainers');
+select pg_temp.denied('select * from public.trainer_settings');
 select pg_temp.denied('select * from public.leads');
 select pg_temp.denied('select * from public.lead_throttle');
 select pg_temp.denied($q$insert into public.leads (request_id, name, phone, source, contact_consent_at)
@@ -53,7 +52,7 @@ select pg_temp.ok((select count(*) from public.leads) = 13, 'exact number of lea
 select pg_temp.ok((select bool_and(status = 'new' and contact_consent_at is not null) from public.leads), 'leads start new, with consent time');
 
 set role authenticated;
-select pg_temp.denied('select * from public.leads');
+select pg_temp.ok((select count(*) from public.leads) = 0, 'signed-in people read no leads');
 reset role;
 
 do $$ begin

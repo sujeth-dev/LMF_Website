@@ -36,6 +36,15 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D28 | The browser never talks to Supabase; session cookies cannot be read by scripts | Smaller attack surface |
 | D29 | A plan bought while another runs starts the day after it ends; the last day is included; dates follow India | §3 |
 | D30 | On phones, the portal shows a log out link, which v5 hides; text on the red renew card is white | No way out otherwise; contrast |
+| D31 | Check-ins run Monday to Sunday in India and are due by Sunday. Only full weeks inside a running, unpaused plan count | One rule for every rate, reminder and "missed" flag |
+| D32 | The check-in reminder shows in the portal, on the member home page | No message service is set up; automatic WhatsApp is "later" in the spec |
+| D33 | Members and admins download a payment receipt, not a tax invoice. Test payments say so on it | Legal name and tax details are not confirmed |
+| D34 | Admins cannot open progress photos; only the client and their trainer can | Least access; no admin page needs them |
+| D35 | A trainer keeps seeing a client for 14 days after the plan ends, unless it was ended early or moved | Same window in which a client can still renew before counting as lapsed |
+| D36 | Payment links open LMF's own order summary, last 14 days and belong to one client. Contact details are not filled in from the link | The waiver always applies; a forwarded link shows nobody's details |
+| D37 | Trainers added in the portal do not appear on the public website by themselves | LMF confirms names and bios first |
+| D38 | All dashboards and reports read the same database view and functions | A figure cannot differ between pages |
+| D39 | PDF files use a font without Indian scripts or the rupee sign: amounts read INR, other letters show as "?". Excel keeps everything | Avoids shipping a large font; change if LMF needs it |
 
 ## Assumptions to confirm
 
@@ -55,6 +64,9 @@ Used as defaults so work can continue.
 | A10 | Online prices are missing, so checkout could not be tried | Obvious test prices (₹1,111, ₹3,333, ₹6,666), labelled, never shown in production | Phase 2 |
 | A11 | Wording of the health-data consent | Plain sentence written for the build; needs LMF's legal review with the waiver | Phase 2, **Launch** |
 | A12 | A refund marks the payment only | The admin decides about the membership, until LMF sets a refund rule | Phases 2–3 |
+| A13 | What does rejecting a sign-up do? They have already paid | It only closes the check. The admin ends the plan or refunds it separately | Phase 3 |
+| A14 | Buying a plan with a deactivated account | The purchase opens the account again | Phase 3 |
+| A15 | What counts as a renewal, for reports | Any plan bought after an earlier one, including a different program | Phase 3 |
 
 ## Open decisions from the spec (§12)
 

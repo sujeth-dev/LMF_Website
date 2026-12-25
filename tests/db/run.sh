@@ -14,8 +14,9 @@ if [ -z "${DATABASE_URL:-}" ]; then
 fi
 run() { psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -o /dev/null -f "$1"; }
 run tests/db/roles.sql
-for f in supabase/migrations/*.sql; do run "$f"; done
+# One transaction per file, as the hosted service applies them.
+for f in supabase/migrations/*.sql; do psql "$DATABASE_URL" -1 -v ON_ERROR_STOP=1 -q -o /dev/null -f "$f"; done
 run supabase/seed.sql; run supabase/seed.sql
 psql "$DATABASE_URL" -qc 'update private.settings set allow_test_payments = true'
-for f in tests/db/*.test.sql; do run "$f" && echo "ok $f"; done
+for f in tests/db/*.test.sql; do run "$f"; echo "ok $f"; done
 if [ "${1:-}" = --serve ]; then DATABASE_URL="$DATABASE_URL" node tests/e2e/backend.ts; fi

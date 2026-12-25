@@ -5,14 +5,15 @@ import { displayPhone, rupees } from "@/lib/format";
 
 type Props = {
   planSlug: string;
+  linkId: string | null;
   isMember: boolean;
   initial: CheckoutState;
   waiver: { version: string; title: string; body: string; label: string };
   termsVersion: string;
 };
 
-export function CheckoutForm({ planSlug, isMember, initial, waiver, termsVersion }: Props) {
-  const [state, action, pending] = useActionState(checkout.bind(null, planSlug), initial);
+export function CheckoutForm({ planSlug, linkId, isMember, initial, waiver, termsVersion }: Props) {
+  const [state, action, pending] = useActionState(checkout.bind(null, planSlug, linkId), initial);
   const uid = useId();
   const top = useRef<HTMLHeadingElement>(null);
   const form = useRef<HTMLFormElement>(null);

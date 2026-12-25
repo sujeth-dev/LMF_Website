@@ -71,6 +71,22 @@ Run on 25 Dec 2026 on the commit that adds this section, in Chromium against a l
 | Q15 | Q3, Q6, Q7, Q9 and Q12 in short form on the `LMF` Supabase project, rolled back; its functions, columns, constraints and policies match the tested ones | ✅ |
 | Q16 | Real Google sign-in and real text messages, on a hosted preview | ⬜ needs settings |
 
+## Phase 3 results (25 Dec 2026)
+
+| ID | Check | Result |
+|---|---|---|
+| R1 | Lint, type-check, 37 unit tests, database checks, 33 preview and 4 production browser tests | ✅ |
+| R2 | Every role against every table and file: nobody reads or changes another person's rows or files; locked admin actions refuse others (C10) | ✅ |
+| R3 | One client from sign-up through trainer, plans, check-in with photo, review, pause, refund, resume, extend and deactivate, in three browsers | ✅ stand-in login and files |
+| R4 | Another trainer and visitors cannot open the client's page, plan file, photo or receipt; admin cannot open the photo; the trainer cannot open the receipt | ✅ |
+| R5 | Lead to client to payment link: waiver still required, plan goes to the right client, old link refused | ✅ |
+| R6 | §11 figures at date edges, pauses, renewals, refunds; same figures in reports and exports (C11 for the portals) | ✅ |
+| R7 | Lapse after 14 days, once per lapse | ✅ |
+| R8 | Excel and PDF hold the page's figures; names cannot run as formulas; closed to others | ✅ |
+| R9 | Portal pages at 360, 768 and 1440 px: accessibility scan, nothing cut off, compared with v5 by eye | ✅ |
+| R10 | `LMF` Supabase project: functions, columns, constraints, grants, policies and views match the tested ones; short role check, rolled back; nightly job scheduled | ✅ |
+| R11 | Portals on a hosted preview with real login and file storage | ⬜ needs test numbers |
+
 ## Critical cases
 
 Add a result row when each one is built. Full lists sit under each phase in PLAN.md.
@@ -111,4 +127,6 @@ Run at the end of each phase, for whatever exists by then.
 | ID | Found | Description | Status |
 |---|---|---|---|
 | 1 | 25 Dec 2026 | v5 headline and map cut off on phones; results card overlapped | Fixed |
+| 3 | 25 Dec 2026 | Test payment buttons on a paid order went to "You're in" without saying why | Fixed; the page explains |
+| 4 | 25 Dec 2026 | Database test script hid failures of all but the last file | Fixed |
 | 2 | 25 Dec 2026 | Database test left a plan switched off, hiding it from browser tests | Fixed; test now undoes itself |

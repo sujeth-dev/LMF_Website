@@ -1,7 +1,7 @@
 # Progress
 
 **Updated:** 25 Dec 2026
-**Current:** Phase 2 merged to `main`. Real Google and text message sign-in not tested yet (see Blockers).
+**Current:** Phase 3 built on the work branch, not merged. Real sign-in not tested yet (see Blockers).
 **Branch:** work on `claude/nifty-brahmagupta-iqhi8a`; merged to `main` on 25 Dec 2026
 
 | Phase | Status |
@@ -9,7 +9,7 @@
 | Landing page | Live at https://lmfwebsite.vercel.app and checked |
 | 1. Foundation and public website | Merged to `main`; tested locally and in CI; full site not yet checked on a hosted preview |
 | 2. Authentication, dummy payments, onboarding | Merged to `main`; tested locally and in CI with a stand-in for the login service; not yet tried on a hosted preview |
-| 3. Portals | Not started |
+| 3. Portals | Built; tested locally with a stand-in for the login and file services; not yet opened on a hosted preview |
 | 4. AI chat | Not started |
 | 5. Razorpay, SEO, optimisation | Not started |
 | 6. Testing and launch | Not started |
@@ -21,7 +21,8 @@
 - Plan and tracking files
 - Phase 1: public site, database tables with access rules, enquiry forms, landing page switch, tests and CI
 - Phase 2: checkout with waiver and discount codes, test payments, Google and phone login, first-login profile, member home and membership pages, guarded trainer and admin entry pages
-- `LMF` Supabase project has the Phase 1 and 2 tables, placeholder rows, obvious test prices and test payments switched on. It is for staging only
+- Phase 3: member, trainer and admin portals, check-ins with photos, plan files, payment links, refunds, reports with Excel and PDF, nightly lapse job
+- `LMF` Supabase project has the Phase 1 to 3 tables, made-up demo people (`scripts/demo-data.sql`), placeholder rows, obvious test prices and test payments switched on. It is for staging only
 - Brand assets, tokens, v5 styles and brand guidelines extracted and checked
 
 ## Blockers
@@ -39,7 +40,7 @@ Launch blockers are in DECISIONS.md.
 
 ## Next action
 
-Send one test enquiry and make one test payment on the hosted preview (the Supabase values are in Vercel, and the preview build read the database). Then Phase 3, first task: plans, exercises and storage tables with access rules.
+On the hosted preview, log in with the three demo numbers (needs Supabase test numbers, see `scripts/demo-data.sql`) and try one upload. Merge Phase 3 when the owner agrees. Then Phase 4, first task: chat tables.
 
 **Visual source of truth:** docs/BRAND_GUIDELINES.md, `src/styles/` and `public/brand/`.
 **Page designs:** the artifact links in LMF-FINAL-PLAN.md §1 hold the v5 pages, CSS and brand kit. They open only for the owner's account. The `/mnt/project-files` path is not available in agent sessions.

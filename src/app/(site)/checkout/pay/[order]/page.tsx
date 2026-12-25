@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Test payment" };
 export default async function TestPayment({ params }: { params: Promise<{ order: string }> }) {
   const order = testPayments() && (await getOrder((await params).order));
   if (!order?.provider_order_id || order.provider !== "dummy") notFound();
-  if (order.status === "paid") redirect(`/checkout/result/${order.id}`);
+  if (order.status === "paid") redirect(`/checkout/result/${order.id}?again=1`);
   return (
     <section className="band">
       <div className="wrap" style={{ maxWidth: 640 }}>

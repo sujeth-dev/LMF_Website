@@ -46,6 +46,64 @@ async function as(req: IncomingMessage, sql: string, values: unknown[]) {
   }
 }
 
+const cast = (v: unknown) => (v !== null && typeof v === "object" && !Array.isArray(v) ? JSON.stringify(v) : v);
+/** The filters the site uses: column=op.value */
+function filter(column: string, value: string, values: unknown[]) {
+  const [, not, op, v] = /^(not\.)?(eq|neq|is|in|ilike)\.(.*)$/s.exec(value) ?? [];
+  if (!op) throw new Error(`unsupported filter ${value}`);
+  const col = name(column);
+  if (op === "is") return `${col} is ${not ? "not " : ""}${v === "null" ? "null" : v === "true"}`;
+  values.push(op === "in" ? v.slice(1, -1).split(",") : v);
+  const at = `$${values.length}`;
+  return op === "in" ? `${col}::text = any(${at}::text[])` : op === "ilike" ? `${col} ilike ${at}` : `${col} ${op === "eq" ? "=" : "<>"} ${at}`;
+}
+async function table(req: IncomingMessage, url: URL, body: string) {
+  const { select, order, limit, offset, on_conflict, ...filters } = Object.fromEntries(url.searchParams);
+  delete filters.columns;
+  const target = `public.${name(url.pathname.slice(9))}`;
+  const list = !select || select === "*" ? "*" : select.split(",").map(name).join(", ");
+  const values: unknown[] = [];
+  if (req.method === "GET") {
+    const where = Object.entries(filters).map(([k, v]) => filter(k, v, values)).join(" and ");
+    const by = (order ?? "").split(",").filter(Boolean).map((o) => `${name(o.split(".")[0])} ${o.includes(".desc") ? "desc" : ""}`).join(", ");
+    const query = `select ${list} from ${target} ${where && `where ${where}`} ${by && `order by ${by}`} ${limit ? `limit ${Number(limit)}` : "limit 1000"} ${offset ? `offset ${Number(offset)}` : ""}`;
+    return as(req, `select to_jsonb(t) as r from (${query}) t`, values);
+  }
+  const row = JSON.parse(body);
+  const keys = Object.keys(row).map(name);
+  // Like the real API, rows come back only when asked for, because reading them needs permission too.
+  const back = req.headers.prefer?.includes("return=representation") ? `returning to_jsonb(${target.slice(7)}.*) as r` : "";
+  for (const k of keys) values.push(cast(row[k]));
+  if (req.method === "POST") {
+    const conflict = on_conflict ? `on conflict (${on_conflict.split(",").map(name).join(", ")}) do update set ${keys.map((k) => `${k} = excluded.${k}`).join(", ")}` : "";
+    return as(req, `insert into ${target} (${keys.join(", ")}) values (${keys.map((_, i) => `$${i + 1}`).join(", ")}) ${conflict} ${back}`, values);
+  }
+  if (req.method !== "PATCH" || !Object.keys(filters).length) throw new Error("unsupported request");
+  const set = keys.map((k, i) => `${k} = $${i + 1}`).join(", ");
+  return as(req, `update ${target} set ${set} where ${Object.entries(filters).map(([k, v]) => filter(k, v, values)).join(" and ")} ${back}`, values);
+}
+
+/** Private files: the rules on storage.objects decide, as in the real service. */
+const files = new Map<string, Buffer>();
+async function storage(req: IncomingMessage, url: URL, raw: Buffer) {
+  const [bucket, ...rest] = decodeURIComponent(url.pathname.slice(19)).split("/");
+  const path = rest.join("/");
+  if (req.method === "POST") {
+    await as(req, "insert into storage.objects (bucket_id, name) values ($1, $2)", [bucket, path]);
+    files.set(path, raw);
+    return { Key: `${bucket}/${path}`, Id: randomUUID() };
+  }
+  if (req.method === "DELETE") {
+    const { prefixes } = JSON.parse(raw.toString());
+    const gone = await as(req, "delete from storage.objects where bucket_id = $1 and name = any($2::text[]) returning name as r", [bucket, prefixes]);
+    for (const n of gone) files.delete(n);
+    return gone.map((n) => ({ name: n }));
+  }
+  const found = await as(req, "select name as r from storage.objects where bucket_id = $1 and name = $2", [bucket, path]);
+  if (!found[0]) throw new Refused(400, "not_found");
+  return files.get(path)!;
+}
+
 const sessions = new Map<string, { sub: string; method: string }>();
 const session = (sub: string, method: string) => {
   const refresh_token = randomUUID();
@@ -109,8 +167,10 @@ async function google(url: URL) {
 
 createServer(async (req, res) => {
   const url = new URL(req.url!, "http://x");
-  let body = "";
-  for await (const chunk of req) body += chunk;
+  const chunks: Buffer[] = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const raw = Buffer.concat(chunks);
+  const body = url.pathname.startsWith("/storage/") ? "" : raw.toString();
   try {
     let result: unknown;
     if (url.pathname === "/health") result = "ok";
@@ -119,21 +179,16 @@ createServer(async (req, res) => {
       const { html, location } = await google(url);
       return void (location ? res.writeHead(302, { location }).end() : res.writeHead(200, { "content-type": "text/html" }).end(html));
     } else if (url.pathname.startsWith("/auth/v1/")) result = await login(req, url, body);
-    else if (url.pathname.startsWith("/rest/v1/rpc/")) {
+    else if (url.pathname.startsWith("/storage/v1/object/")) {
+      const file = await storage(req, url, raw);
+      if (Buffer.isBuffer(file)) return void res.writeHead(200, { "content-type": "application/octet-stream" }).end(file);
+      result = file;
+    } else if (url.pathname.startsWith("/rest/v1/rpc/")) {
       const args = Object.entries(body ? JSON.parse(body) : {});
       const sql = `select public.${name(url.pathname.slice(13))}(${args.map(([k], i) => `${name(k)} => $${i + 1}`).join(", ")}) as r`;
       result = (await as(req, sql, args.map(([, v]) => v)))[0];
     } else {
-      const { select, order, limit, ...filters } = Object.fromEntries(url.searchParams);
-      const values = Object.values(filters).map((v) => {
-        if (!v.startsWith("eq.")) throw new Error(`unsupported filter ${v}`);
-        return v.slice(3);
-      });
-      const where = Object.keys(filters).map((k, i) => `${name(k)} = $${i + 1}`).join(" and ");
-      const [by, direction] = (order ?? "").split(".");
-      const query = `select ${select.split(",").map(name).join(", ")} from public.${name(url.pathname.slice(9))}
-        ${where && `where ${where}`} ${by && `order by ${name(by)} ${direction === "desc" ? "desc" : ""}`} ${limit ? `limit ${Number(limit)}` : ""}`;
-      result = await as(req, `select to_jsonb(t) as r from (${query}) t`, values);
+      result = await table(req, url, body);
     }
     res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify(result ?? null));
   } catch (e) {

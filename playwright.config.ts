@@ -17,7 +17,7 @@ const env = {
 
 export default defineConfig({
   testDir: "tests/e2e",
-  testMatch: production ? "production.spec.ts" : /(site|portal)\.spec\.ts/,
+  testMatch: production ? "production.spec.ts" : /(site|portal|roles)\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: "list",

@@ -10,6 +10,7 @@ export const metadata: Metadata = { title: "Log in" };
 const notices: Record<string, string> = {
   google: "Google sign-in did not finish. Please try again.",
   closed: "Login is not open yet. Please call us.",
+  "no-access": "This account has no access right now. Please call us if that looks wrong.",
   "try-again": "Something went wrong on our side. Please try again.",
 };
 

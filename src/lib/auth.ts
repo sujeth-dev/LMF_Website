@@ -13,7 +13,7 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   const db = await sessionClient();
   const claims = db && (await db.auth.getClaims()).data?.claims;
   if (!claims) return null;
-  const { data, error } = await db.from("users").select("id,name,email,phone,role").limit(1).maybeSingle();
+  const { data, error } = await db.from("users").select("id,name,email,phone,role").eq("auth_user_id", claims.sub).eq("active", true).limit(1).maybeSingle();
   if (error) throw new Error(`Could not read the account: ${error.message}`);
   return data;
 });
@@ -21,7 +21,7 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
 /** Call in every private page and action, not only in layouts: layouts do not run again on navigation. */
 export async function requireRole(role: Role): Promise<Viewer> {
   const viewer = await getViewer();
-  if (!viewer) redirect("/login");
+  if (!viewer) redirect("/login?error=no-access");
   if (viewer.role !== role) redirect(homeFor(viewer.role));
   return viewer;
 }

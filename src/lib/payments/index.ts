@@ -14,11 +14,12 @@ export function testPayments() {
 /** The provider new orders use, or null while online payment is closed. */
 export const activeProvider = (): PaymentProvider | null => testPayments();
 
-const providerById = (id: string): PaymentProvider | null => (id === "dummy" ? testPayments() : null);
+/** The provider an existing payment belongs to. */
+export const paymentProvider = (id: string): PaymentProvider | null => (id === "dummy" ? testPayments() : null);
 
 /** One path for every payment result. Returns the HTTP status to answer with. */
 export async function handlePaymentEvent(providerId: string, rawBody: string, signature: string | null): Promise<number> {
-  const provider = providerById(providerId);
+  const provider = paymentProvider(providerId);
   const db = serverClient();
   if (!provider || !db) return 404;
   const event = provider.verifyEvent(rawBody, signature);

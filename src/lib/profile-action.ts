@@ -23,5 +23,5 @@ export async function saveProfile(_: ProfileState, form: FormData): Promise<Prof
     console.error("save_client_profile failed", error.code);
     return { values, message: "We could not save this. Please try again." };
   }
-  redirect("/member");
+  redirect(form.get("from") === "profile" ? "/member/profile?saved=1" : "/member");
 }

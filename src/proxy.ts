@@ -17,7 +17,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 307);
   }
 
-  const isPrivate = under(url.pathname, ["/member", "/trainer", "/admin"]);
+  const isPrivate = under(url.pathname, ["/member", "/trainer", "/admin", "/files"]);
   if (!isPrivate && !under(url.pathname, ["/login", "/checkout"])) return NextResponse.next();
 
   // Keeps the session fresh. The pages themselves check who may see what.

@@ -4,16 +4,18 @@ import { notFound } from "next/navigation";
 import { CheckoutForm } from "@/components/checkout-form";
 import { TalkLine } from "@/components/lead-section";
 import { getViewer } from "@/lib/auth";
-import { getCheckout, getSellablePlan } from "@/lib/checkout";
+import { getCheckout, getLink, getSellablePlan } from "@/lib/checkout";
 import { clientHash } from "@/lib/client-hash";
 import type { CheckoutState } from "@/lib/checkout-actions";
 import { months } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Checkout" };
 
-export default async function Checkout({ params }: { params: Promise<{ plan: string }> }) {
+export default async function Checkout({ params, searchParams }: { params: Promise<{ plan: string }>; searchParams: Promise<{ link?: string }> }) {
   const plan = await getSellablePlan((await params).plan);
   if (!plan) notFound();
+  const linkId = (await searchParams).link;
+  const link = linkId ? await getLink(linkId, plan.id) : null;
   const [setup, viewer] = await Promise.all([getCheckout(), getViewer()]);
   const member = viewer?.role === "client" && viewer.email && viewer.phone ? viewer : null;
 
@@ -38,9 +40,15 @@ export default async function Checkout({ params }: { params: Promise<{ plan: str
           {plan.is_placeholder && <p className="fineprint">Test price. LMF has not confirmed online prices.</p>}
           <TalkLine />
         </div>
-        {setup ? (
+        {linkId && !link ? (
+          <div className="formcard card">
+            <h2 style={{ fontSize: 26 }}>This link has expired</h2>
+            <p className="formnote">Please ask LMF for a new payment link. Nothing was charged.</p>
+          </div>
+        ) : setup ? (
           <CheckoutForm
             planSlug={plan.slug}
+            linkId={link?.id ?? null}
             isMember={!!member}
             initial={initial}
             waiver={{ version: setup.waiver.version, title: setup.waiver.title, body: setup.waiver.body, label: setup.waiver.consent_label! }}

@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getViewer } from "./auth";
-import { getCheckout, getOrder } from "./checkout";
+import { getCheckout, getLink, getOrder, getSellablePlan } from "./checkout";
 import { clientHash } from "./client-hash";
 import { leadSchema } from "./leads";
 import { testPayments } from "./payments";
@@ -33,7 +33,7 @@ const messages: Record<string, string> = {
 const failed = "Something went wrong on our side. You have not been charged. Please try again.";
 
 /** Both steps of checkout. Prices, codes and acceptance are all decided here and in the database. */
-export async function checkout(planSlug: string, previous: CheckoutState, form: FormData): Promise<CheckoutState> {
+export async function checkout(planSlug: string, linkId: string | null, previous: CheckoutState, form: FormData): Promise<CheckoutState> {
   const text = (name: string) => String(form.get(name) ?? "").trim();
   const viewer = await getViewer();
   const member = viewer?.role === "client" && viewer.email && viewer.phone ? viewer : null;
@@ -72,6 +72,9 @@ export async function checkout(planSlug: string, previous: CheckoutState, form: 
   if (text("shown_amount") !== String(price.amount)) return { ...review, message: "The price was updated. Please check it before you pay." };
   if (text("waiver_version") !== waiver.version || text("terms_version") !== terms.version) return { ...review, message: messages.waiver };
 
+  const plan = linkId ? await getSellablePlan(planSlug) : null;
+  const link = linkId && plan ? await getLink(linkId, plan.id) : null;
+  if (linkId && !link) return { ...review, message: "This payment link has expired. Please ask LMF for a new one." };
   const requestId = z.uuid().safeParse(text("request_id"));
   const { data: order, error } = await db.rpc("create_checkout_order", {
     p_request_id: requestId.success ? requestId.data : review.requestId,
@@ -85,7 +88,7 @@ export async function checkout(planSlug: string, previous: CheckoutState, form: 
     p_terms_version: text("terms_version"),
     p_provider: provider.id,
     p_client_hash: hash,
-    p_user_id: member?.id ?? null,
+    p_user_id: member?.id ?? link?.client_id ?? null,
   });
   if (error || order?.error) {
     if (error) console.error("create_checkout_order failed", error.code);
@@ -107,16 +110,16 @@ export async function sendTestPayment(orderId: string, type: "paid" | "failed" |
   const payments = testPayments();
   const order = payments && (await getOrder(orderId));
   if (!order?.provider_order_id || order.provider !== "dummy" || !["paid", "failed", "pending"].includes(type)) redirect("/plans");
-  if (order.status !== "paid") {
-    const setup = await getCheckout();
-    // A pending payment settles under its own number; anything else is a new attempt.
-    const { data: due } = await setup!.db.from("payments").select("provider_payment_id").eq("order_id", order.id).eq("status", "due").limit(1).maybeSingle();
-    await payments!.sendEvent({
-      type,
-      providerOrderId: order.provider_order_id,
-      providerPaymentId: due?.provider_payment_id ?? `dummy_pay_${randomUUID()}`,
-      amountInr: order.amount_inr,
-    });
-  }
+  // A paid order stays paid, so the page says why the button changed nothing.
+  if (order.status === "paid") redirect(`/checkout/result/${order.id}?again=1`);
+  const setup = await getCheckout();
+  // A pending payment settles under its own number; anything else is a new attempt.
+  const { data: due } = await setup!.db.from("payments").select("provider_payment_id").eq("order_id", order.id).eq("status", "due").limit(1).maybeSingle();
+  await payments!.sendEvent({
+    type,
+    providerOrderId: order.provider_order_id,
+    providerPaymentId: due?.provider_payment_id ?? `dummy_pay_${randomUUID()}`,
+    amountInr: order.amount_inr,
+  });
   redirect(`/checkout/result/${order.id}`);
 }

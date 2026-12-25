@@ -59,3 +59,24 @@ export const longDate = (value: string) =>
 
 /** "arjun@example.com" → "a•••@example.com" */
 export const maskEmail = (email: string) => email.replace(/^(.).*(?=@)/, "$1•••");
+
+export const initials = (name: string) => name.trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+
+/** "2026-12-25" plus or minus whole days. */
+export const addDays = (date: string, days: number) => new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
+
+/** Monday of the week a date is in. Check-in weeks run Monday to Sunday. */
+export const weekOf = (date: string) => addDays(date, -((new Date(date).getUTCDay() + 6) % 7));
+
+/** "2026-12-25" → "25 Dec" */
+export const shortDate = (value: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: value.length > 10 ? "Asia/Kolkata" : "UTC" }).format(new Date(value));
+
+/** "3 of 4" as "75%", or a dash when there is nothing to count yet. */
+export const percent = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : "–");
+export const share = (part: number, whole: number) => (whole ? Math.min(100, (part / whole) * 100) : 0);
+
+export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+export const kg = (n: number) => `${Number(n.toFixed(1))} kg`;
+/** Positive means weight lost. */
+export const weightChange = (lost: number | null) => (lost === null ? "–" : lost === 0 ? "No change" : `${kg(Math.abs(lost))} ${lost > 0 ? "down" : "up"}`);

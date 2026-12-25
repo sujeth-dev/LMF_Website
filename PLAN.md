@@ -157,28 +157,28 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 
 **Shared**
 
-- [ ] Migrations: `workout_plans`, `check_ins`, `pending_actions`; private storage buckets for photos, plan files and invoices
-- [ ] Shared number functions from §11, the only source for these figures
-- [ ] RLS for every table and bucket; portal layouts from v5 (online clients only, so no gym card or branch data)
+- [x] Migrations: `workout_plans`, `check_ins`, `pending_actions`; one private storage bucket for photos and plan files (receipts are made on request, D33)
+- [x] Shared number functions from §11, the only source for these figures
+- [x] RLS for every table and bucket; portal layouts from v5 (online clients only, so no gym card or branch data)
 
 **Client (4 pages):**
 
-- [ ] Dashboard · My plan · Progress (weekly check-in and chart) · Membership (renew, upgrade, history, invoices, profile)
+- [x] Dashboard · My plan · Progress (weekly check-in and chart) · Membership (renew, upgrade, history, invoices, profile)
 
 **Trainer (5 pages, own clients only, no payment data):**
 
-- [ ] Dashboard · My clients and client detail · Plans upload · Check-ins (note, mark reviewed, backup entry) · Attendance and analytics
+- [x] Dashboard · My clients and client detail · Plans upload · Check-ins (note, mark reviewed, backup entry) · Attendance and analytics
 
 **Admin (8 pages):**
 
-- [ ] Overview with "needs you today" · Leads board and convert to client
-- [ ] Clients (assign trainer, pause, extend, deactivate) · Trainers (capacity)
-- [ ] Plans and pricing with discount codes · Payments (links, refunds, invoices; dummy provider)
-- [ ] Pending actions · Reports with filters, Excel and PDF export
+- [x] Overview with "needs you today" · Leads board and convert to client
+- [x] Clients (assign trainer, pause, extend, deactivate) · Trainers (capacity)
+- [x] Plans and pricing with discount codes · Payments (links, refunds, invoices; dummy provider)
+- [x] Pending actions · Reports with filters, Excel and PDF export
 
 **Scheduled work**
 
-- [ ] Check-in day reminder, missed check-in flag, plan end → lapsed lead after the agreed window (§9)
+- [x] Check-in day reminder, missed check-in flag, plan end → lapsed lead after the agreed window (§9)
 
 **Acceptance criteria**
 

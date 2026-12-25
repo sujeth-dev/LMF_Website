@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 25 Dec 2026: Phase 3, portals
+
+- Member: dashboard, plan, weekly check-in with photo and chart, membership with receipts and requests, profile editing.
+- Trainer: dashboard, own clients, workout and diet plans with files, check-in review, attendance.
+- Admin: overview, leads board, clients, trainers, plans and codes, payments, pending requests, reports with Excel and PDF.
+- Migration `portals`: tables, access rules for each role, private file storage, shared figures, admin functions, nightly lapse job. Applied to the `LMF` staging project, with made-up demo people.
+- Payment links open LMF's order summary. A paid test order now says why its buttons do nothing.
+- Added `write-excel-file` and `pdf-lib`.
+
 ## 25 Dec 2026: buy buttons on program pages
 
 - Each online program page now shows its plans with Buy buttons, as the online coaching and plans pages do ("Join for" became "Buy").

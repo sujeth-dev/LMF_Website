@@ -24,6 +24,9 @@ language plpgsql as $$ begin
 end $$;
 create function pg_temp.login(who uuid, method text) returns void language sql as $$
   select set_config('request.jwt.claims', json_build_object('sub', who, 'amr', json_build_array(json_build_object('method', method)))::text, true) $$;
+create function pg_temp.nothing(stmt text) returns void language plpgsql as $$
+declare n bigint;
+begin execute stmt; get diagnostics n = row_count; if n > 0 then raise exception 'FAILED: touched % rows: %', n, stmt; end if; end $$;
 create temp table t (k text primary key, j jsonb, id uuid);
 grant all on t to service_role, authenticated;
 insert into public.discount_codes (code, percent_off, amount_off_inr, usage_limit, valid_from, valid_to) values
@@ -111,9 +114,10 @@ insert into t (k, id) select 'client-a', id from public.users;
 -- What a member may not do.
 select pg_temp.denied('update public.users set role = ''admin''');
 select pg_temp.denied('insert into public.users (name, email, role) values (''x'', ''x@y.z'', ''admin'')');
-select pg_temp.denied('update public.memberships set ends_on = ends_on + 30');
+select pg_temp.nothing('update public.memberships set ends_on = ends_on + 30');
 select pg_temp.denied('update public.payments set status = ''paid''');
-select pg_temp.denied('select * from public.' || x) from unnest(array['checkout_orders', 'waiver_acceptances', 'discount_codes', 'payment_events', 'leads']) x;
+select pg_temp.denied('select * from public.payment_events');
+select pg_temp.nothing('select * from public.' || x) from unnest(array['checkout_orders', 'waiver_acceptances', 'discount_codes', 'leads', 'payment_list']) x;
 select pg_temp.denied('select private.client_for_order(null)');
 select pg_temp.denied('select public.' || x) from unnest(array[
   $q$apply_payment_event('dummy', 'z', 'paid', 'z', 'z', 1)$q$, $q$may_send_code('+919000000001', 'h')$q$,
