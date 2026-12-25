@@ -81,7 +81,11 @@ test("buy, pay, log in with Google, fill the profile, renew and upgrade", async 
   const p = person();
   // From the plan page to the summary.
   await page.goto("/online-coaching?program=lean-fit");
-  await page.getByRole("link", { name: "Join for 3 months" }).click();
+  await expect(page.getByRole("link", { name: "Buy 3 months" })).toHaveAttribute("href", "/checkout/lean-fit-3-month");
+  await page.goto("/programs/lean-fit");
+  await page.getByRole("link", { name: "Buy this program" }).click();
+  await expect(page.getByText("buying is off")).toHaveCount(0);
+  await page.getByRole("link", { name: "Buy 3 months" }).click();
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByLabel("Full name")).toBeFocused();
   await check(page);

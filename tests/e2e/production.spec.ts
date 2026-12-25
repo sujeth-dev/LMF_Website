@@ -9,7 +9,7 @@ test("production never shows an unconfirmed fact", async ({ page }) => {
     await expect(page.locator("h1")).toBeVisible();
     // Full source, so data passed to the browser is checked too.
     const html = await page.content();
-    for (const word of ["Kammanahalli", "HRBR", "1,600", "1600", "4.6", "12+", "Jerai", "Founding", "No long-term", "[Trainer", "[Member", "[Price", "[ Photo", "Placeholder", "placeholders", "are placeholder", "Steam", "awaited", "5 AM"])
+    for (const word of ["Kammanahalli", "HRBR", "1,600", "1600", "4.6", "12+", "Jerai", "Founding", "No long-term", "[Trainer", "[Member", "[Price", "[ Photo", "Placeholder", "placeholders", "are placeholder", "Steam", "Preview note", "awaited", "5 AM"])
       expect(html.includes(word), `${path} shows "${word}"`).toBe(false);
     expect(await page.locator("footer").innerText()).toContain("98867 81967");
   }

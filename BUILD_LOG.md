@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 25 Dec 2026: buy buttons on program pages
+
+- Each online program page now shows its plans with Buy buttons, as the online coaching and plans pages do ("Join for" became "Buy").
+- Previews say why buying is off, naming any missing Vercel setting. Production never shows this.
+
 ## 25 Dec 2026: Phase 2, checkout, test payments and accounts
 
 - Checkout for online plans: details, order summary, discount code, waiver, payment, result. Buttons lead there only when payment, prices and terms are in place; otherwise they still lead to a coach.

@@ -3,8 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProgramDial } from "@/components/artwork";
 import { PageHero } from "@/components/parts";
+import { PlanNotes } from "@/components/plan-notes";
+import { ProgramPlans } from "@/components/plans";
 import { onlinePrograms, programBySlug } from "@/content/programs";
 import { strengthTraining } from "@/content/strength-training";
+import { getCheckout } from "@/lib/checkout";
 import { getBranches, getPlans, getTrainers } from "@/lib/data";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,14 +27,15 @@ export default async function ProgramPage({ params }: Props) {
   const gym = slug === strengthTraining.slug;
   const program = gym ? strengthTraining : programBySlug(slug);
   if (!program) notFound();
-  const [branches, trainers, plans] = await Promise.all([getBranches(), getTrainers(), getPlans()]);
+  const [branches, trainers, plans, checkout] = await Promise.all([getBranches(), getTrainers(), getPlans(), getCheckout()]);
   const coaches = trainers.filter((t) => (gym ? t.is_manager : t.program_slugs.includes(slug))).slice(0, 2);
-  const lengths = plans.filter((p) => p.program_slug === slug).map((p) => p.duration_months);
+  const lengths = plans.filter((p) => p.program_slug === slug);
+  const canBuy = !gym && !!checkout && lengths.some((p) => p.price_inr);
   const words = program.name.split(" ");
   const talk = `/online-coaching?program=${slug}#coach`;
   const facts = gym
     ? [["Format", "Gym or online"], ["Level", "Beginner to advanced"], ["Sessions", "3 to 4 a week"], ...(branches.length ? [["Branches", branches.map((b) => b.name).join(", ")]] : [])]
-    : [["Format", "Online coaching"], ["Goal", program.goal], ["Where", "Home or any gym"], ...(lengths.length ? [["Length", `${lengths.join(", ")} months`]] : [])];
+    : [["Format", "Online coaching"], ["Goal", program.goal], ["Where", "Home or any gym"], ...(lengths.length ? [["Length", `${lengths.map((p) => p.duration_months).join(", ")} months`]] : [])];
   const others = [strengthTraining, ...onlinePrograms].filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
@@ -44,8 +48,9 @@ export default async function ProgramPage({ params }: Props) {
         aside={<ProgramDial />}
       >
         <div className="ctas">
-          <Link className="pill red" href={gym ? "/gym-training#book" : talk}>{gym ? "Book a visit" : "Talk to a coach"}</Link>
-          <Link className="pill" href={gym ? "/online-coaching" : `/online-coaching?program=${slug}#plans`}>{gym ? "Train it online" : "See plans"}</Link>
+          {canBuy && <Link className="pill red" href="#plans">Buy this program</Link>}
+          <Link className={canBuy ? "pill" : "pill red"} href={gym ? "/gym-training#book" : talk}>{gym ? "Book a visit" : "Talk to a coach"}</Link>
+          {!canBuy && <Link className="pill" href={gym ? "/online-coaching" : lengths.length ? "#plans" : "/plans"}>{gym ? "Train it online" : "See plans"}</Link>}
         </div>
       </PageHero>
       <div className="wrap"><div className="facts">{facts.map(([k, v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}</div></div>
@@ -80,6 +85,16 @@ export default async function ProgramPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {!gym && lengths.length > 0 && (
+        <section className="band ink" id="plans">
+          <div className="wrap">
+            <div className="sec-head"><div><div className="eyebrow">Plans</div><h2>Pick a length.</h2></div></div>
+            <div className="plans c3"><ProgramPlans plans={lengths} name={program.name} checkout={!!checkout} /></div>
+            <PlanNotes plans={lengths} />
+          </div>
+        </section>
+      )}
 
       <section className="band">
         <div className="wrap">

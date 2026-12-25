@@ -10,6 +10,7 @@ import { ProgramCards } from "@/components/program-cards";
 import { Quiz } from "@/components/quiz";
 import { included } from "@/content/online";
 import { onlinePrograms } from "@/content/programs";
+import { PlanNotes } from "@/components/plan-notes";
 import { getCheckout } from "@/lib/checkout";
 import { getFaqs, getPlans } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
@@ -93,7 +94,7 @@ export default async function OnlineCoaching() {
           <div className="wrap">
             <div className="sec-head"><div><div className="eyebrow">Plans</div><h2>Pick a program and a length.</h2></div></div>
             <Suspense><OnlinePlans plans={online} checkout={!!checkout} /></Suspense>
-            {online.some((p) => p.is_placeholder) && <p className="fineprint">Test prices. LMF has not confirmed online prices, and no real payment is taken.</p>}
+            <PlanNotes plans={online} />
           </div>
         </section>
       )}

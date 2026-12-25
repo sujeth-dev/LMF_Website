@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PageHero } from "@/components/parts";
 import { GymPlans, OnlinePlans } from "@/components/plans";
+import { PlanNotes } from "@/components/plan-notes";
 import { getCheckout } from "@/lib/checkout";
 import { getFacts, getPlans } from "@/lib/data";
 
@@ -26,7 +27,7 @@ export default async function Plans() {
           <div className="wrap">
             <div className="sec-head"><div><div className="eyebrow">Online coaching</div><h2>Pick a program and a length.</h2></div></div>
             <Suspense><OnlinePlans plans={online} checkout={!!checkout} /></Suspense>
-            {online.some((p) => p.is_placeholder) && <p className="fineprint">Test prices. LMF has not confirmed online prices, and no real payment is taken.</p>}
+            <PlanNotes plans={online} />
           </div>
         </section>
       )}

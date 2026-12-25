@@ -30,6 +30,20 @@ export function GymPlans({ plans }: { plans: Plan[] }) {
   );
 }
 
+/** Every length of one online program. The button buys when checkout is open. */
+export function ProgramPlans({ plans, name, checkout }: { plans: Plan[]; name: string; checkout: boolean }) {
+  return plans.map((p) => (
+    <PlanCard
+      key={p.id}
+      plan={p}
+      label={`${name} · ${months(p.duration_months)}`}
+      {...(checkout && p.price_inr
+        ? { href: `/checkout/${p.slug}`, action: `Buy ${months(p.duration_months)}` }
+        : { href: `/online-coaching?program=${p.program_slug}#coach`, action: "Talk to a coach" })}
+    />
+  ));
+}
+
 export function OnlinePlans({ plans, checkout }: { plans: Plan[]; checkout: boolean }) {
   const offered = onlinePrograms.filter((p) => plans.some((x) => x.program_slug === p.slug));
   const asked = useSearchParams().get("program");
@@ -56,16 +70,7 @@ export function OnlinePlans({ plans, checkout }: { plans: Plan[]; checkout: bool
         ))}
       </div>
       <div className="plans c3" id="online-plans" role="tabpanel" aria-labelledby={`tab-${current.slug}`}>
-        {plans.filter((p) => p.program_slug === current.slug).map((p) => (
-          <PlanCard
-            key={p.id}
-            plan={p}
-            label={`${current.name} · ${months(p.duration_months)}`}
-            {...(checkout && p.price_inr
-              ? { href: `/checkout/${p.slug}`, action: `Join for ${months(p.duration_months)}` }
-              : { href: `/online-coaching?program=${current.slug}#coach`, action: "Talk to a coach" })}
-          />
-        ))}
+        <ProgramPlans plans={plans.filter((p) => p.program_slug === current.slug)} name={current.name} checkout={checkout} />
       </div>
     </>
   );
