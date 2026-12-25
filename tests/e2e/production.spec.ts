@@ -35,6 +35,23 @@ test("test payments do not exist in production, even correctly signed", async ({
   await expect(page.locator("main form")).toHaveCount(0);
 });
 
+test("the live site may be listed by search engines, private parts may not", async ({ page, request }) => {
+  for (const path of paths) {
+    const res = await page.goto(path);
+    expect(res!.headers()["x-robots-tag"], path).toBeUndefined();
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://lmf.example${path === "/" ? "" : path}`);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://lmf.example/images/lmf-share.jpg");
+    expect((await page.locator('meta[name="description"]').getAttribute("content"))!.length, path).toBeGreaterThan(30);
+  }
+  for (const path of ["/login", "/member", "/admin", "/checkout/lean-fit-3-month", "/api/payments/razorpay"])
+    expect((await request.get(path, { maxRedirects: 0 })).headers()["x-robots-tag"], path).toContain("noindex");
+  const map = await (await request.get("/sitemap.xml")).text();
+  for (const path of paths.slice(1)) expect(map).toContain(`<loc>https://lmf.example${path}</loc>`);
+  expect(map).not.toMatch(/login|member|admin|checkout|terms/);
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://lmf.example/sitemap.xml");
+});
+
 test("landing mode serves only the landing page", async ({ page, request }) => {
   const site = "http://localhost:3201";
   await page.goto(site);

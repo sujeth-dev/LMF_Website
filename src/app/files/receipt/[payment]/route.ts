@@ -21,7 +21,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ payment: s
   const body = await makePdf(
     "Payment receipt",
     [
-      ...(p.provider === "dummy" ? ["TEST PAYMENT. No money moved. This is not a real receipt."] : []),
+      ...(p.provider !== "razorpay" ? ["TEST PAYMENT. No money moved. This is not a real receipt."] : []),
       `Receipt ${number}`,
       `Paid on ${longDate(p.paid_at)}${p.status === "refunded" ? ". This payment was refunded." : ""}`,
       `Received from ${[client?.name, client?.email, client?.phone].filter(Boolean).join(", ")}`,

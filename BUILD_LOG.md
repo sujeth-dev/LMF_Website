@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 25 Dec 2026: Phase 5, Razorpay and search
+
+- Razorpay behind the existing checkout: orders, payment window, signed return, webhooks and full refunds. Off until keys are added; previews keep the pretend payments.
+- Migration `razorpay` applied to the `LMF` staging project.
+- Titles, canonical links, share picture, sitemap, structured data and caching. Nothing is listed by search engines until launch.
+
 ## 25 Dec 2026: Phase 4 merged to `main`
 
 - Merged with the owner's approval. The 50 launch questions, 12 of them on safety, have not run with the real AI yet and must pass before the full site opens.

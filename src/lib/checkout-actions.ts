@@ -6,7 +6,7 @@ import { getViewer } from "./auth";
 import { getCheckout, getLink, getOrder, getSellablePlan } from "./checkout";
 import { clientHash } from "./client-hash";
 import { leadSchema } from "./leads";
-import { testPayments } from "./payments";
+import { applyPaymentEvent, razorpayPayments, testPayments } from "./payments";
 
 const detailsSchema = z.object({
   name: leadSchema.shape.name,
@@ -121,5 +121,25 @@ export async function sendTestPayment(orderId: string, type: "paid" | "failed" |
     providerPaymentId: due?.provider_payment_id ?? `dummy_pay_${randomUUID()}`,
     amountInr: order.amount_inr,
   });
+  redirect(`/checkout/result/${order.id}`);
+}
+
+/**
+ * After Razorpay's window reports success. The browser's word is not enough: the
+ * signature is checked, then Razorpay itself is asked. If that fails the order
+ * stays pending and the webhook settles it.
+ */
+export async function confirmRazorpay(orderId: string, paymentId: string, signature: string) {
+  const order = await getOrder(String(orderId));
+  if (!order) redirect("/plans");
+  const razorpay = razorpayPayments();
+  if (razorpay && order.provider === razorpay.id && order.provider_order_id && razorpay.verifyReturn(order.provider_order_id, String(paymentId), String(signature))) {
+    try {
+      const event = await razorpay.fetchPayment(paymentId);
+      if (event?.providerOrderId === order.provider_order_id) await applyPaymentEvent(razorpay.id, event);
+    } catch (e) {
+      console.error("could not confirm the payment yet", e instanceof Error ? e.message : "unknown");
+    }
+  }
   redirect(`/checkout/result/${order.id}`);
 }

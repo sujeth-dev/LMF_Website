@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { FaqList } from "@/components/faq-list";
+import { faqPage, JsonLd } from "@/lib/seo";
 import { LeadFormSection, TalkLine } from "@/components/lead-section";
 import { OnlineCoaches } from "@/components/online-coaches";
 import { Icon, PageHero, Tape } from "@/components/parts";
@@ -115,7 +116,7 @@ export default async function OnlineCoaching() {
         <section className="band ink" id="faqs">
           <div className="wrap split">
             <div><div className="eyebrow">FAQs</div><h2>Questions, answered.</h2><p className="talk">Still unsure? <Link href="#coach">Ask a coach</Link></p></div>
-            <FaqList faqs={faqs} />
+            <JsonLd data={faqPage(faqs)} /><FaqList faqs={faqs} />
           </div>
         </section>
       )}

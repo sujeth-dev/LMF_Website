@@ -183,28 +183,29 @@ export async function switchCode(id: string, active: boolean): Promise<ActionSta
 }
 
 // Payments and requests ------------------------------------------------------------
-/** Asks the payment company for a full refund. The payment changes when they confirm it. */
-async function refund(paymentId: string): Promise<string | null> {
+const refundSent = "Refund sent. The payment shows as refunded once the payment company confirms it.";
+/** Asks the payment company for a full refund. Null: refunded. Otherwise what to tell the admin. */
+async function refund(paymentId: string): Promise<ActionState> {
   const db = await portalDb();
   const { data: p } = await db.from("payments").select("order_id,status,provider,provider_payment_id,amount_inr").eq("id", paymentId).limit(1).maybeSingle();
-  if (!p) return "This payment was not found.";
+  if (!p) return no("This payment was not found.");
   if (p.status === "refunded") return null;
-  if (p.status !== "paid") return "Only a paid payment can be refunded.";
+  if (p.status !== "paid") return no("Only a paid payment can be refunded.");
   const { data: o } = await db.from("checkout_orders").select("provider_order_id").eq("id", p.order_id).limit(1).maybeSingle();
   const provider = paymentProvider(p.provider);
-  if (!provider || !o?.provider_order_id) return "Refunds for this payment are not available here.";
+  if (!provider || !o?.provider_order_id) return no("Refunds for this payment are not available here.");
   try {
-    await provider.refund({ providerOrderId: o.provider_order_id, providerPaymentId: p.provider_payment_id, amountInr: p.amount_inr });
-    return null;
+    const result = await provider.refund({ providerOrderId: o.provider_order_id, providerPaymentId: p.provider_payment_id, amountInr: p.amount_inr });
+    return result === "done" ? null : done(refundSent);
   } catch (e) {
     console.error("refund failed", randomUUID(), e);
-    return "The payment company did not accept the refund. Nothing changed.";
+    return no("The payment company did not accept the refund. Nothing changed.");
   }
 }
 export async function refundPayment(id: string): Promise<ActionState> {
   await requireRole("admin");
-  const problem = await refund(id);
-  if (problem) return no(problem);
+  const waiting = await refund(id);
+  if (waiting) return waiting;
   // A waiting request for the same payment is settled with it.
   const db = await portalDb();
   const { data } = await db.from("pending_actions").select("id").eq("payment_id", id).eq("status", "pending").limit(1).maybeSingle();
@@ -216,8 +217,8 @@ export async function decide(id: string, approve: boolean, _: ActionState, form:
   const { data: a } = await (await portalDb()).from("pending_actions").select("type,payment_id").eq("id", id).eq("status", "pending").limit(1).maybeSingle();
   if (!a) return no(answers.done);
   if (approve && a.type === "refund") {
-    const problem = await refund(a.payment_id!);
-    if (problem) return no(problem);
+    const waiting = await refund(a.payment_id!);
+    if (waiting) return waiting;
   }
   const trainer = String(form.get("trainer") ?? "") || null;
   if (trainer && !(await getTrainers()).some((t) => t.id === trainer)) return no(answers.trainer);

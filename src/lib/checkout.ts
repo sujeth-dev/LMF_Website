@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { getLegalText, getPlans } from "./data";
 import { activeProvider } from "./payments";
+import type { ProviderId } from "./payments/types";
 import { serverClient } from "./supabase";
 
 /** Everything an online sale needs, or null while online payment is closed. */
@@ -32,7 +33,7 @@ export type Order = {
   email: string;
   phone: string;
   amount_inr: number;
-  provider: "dummy" | "razorpay";
+  provider: ProviderId;
   provider_order_id: string | null;
 };
 

@@ -176,3 +176,18 @@ test("a price, timing and FAQ edited in the database reach the site without a de
   }).toPass({ timeout: 90_000, intervals: [5000] });
   await edit(1600, "22:00", question);
 });
+
+test("search engines get the same facts the pages show, and previews stay unlisted", async ({ page, request }) => {
+  const facts = async (path: string) => {
+    await page.goto(path);
+    return JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  };
+  expect(await facts("/")).toMatchObject({ "@type": "Organization", name: "Leon Maestro de Fitness", url: "https://lmf.example" });
+  const gyms = (await facts("/locations"))["@graph"];
+  expect(gyms.map((g: { name: string }) => g.name)).toEqual(["LMF Kammanahalli", "LMF HRBR Layout"]);
+  expect(gyms[0]).toMatchObject({ "@type": "ExerciseGym", address: { addressLocality: "Bengaluru", postalCode: "560033" }, openingHoursSpecification: { opens: "05:00", closes: "22:00" } });
+  const faq = await facts("/online-coaching");
+  for (const q of faq.mainEntity) await expect(page.locator("#faqs summary", { hasText: q.name })).toHaveCount(1);
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("<loc>");
+  expect(await (await request.get("/robots.txt")).text()).not.toContain("Sitemap");
+});

@@ -1,10 +1,19 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { siteMode } from "./lib/env";
+import { isIndexable, siteMode } from "./lib/env";
 
 const under = (path: string, roots: string[]) => roots.some((r) => path === r || path.startsWith(`${r}/`));
 
+/** Only the public pages of the live site may be listed by search engines. */
+const mayList = (path: string) => isIndexable() && !under(path, ["/member", "/trainer", "/admin", "/files", "/login", "/checkout", "/auth", "/api", "/coming-soon"]);
+
 export async function proxy(request: NextRequest) {
+  const response = await route(request);
+  if (!mayList(request.nextUrl.pathname)) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return response;
+}
+
+async function route(request: NextRequest): Promise<NextResponse> {
   const url = request.nextUrl.clone();
   // While the site is "coming soon", only the landing page is reachable.
   if (siteMode() !== "full") {

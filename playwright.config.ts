@@ -15,11 +15,12 @@ const env = {
   SUPABASE_SECRET_KEY: "test-secret",
   VERCEL_ENV: production ? "production" : "preview",
   SITE_MODE: "full",
+  SITE_URL: "https://lmf.example",
 };
 
 export default defineConfig({
   testDir: chat ? "tests/chat" : "tests/e2e",
-  testMatch: chat ? "questions.spec.ts" : production ? "production.spec.ts" : /(site|portal|roles|chat)\.spec\.ts/,
+  testMatch: chat ? "questions.spec.ts" : production ? "production.spec.ts" : /(site|portal|roles|chat|razorpay)\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: "list",
@@ -29,6 +30,9 @@ export default defineConfig({
     { name: "site", command: `until curl -sf ${health} >/dev/null; do sleep 0.2; done; npx next build && npx next start -p ${port}`, url: site, env, timeout: 120_000 },
     ...(production
       ? [{ name: "landing", command: `until curl -sf ${site} >/dev/null; do sleep 0.5; done; npx next start -p 3201`, url: "http://localhost:3201", env: { ...env, SITE_MODE: "" }, timeout: 120_000 }]
-      : []),
+      : chat ? [] : [{
+          name: "razorpay", command: `until curl -sf ${site} >/dev/null; do sleep 0.5; done; npx next start -p 3101`, url: "http://localhost:3101", timeout: 120_000,
+          env: { ...env, RAZORPAY_KEY_ID: "rzp_test_key", RAZORPAY_KEY_SECRET: "rzp-secret", RAZORPAY_WEBHOOK_SECRET: "hook-secret", RAZORPAY_API_URL: `http://127.0.0.1:${backend}/rzp` },
+        }]),
   ],
 });

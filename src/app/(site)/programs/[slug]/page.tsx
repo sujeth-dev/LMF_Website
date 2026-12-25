@@ -19,7 +19,7 @@ export const generateStaticParams = () =>
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = slug === strengthTraining.slug ? strengthTraining : programBySlug(slug);
-  return { title: p?.name, description: p?.summary };
+  return { title: p?.name, description: p && `${p.summary} ${p.detail}`.slice(0, 160).replace(/\s\S*$/, "") };
 }
 
 export default async function ProgramPage({ params }: Props) {

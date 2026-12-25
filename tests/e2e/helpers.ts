@@ -54,6 +54,7 @@ export async function fillProfile(page: Page) {
 }
 export async function check(page: Page) {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page).toHaveTitle(/LMF/); // Next adds it just after the page itself.
   for (const width of [1440, 768, 360]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => { scrollTo(100, 0); return scrollX; }), `sideways scroll at ${width} on ${page.url()}`).toBe(0);

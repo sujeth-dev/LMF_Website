@@ -1,7 +1,7 @@
 # Progress
 
 **Updated:** 25 Dec 2026
-**Current:** Phase 5 started. Phase 4 merged to `main` and answering with the real AI on the preview for visitors. The 50 launch questions have not run yet.
+**Current:** Phase 5 built on the work branch: Razorpay (tested with a stand-in, no real test payment yet) and search setup. Phase 4 merged to `main` and answering with the real AI on the preview for visitors. The 50 launch questions have not run yet.
 **Branch:** work on `claude/nifty-brahmagupta-iqhi8a`; merged to `main` on 25 Dec 2026
 
 | Phase | Status |
@@ -11,7 +11,7 @@
 | 2. Authentication, dummy payments, onboarding | Merged to `main`; tested locally and in CI with a stand-in for the login service; not yet tried on a hosted preview |
 | 3. Portals | Merged to `main`; tested locally and in CI. On the hosted preview, admin and member Google logins, sign-up approval and trainer assignment work; trainer login, uploads and check-ins not tried yet |
 | 4. AI chat | Merged to `main`. Tested locally and in CI with a scripted AI; three visitor questions right with the real one, question set not run |
-| 5. Razorpay, SEO, optimisation | Not started |
+| 5. Razorpay, SEO, optimisation | Built, not merged. Waiting for Razorpay test keys and invoice details |
 | 6. Testing and launch | Not started |
 
 ## Done
@@ -23,7 +23,7 @@
 - Phase 2: checkout with waiver and discount codes, test payments, Google and phone login, first-login profile, member home and membership pages, guarded trainer and admin entry pages
 - Phase 3: member, trainer and admin portals, check-ins with photos, plan files, payment links, refunds, reports with Excel and PDF, nightly lapse job
 - Phase 4: chat for visitors, members, trainers and admins, read-only lookups, limits, private log, chat enquiry form, question set
-- `LMF` Supabase project has the Phase 1 to 4 tables, the `chat` function, made-up demo people (`scripts/demo-data.sql`), placeholder rows, obvious test prices and test payments switched on. It is for staging only
+- `LMF` Supabase project has the Phase 1 to 5 tables, the `chat` function, made-up demo people (`scripts/demo-data.sql`), placeholder rows, obvious test prices and test payments switched on. It is for staging only
 - Brand assets, tokens, v5 styles and brand guidelines extracted and checked
 
 ## Blockers
@@ -36,6 +36,8 @@
 | Supabase project is in Frankfurt | Owner to decide | Mumbai is closer to visitors; easiest to change before real data exists |
 | Groq key in the test environment | Owner | The 50 launch questions |
 | Groq plan with enough requests a day, its data settings, and LMF's agreement that client names and figures go to a US company | Owner, LMF | Chat at launch |
+| Razorpay test keys and webhook secret, in Vercel (Preview only) | Owner | Real test payments |
+| Invoice details: business name, address, tax status | LMF | Invoices |
 | WhatsApp number | LMF | WhatsApp links |
 | Real photos; origin or licence record for placeholder pictures and icons | LMF, kit designer | Launch |
 

@@ -53,6 +53,13 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D45 | Phones, emails, notes, injuries, goals and photos are left out of what the AI can look up. Client names are sent when a trainer or admin asks about clients | Least data; the answers need names |
 | D46 | No chat on checkout pages | Nothing may cover the waiver or the pay button |
 | D47 | The assistant is called SIMBA, always shown as LMF's AI assistant | Owner's choice of name; people must still know they are talking to an AI |
+| D48 | Razorpay's test mode is its own provider, `razorpay_test`, under the same switch as pretend payments | Test records can never pass for real ones, and unconfirmed prices or terms can never be sold for real money |
+| D49 | Live keys work in production only, test keys elsewhere only | A mix-up closes payment instead of taking money by mistake |
+| D50 | After the payment window, the signature is checked and Razorpay is asked for the payment's state; webhooks settle everything else | The buyer gets in at once, and a lost or late message changes nothing |
+| D51 | Webhook events are named by payment and type, not by Razorpay's unsigned event id | Repeats and replays cannot act twice |
+| D52 | Events for payments made outside the website are answered with "received" | Razorpay switches a webhook off when it keeps being refused |
+| D53 | Only a full refund marks a payment as refunded; a partial one made in Razorpay's dashboard is logged | The site offers full refunds only |
+| D54 | Public pages may be listed only when production runs with `SITE_MODE=full`; `SITE_URL` sets the address in links and the sitemap | Launch is one switch |
 
 ## Assumptions to confirm
 

@@ -10,3 +10,10 @@ export const siteMode = (env: Env = process.env): "coming-soon" | "full" => {
 
 /** Unconfirmed facts show on previews only, never in production. */
 export const showPlaceholders = (env: Env = process.env) => !isProduction(env);
+
+/** The public address, without a slash at the end. */
+export const siteUrl = (env: Env = process.env) =>
+  (env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")).replace(/\/$/, "");
+
+/** Search engines may list only the full site in production: never previews or the landing page. */
+export const isIndexable = (env: Env = process.env) => isProduction(env) && siteMode(env) === "full";

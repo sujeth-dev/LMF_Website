@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/parts";
 import { getLegalText } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Health Disclaimer" };
+export const metadata: Metadata = { title: "Health Disclaimer", description: "What to know about your health before you train with LMF." };
 
 export default async function HealthDisclaimer() {
   const text = await getLegalText("waiver");

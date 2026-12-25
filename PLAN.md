@@ -223,18 +223,18 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 
 **Razorpay**
 
-- [ ] Razorpay provider behind the same interface; checkout, signature check on return
-- [ ] Webhooks: signature check, idempotency, out-of-order events, failure and refund events; webhook is the final source of truth
-- [ ] Server re-checks waiver acceptance before creating any Razorpay order
-- [ ] New plan, renewal, upgrade, payment links, refunds, invoices, retry after failure
-- [ ] Isolation: production accepts only the Razorpay provider with live keys; test and dummy records cannot activate a production membership
+- [x] Razorpay provider behind the same interface; checkout, signature check on return
+- [x] Webhooks: signature check, idempotency, out-of-order events, failure and refund events; webhook is the final source of truth
+- [x] Server re-checks waiver acceptance before creating any Razorpay order
+- [ ] New plan, renewal, upgrade, payment links, refunds, invoices, retry after failure (all built; the invoice needs the business name, address and tax status)
+- [x] Isolation: production accepts only the Razorpay provider with live keys; test and dummy records cannot activate a production membership
 
 **SEO and quality**
 
-- [ ] Titles, descriptions, canonicals, Open Graph images, sitemap, robots.txt
-- [ ] Structured data for gym branches and FAQs, confirmed facts only
-- [ ] Portals, checkout, login and previews not indexed; remove `noindex` from public pages only at launch
-- [ ] Images, fonts, bundles and caching; accessibility fixes
+- [x] Titles, descriptions, canonicals, Open Graph images, sitemap, robots.txt
+- [x] Structured data for gym branches and FAQs, confirmed facts only
+- [x] Portals, checkout, login and previews not indexed; remove `noindex` from public pages only at launch
+- [x] Images, fonts, bundles and caching; accessibility fixes
 
 **Acceptance criteria**
 

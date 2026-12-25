@@ -4,6 +4,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: { absolute: "LMF · Leon Maestro de Fitness · Coming soon" },
   description: "LMF, Leon Maestro de Fitness, is a strength gym in Bengaluru. Our new website is coming soon.",
+  alternates: { canonical: "/" },
 };
 
 export default function ComingSoon() {

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { isIndexable, siteUrl } from "@/lib/env";
 import "@/styles/tokens.css";
 
 // Pages are rebuilt in the background at most once a minute, so edits to
@@ -7,9 +8,14 @@ import "@/styles/tokens.css";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: { default: "LMF · Leon Maestro de Fitness", template: "%s · LMF" },
+  metadataBase: new URL(siteUrl()),
+  title: { default: "LMF · Strength gym in Bengaluru and online coaching", template: "%s · LMF" },
   description: "LMF, Leon Maestro de Fitness, is a strength gym in Bengaluru with online coaching anywhere.",
-  robots: { index: false, follow: false },
+  // Proxy.ts sends the same as a header, and keeps private pages out for good.
+  robots: isIndexable() ? undefined : { index: false, follow: false },
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: "LMF · Leon Maestro de Fitness", locale: "en_IN", url: "./", images: [{ url: "/images/lmf-share.jpg", width: 1200, height: 630, alt: "LMF, Leon Maestro de Fitness. Forge your strength." }] },
+  twitter: { card: "summary_large_image" },
   icons: { icon: "/brand/logos/favicon-32.png", apple: "/brand/logos/app-icon-180.png" },
 };
 

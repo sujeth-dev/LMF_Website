@@ -197,6 +197,28 @@ function ai(body: string): { status?: number; chunks: object[] } {
   return text(tools ? "HANDOFF" : "HANDOFF.");
 }
 
+/** Razorpay's part: orders, payments and refunds. A test decides what happens to a payment through /rzp/set. */
+const rzpPayments = new Map<string, Record<string, unknown>>();
+const rzpOrders: Record<string, unknown>[] = [];
+function rzp(req: IncomingMessage, path: string, body: string) {
+  const data = body ? JSON.parse(body) : {};
+  if (path === "/set") return rzpPayments.set(data.id, data) && data;
+  if (path === "/orders") return rzpOrders;
+  if (req.headers.authorization !== `Basic ${Buffer.from("rzp_test_key:rzp-secret").toString("base64")}`) throw new Refused(401, "bad_key");
+  if (path === "/v1/orders") {
+    const order = { ...data, id: `order_${randomUUID().replaceAll("-", "").slice(0, 14)}` };
+    rzpOrders.push(order);
+    return order;
+  }
+  const [, id, refund] = /^\/v1\/payments\/(\w+)(\/refund)?$/.exec(path) ?? [];
+  const payment = rzpPayments.get(id);
+  if (!payment) throw new Refused(400, "bad_payment");
+  if (!refund) return payment;
+  if (payment.refund_status === "full" || data.amount !== payment.amount) throw new Refused(400, "bad_refund");
+  payment.refund_status = "full";
+  return { id: "rfnd_1", payment_id: id, amount: data.amount, status: payment.slow ? "pending" : "processed" };
+}
+
 createServer(async (req, res) => {
   const url = new URL(req.url!, "http://x");
   const chunks: Buffer[] = [];
@@ -206,6 +228,7 @@ createServer(async (req, res) => {
   try {
     let result: unknown;
     if (url.pathname === "/health") result = "ok";
+    else if (url.pathname.startsWith("/rzp/")) result = rzp(req, url.pathname.slice(4), body);
     else if (url.pathname === "/ai-saw") result = aiSaw;
     else if (url.pathname === "/ai") {
       const { status, chunks } = ai(body);

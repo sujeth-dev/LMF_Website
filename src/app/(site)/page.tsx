@@ -6,6 +6,7 @@ import { CoachCarousel } from "@/components/coach-carousel";
 import { Icon, PlateEdge, Tape } from "@/components/parts";
 import { getBranches, getFacts, getTrainers } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
+import { JsonLd, organization } from "@/lib/seo";
 import { branchCount, hoursText, sharedHours } from "@/lib/format";
 
 export default async function Home() {
@@ -29,6 +30,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={organization(facts.phone)} />
       <header className="hero" id="top">
         <Link className="round" href="/locations" aria-label="Leon Maestro de Fitness, find a branch">
           <HeroBadgeArt /><img src="/brand/logos/lmf-symbol-red.svg" alt="" />

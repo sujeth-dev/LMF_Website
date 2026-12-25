@@ -108,6 +108,23 @@ The AI in these checks is a script in `tests/e2e/backend.ts`. X9 to X11 need the
 | X11 | Chat on the hosted preview as a visitor: fat loss plan, branches and lowest price, real AI | ✅ 3 of 3 correct, by the owner |
 | X12 | Chat on the hosted preview as member, trainer and admin | ⬜ |
 
+## Phase 5 results (25 Dec 2026)
+
+Razorpay in these checks is a stand-in in `tests/e2e/backend.ts`, written from Razorpay's published library and documentation. Z8 needs real test keys.
+
+| ID | Check | Result |
+|---|---|---|
+| Z1 | Lint, type-check, 46 unit tests, 4 database files | ✅ |
+| Z2 | Pay in the window, membership starts once; repeated, late and replayed webhooks change nothing | ✅ |
+| Z3 | Forged return, forged webhook, wrong amount and a sale from elsewhere activate nothing | ✅ |
+| Z4 | Failed then paid; closed window; authorised but not captured; webhook alone is enough | ✅ |
+| Z5 | Full refund, at once or confirmed later; a refund that arrives before its payment is taken on the next try | ✅ |
+| Z6 | Test keys refused in production, live keys refused elsewhere, no live sale without a webhook secret | ✅ |
+| Z7 | Production: public pages listable with canonical, description and share picture; private pages, previews and landing page not; sitemap; structured data equals the page | ✅ |
+| Z8 | Real Razorpay test mode: success, failure, closed window, webhook, refund, renewal | ⬜ needs test keys |
+| Z9 | Lighthouse on a phone profile, local production build with unconfirmed facts hidden, all public page types: performance 85+, the rest 95+ | ✅ 10 pages: performance 96 to 99, the rest 100 |
+| Z10 | Lighthouse on the hosted site | ⬜ at launch |
+
 ## Critical cases
 
 Add a result row when each one is built. Full lists sit under each phase in PLAN.md.

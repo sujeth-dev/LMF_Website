@@ -7,11 +7,15 @@ export type PaymentEvent = {
   amountInr: number;
 };
 
-/** What checkout needs from a payment company. Phase 5 adds Razorpay behind the same shape. */
+/** Real money is only ever "razorpay". The other two are tests and cannot run in production. */
+export type ProviderId = "dummy" | "razorpay_test" | "razorpay";
+
+/** What checkout needs from a payment company. */
 export interface PaymentProvider {
-  id: "dummy" | "razorpay";
+  id: ProviderId;
   createOrder(order: { id: string; amountInr: number }): Promise<{ providerOrderId: string }>;
-  /** Checks the signature and reads the event. Null means: not genuine, ignore it. */
-  verifyEvent(rawBody: string, signature: string | null): PaymentEvent | null;
-  refund(payment: { providerOrderId: string; providerPaymentId: string; amountInr: number }): Promise<void>;
+  /** Checks the signature and reads the event. Null: not genuine. "skip": genuine, but nothing to do. */
+  verifyEvent(rawBody: string, headers: Headers): PaymentEvent | "skip" | null;
+  /** Full refund. "started" means the payment changes later, when the company confirms it. */
+  refund(payment: { providerOrderId: string; providerPaymentId: string; amountInr: number }): Promise<"done" | "started">;
 }

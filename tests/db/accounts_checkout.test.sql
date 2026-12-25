@@ -44,6 +44,7 @@ select pg_temp.ok(pg_temp.buy('a', accepted => null) ->> 'error' = 'waiver', 're
 select pg_temp.ok(pg_temp.buy('a', waiver => '2020-01-01') ->> 'error' = 'waiver', 'refuses an old waiver');
 select pg_temp.ok(pg_temp.buy('a', terms => null) ->> 'error' = 'waiver', 'refuses missing terms');
 select pg_temp.ok(pg_temp.buy('a', prov => 'razorpay') ->> 'error' = 'waiver', 'placeholder terms never count for a real provider');
+select pg_temp.ok(public.quote_checkout('lean-fit-3-month', null, null, 'razorpay_test', 'rz') ->> 'amount' = '3333', 'Razorpay test mode sells like a test');
 select pg_temp.ok((select count(*) from public.checkout_orders) = 0, 'refused orders leave nothing');
 -- Price and discounts.
 select pg_temp.ok(pg_temp.buy('a', 'gym-3-month') ->> 'error' = 'plan', 'gym plans are not sold online');
