@@ -25,6 +25,29 @@ Status: ✅ passed · ❌ failed · ⬜ not run. Record only checks that were ac
 | B4 | Vercel's build output holds only `index.html`, `brand/` and `images/` | ✅ `vercel build`, run locally | 25 Dec 2026 |
 | B5 | Same on the live URL | ⬜ URL needed | |
 
+### Phase 1: public website
+
+Run on 25 Dec 2026 on the commit that adds this section, in Chromium against a local Postgres with the real migration.
+
+| ID | Check | Result |
+|---|---|---|
+| P1 | Lint, type-check, 21 unit tests, build | ✅ |
+| P2 | 15 pages: no cut-off text, no sideways scroll at 360, 768 and 1440 px; no console errors | ✅ |
+| P3 | Same pages: automated accessibility scan (axe, WCAG 2.1 AA) at 360 and 1440 px | ✅ |
+| P4 | Every internal link and section link exists; unknown pages return 404; every response is noindex | ✅ |
+| P5 | Each of the three forms saves exactly one lead with the right source; a double click saves one | ✅ |
+| P6 | Missing consent is refused, typed answers are kept; spam trap saves nothing; fourth request in an hour from one number is limited | ✅ |
+| P7 | Price, timing and FAQ edited in the database appear on the site without a build (C1) | ✅ within about a minute |
+| P8 | Visitors cannot read, add or change rows directly, nor read trainers' private columns (C2) | ✅ local, and on the `LMF` Supabase project (test rolled back) |
+| P9 | Production build with the full site on shows no unconfirmed fact in its source; Terms returns 404 | ✅ |
+| P10 | Production build in landing mode: only the landing page answers | ✅ |
+| P11 | Landing page after the move matches the old one at 360, 768 and 1440 px | ✅ only change: whiter button text |
+| P12 | Home, gym, online and program pages against v5 at 1440 and 390 px | ✅ by eye; differences listed in DECISIONS D18 to D22 |
+| P13 | Waiver matches the plan word for word (part of C4) | ✅ |
+| P14 | Hosted preview reads Supabase and saves an enquiry | ⬜ needs Vercel settings |
+| P15 | Safari, Firefox, a real phone; full keyboard and screen reader pass | ⬜ |
+| P16 | Embedded Google Maps; WhatsApp links | ⬜ needs key and number |
+
 ## Critical cases
 
 Add a result row when each one is built. Full lists sit under each phase in PLAN.md.
@@ -64,4 +87,5 @@ Run at the end of each phase, for whatever exists by then.
 
 | ID | Found | Description | Status |
 |---|---|---|---|
-| – | – | None logged | – |
+| 1 | 25 Dec 2026 | v5 headline and map cut off on phones; results card overlapped | Fixed |
+| 2 | 25 Dec 2026 | Database test left a plan switched off, hiding it from browser tests | Fixed; test now undoes itself |

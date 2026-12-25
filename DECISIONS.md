@@ -18,6 +18,16 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D10 | Commits use the repository owner's identity, with no AI attribution | README rule |
 | D11 | Original brand files live in `brand-masters/`, outside `public/` | Keeps masters separate from web versions and off the website |
 | D12 | Only `public/` is served; the landing page moved there | Vercel treats `public/` as the site root, and asset paths stay the same in Next.js |
+| D13 | Production shows the full site only with `SITE_MODE=full`; every page and form is closed until then | A missing or mistyped setting must fail safe |
+| D14 | Every content row has an `is_placeholder` mark. Previews show marked rows, production never does | Confirming a fact is one database edit, and nothing unconfirmed can slip out |
+| D15 | Added a `site_facts` table for phone, rating, years, offer and social links | These need to change without code edits and fit no other table |
+| D16 | Visitors create leads only through one database function; they have no access to the `leads` table | Duplicate, consent and rate checks cannot be skipped by calling the database directly |
+| D17 | Limit: 10 enquiries an hour per address, 3 per phone number. Addresses are stored only as one-way codes for a day | Enough for families and shared networks; no raw addresses kept |
+| D18 | The contact permission box is not pre-ticked, unlike v5 | Consent should be an action |
+| D19 | Text on Signal red is pure white, 4.6:1; the branch tag is steel | Passes the 4.5:1 target without changing the red |
+| D20 | On phones, v5's hero headlines are smaller and the drawn map is hidden | v5 cut the headline off and cropped both pins out |
+| D21 | Database edits reach the site within about a minute | Pages stay fast and keep the last good copy if the database is down |
+| D22 | Online plan buttons lead to "Talk to a coach first" until checkout exists; member login link left out | No dead ends |
 
 ## Assumptions to confirm
 
@@ -27,7 +37,7 @@ Used as defaults so work can continue.
 |---|---|---|---|
 | A1 | Sign off the spec's **[Proposed]** items: waiver records and versions, server check, re-consent on renewals, separate health consent, extra tables, chat limits, chat privacy and log deletion, shared definitions | Build as proposed | Phases 1–4 |
 | A2 | Does a paid sign-up wait for admin approval? §3 gives access after payment; §7 lists sign-ups to approve | Access is immediate; approval covers the check and trainer assignment | Phases 2–3 |
-| A3 | v5 has five online programs with three lengths each; the spec's `plans` table has no program | Add a program field, so one program and length is one plan | Phase 1 |
+| A3 | v5 has five online programs with three lengths each; the spec's `plans` table has no program | Add a program field, so one program and length is one plan. Built | Phase 1 |
 | A4 | v5 shows gym prices and a "book a visit" form; the spec's plans are online only | Gym prices use the same source, marked `gym` and not purchasable; visits are saved as leads with their interest and branch | Phase 1 |
 | A5 | Plans, about, locations, contact, checkout, onboarding, progress, trainer plans, check-ins, analytics and chat have no v5 page | Compose from v5 components, review on preview | Phases 1–4 |
 | A6 | Checkout must exist before a membership does | Add a checkout order record; `payments` links to the membership after success | Phase 2 |

@@ -1,0 +1,178 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const pages = [
+  "/", "/gym-training", "/online-coaching", "/plans", "/about", "/locations", "/contact", "/health-disclaimer", "/terms",
+  "/programs/strength-training", "/programs/lean-fit", "/programs/bear-build", "/programs/model-fit", "/programs/athlete-fit", "/programs/longevity-fit",
+];
+const sql = async (query: string) =>
+  (await fetch("http://127.0.0.1:54399/owner-sql", { method: "POST", body: query })).json();
+const unique = () => `9${String(Math.floor(Math.random() * 1e9)).padStart(9, "0")}`;
+/** Each test sends from its own address, so the hourly limit does not mix tests. */
+const from = (page: Page) => page.setExtraHTTPHeaders({ "x-real-ip": `10.0.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}` });
+
+for (const path of pages) {
+  test(`${path} works at every width and passes the accessibility scan`, async ({ page }) => {
+    const problems: string[] = [];
+    page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+    page.on("pageerror", (e) => problems.push(e.message));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const width of [1440, 768, 360]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await expect(page.locator("h1")).toHaveCount(1);
+      const cut = await page.evaluate(() => {
+        const wide = innerWidth;
+        return [...document.querySelectorAll("h1,h2,h3,h1 *,p,a,button,input,select,label,li")]
+          .filter((e) => {
+            const r = e.getBoundingClientRect();
+            return r.width > 1 && r.right > wide + 1 && !e.closest(".track,.tape,.hp");
+          })
+          .map((e) => `${e.tagName} ${e.textContent?.slice(0, 30)}`);
+      });
+      expect(cut, `cut off at ${width}`).toEqual([]);
+      expect(await page.evaluate(() => { scrollTo(100, 0); return scrollX; }), `sideways scroll at ${width}`).toBe(0);
+      if (width !== 768) {
+        const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+        expect(violations.map((v) => `${width} ${v.id}: ${v.nodes.map((n) => n.target + " " + (n.any[0]?.message ?? "")).join(" | ")}`)).toEqual([]);
+      }
+    }
+    expect(problems).toEqual([]);
+  });
+}
+
+test("every internal link and section anchor exists", async ({ request, page }) => {
+  const seen = new Map<string, Set<string>>();
+  for (const path of pages) {
+    await page.goto(path);
+    for (const href of await page.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")!))) {
+      if (!href.startsWith("/") && !href.startsWith("#")) continue;
+      const u = new URL(href, `http://localhost:3100${path}`);
+      seen.set(u.pathname, (seen.get(u.pathname) ?? new Set()).add(u.hash.slice(1)));
+    }
+  }
+  for (const [path, anchors] of seen) {
+    const res = await request.get(path);
+    expect(res.status(), path).toBe(200);
+    expect(res.headers()["x-robots-tag"]).toContain("noindex");
+    const html = await res.text();
+    for (const a of anchors) if (a) expect(html, `${path}#${a}`).toContain(`id="${a}"`);
+  }
+  expect((await request.get("/nope")).status()).toBe(404);
+});
+
+test("book a visit saves one lead, even when sent twice", async ({ page }) => {
+  const phone = unique();
+  await from(page);
+  await page.goto("/gym-training");
+  await page.getByLabel("Full name").fill("Visit Test");
+  await page.getByLabel("Mobile number").fill(phone);
+  await page.getByLabel("HRBR Layout").check();
+  await page.getByLabel("Evening").check();
+  await page.getByRole("button", { name: "Request a visit" }).click();
+  await expect(page.getByText("Tick the box so we can contact you.")).toBeVisible();
+  await expect(page.getByLabel("Full name")).toHaveValue("Visit Test");
+  await expect(page.getByLabel("HRBR Layout")).toBeChecked();
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Request a visit" }).dblclick();
+  await expect(page.getByText("Visit requested.")).toBeVisible();
+  const saved = await sql(`select source, interest, branch_slug, preferred_time, contact_consent_at is not null as consent from leads where phone = '+91${phone}'`);
+  expect(saved).toEqual([{ source: "form", interest: "gym", branch_slug: "hrbr-layout", preferred_time: "Evening", consent: true }]);
+});
+
+test("an enquiry is saved with its message", async ({ page }) => {
+  const phone = unique();
+  await from(page);
+  await page.goto("/contact");
+  await page.getByLabel("Full name").fill("Enquiry Test");
+  await page.getByLabel("Mobile number").fill(phone);
+  await page.getByLabel("Online coaching").check();
+  await page.getByLabel("Your question").fill("O'Brien; drop table leads; --");
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(page.getByText("Enquiry sent.")).toBeVisible();
+  expect(await sql(`select source, interest, message from leads where phone = '+91${phone}'`)).toEqual([
+    { source: "form", interest: "online", message: "O'Brien; drop table leads; --" },
+  ]);
+});
+
+test("the quiz suggests a program and the coach form keeps it", async ({ page }) => {
+  const phone = unique();
+  await from(page);
+  await page.goto("/online-coaching");
+  await page.getByRole("button", { name: "Build muscle" }).click();
+  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Next", exact: true }).click();
+  await expect(page.getByText("We suggest Bear Build.")).toBeVisible();
+  await page.locator("#quiz").getByRole("link", { name: "Talk to a coach" }).click();
+  await expect(page.getByRole("combobox", { name: "Program" })).toHaveValue("bear-build");
+  await page.getByLabel("Full name").fill("Coach Test");
+  await page.getByLabel("Mobile number").fill(phone);
+  await page.locator("#coach").getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Request a call" }).click();
+  await expect(page.getByText("Request sent.")).toBeVisible();
+  expect(await sql(`select source, program_slug from leads where phone = '+91${phone}'`)).toEqual([
+    { source: "coach_first", program_slug: "bear-build" },
+  ]);
+});
+
+test("a filled spam trap saves nothing", async ({ page }) => {
+  const phone = unique();
+  await from(page);
+  await page.goto("/contact");
+  await page.getByLabel("Full name").fill("Bot");
+  await page.getByLabel("Mobile number").fill(phone);
+  await page.locator("[name=company]").evaluate((e: HTMLInputElement) => { e.value = "Spam Ltd"; });
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(page.getByText("Enquiry sent.")).toBeVisible();
+  expect(await sql(`select 1 from leads where phone = '+91${phone}'`)).toEqual([]);
+});
+
+test("repeat enquiries from one number are limited, with a number to call", async ({ page }) => {
+  const phone = unique();
+  await from(page);
+  for (let i = 0; i < 4; i++) {
+    await page.goto("/contact");
+    await page.getByLabel("Full name").fill("Repeat Test");
+    await page.getByLabel("Mobile number").fill(phone);
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await expect(page.getByText(i < 3 ? "Enquiry sent." : "We already have a few requests from you.")).toBeVisible();
+  }
+  expect(await sql(`select count(*)::int as n from leads where phone = '+91${phone}'`)).toEqual([{ n: 3 }]);
+});
+
+test("menu, trainer filter, plan tabs and slider work", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Menu" }).click();
+  await page.locator("#navlinks").getByRole("link", { name: "Pricing" }).click();
+  await expect(page).toHaveURL("/plans");
+  await expect(page.locator("#navlinks")).not.toHaveClass(/show/);
+  await page.getByRole("tab", { name: "Lean Fit" }).press("ArrowRight");
+  await expect(page.getByRole("tab", { name: "Bear Build" })).toBeFocused();
+  await expect(page.locator("#online-plans")).toContainText("Bear Build · 3 months");
+  await page.goto("/");
+  await page.getByRole("button", { name: /^HRBR Layout · 3/ }).click();
+  await expect(page.locator(".coach")).toHaveCount(3);
+  await page.getByRole("slider").fill("80");
+  await expect(page.locator(".ba")).toHaveAttribute("style", /80%/);
+});
+
+test("a price, timing and FAQ edited in the database reach the site without a deployment", async ({ page }) => {
+  test.setTimeout(100_000);
+  const edit = (price: number, closes: string, q: string) => sql(`
+    update plans set price_inr = ${price} where slug = 'gym-1-month';
+    update branches set closes_at = '${closes}';
+    update faqs set question = '${q}' where id = (select id from faqs where section = 'online' order by sort limit 1);`);
+  const [{ question }] = await sql("select question from faqs where section = 'online' order by sort limit 1");
+  await edit(4321, "21:30", "Edited question?");
+  await expect(async () => {
+    await page.goto("/gym-training");
+    await expect(page.getByText("₹4,321").first()).toBeVisible({ timeout: 500 });
+    await expect(page.locator(".phero")).toContainText("5 AM to 9:30 PM", { timeout: 500 });
+    await page.goto("/online-coaching");
+    await expect(page.getByText("Edited question?")).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 90_000, intervals: [5000] });
+  await edit(1600, "22:00", question);
+});

@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 25 Dec 2026: Phase 1, public website
+
+- Next.js app with fifteen public pages, shared components from v5, and the landing page behind `SITE_MODE`. Visible changes from v5 are D18 to D22 in DECISIONS.md.
+- Database: eight tables with access rules, and one function that saves enquiries. Applied to the `LMF` Supabase project with placeholder rows.
+- Three forms: visit, enquiry, coach call.
+- Tests: unit, database access, browser (preview and production builds), and a GitHub Actions workflow.
+- Found and fixed while testing: clipped phone headlines and map from v5; low contrast in the phone tape.
+
 ## 25 Dec 2026: brand assets
 
 - Added original brand files (`brand-masters/`), web versions (`public/brand/`, `public/images/`), `src/styles/tokens.css`, v5 component styles and `docs/BRAND_GUIDELINES.md`.

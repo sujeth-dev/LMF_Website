@@ -2,7 +2,7 @@
 
 Six phases, built from [LMF-FINAL-PLAN.md](LMF-FINAL-PLAN.md) ("the spec"; § numbers below refer to it). The spec wins over designs and older guides. The project owner's phase order wins over the spec's step order: dummy payments first, Razorpay after the portals and chat.
 
-**Status:** preliminary milestone built. Phase 1 has not started and waits for the go-ahead. See [PROGRESS.md](PROGRESS.md).
+**Status:** Phase 1 built and tested locally; hosted checks remain. See [PROGRESS.md](PROGRESS.md).
 
 ## How to work
 
@@ -63,25 +63,30 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 
 **Foundation**
 
-- [ ] Next.js, TypeScript, ESLint, Vitest, Playwright, GitHub Actions; `.env.example` with names only
-- [ ] Bring in the v5 page markup from the design artifact in §1, using the committed brand assets and styles; replace real people's names and results with placeholders before committing (DECISIONS D9)
-- [ ] Move the landing page into the app behind `SITE_MODE`, removing `public/index.html` and `vercel.json`; confirm production still shows it
-- [ ] Shared styles and components: header, footer, pill, chip, card, steel band, plate edge, tape, carousel, before/after slider, form fields
-- [ ] Migrations for public tables: `branches`, `plans`, `faqs`, `trainers`, `legal_texts`, `leads`, with RLS; seed with clearly marked placeholders
+- [x] Next.js, TypeScript, ESLint, Vitest, Playwright, GitHub Actions; `.env.example` with names only
+- [x] Bring in the v5 page markup from the design artifact in §1, using the committed brand assets and styles; replace real people's names and results with placeholders before committing (DECISIONS D9)
+- [x] Move the landing page into the app behind `SITE_MODE`, removing `public/index.html`; `vercel.json` now only names the framework
+- [x] Shared styles and components: header, footer, pill, chip, card, steel band, plate edge, tape, carousel, before/after slider, form fields
+- [x] Migrations for public tables: `branches`, `plans`, `faqs`, `trainers`, `legal_texts`, `leads`, with RLS; seed with clearly marked placeholders
 
 **Pages**
 
-- [ ] Home, gym training, online coaching (with goal quiz), program page
-- [ ] Plans, about, locations, contact, composed from v5 components (no v5 page exists for these)
-- [ ] Health Disclaimer page with the exact §3.1 text; Terms & Conditions page marked "awaiting LMF text", not indexed
-- [ ] Settle red button and small red label contrast (brand guidelines, Open points)
-- [ ] Not-found and error pages
+- [x] Home, gym training, online coaching (with goal quiz), program page
+- [x] Plans, about, locations, contact, composed from v5 components (no v5 page exists for these)
+- [x] Health Disclaimer page with the exact §3.1 text; Terms & Conditions page marked "awaiting LMF text", not indexed
+- [x] Settle red button and small red label contrast (brand guidelines, Open points)
+- [x] Not-found and error pages
 
 **Integrations**
 
-- [ ] Enquiry, "book a visit" and "Talk to a coach first" forms: server validation, rate limit, spam trap, saved to `leads` with the right source
-- [ ] Google Maps for each branch, with a directions link that works without the map
-- [ ] WhatsApp links from one configured number
+- [x] Enquiry, "book a visit" and "Talk to a coach first" forms: server validation, rate limit, spam trap, saved to `leads` with the right source
+- [ ] Google Maps for each branch, with a directions link that works without the map (built; the embedded map waits for an API key)
+- [ ] WhatsApp links from one configured number (built; hidden until LMF gives the number)
+
+**Hosted checks still to do**
+
+- [ ] Add the Supabase values to Vercel, then open the preview and send one test enquiry
+- [ ] After merging, confirm production still shows the landing page
 
 **Acceptance criteria**
 

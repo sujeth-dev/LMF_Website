@@ -1,0 +1,75 @@
+/* Small additions to the v5 styles: accessibility fixes and parts v5 did not draw. */
+
+/* Small text on Signal red: pure white reaches 4.6:1, brand white only 4.3:1. */
+.pill.red,.chip.red,.filters button[aria-pressed=true],.tabs button[aria-selected=true]{color:#fff}
+.plan.hl small,.plan.hl .per,.plan.hl ul{color:#fff}
+.plan.hl ul{border-color:rgba(255,255,255,.35)}
+/* Red text below 24px is off-brand and too faint. */
+.bc .tag{color:var(--text-body)}
+.inp::placeholder{color:#8A9199}
+
+.skip{position:absolute;left:-999px;top:0;z-index:50;background:var(--white);color:var(--black);padding:12px 18px;font-weight:700}
+.skip:focus{left:12px;top:12px}
+main{display:block}
+summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.pr,.per{font-family:var(--disp)}
+.plan .per{font-family:var(--body-inr)}
+
+/* One-of-many choices as real radio buttons, drawn like v5's .seg buttons */
+fieldset.fld{border:0;margin:0;padding:0}
+fieldset.fld legend{padding:0;margin-bottom:8px}
+.seg label{flex:1 1 0;position:relative;display:flex}
+.seg label input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.seg label span{flex:1;display:grid;place-items:center;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(154,161,169,.35);color:#DADDE0;font:600 14px var(--body);text-align:center}
+.seg input:checked+span{background:var(--white);border-color:var(--white);color:var(--black)}
+.seg input:focus-visible+span{outline:3px solid var(--white);outline-offset:3px}
+
+/* Form messages */
+.err{font-size:14px;font-weight:600;color:var(--white);display:flex;gap:8px}
+.err::before{content:"";flex:none;width:4px;border-radius:2px;background:var(--red)}
+.inp[aria-invalid=true]{border-color:var(--red)}
+.formnote{color:var(--text-body);font-size:15px}
+.hp{position:absolute;left:-9999px}
+.pill[disabled]{opacity:.6;cursor:progress}
+.saved{display:grid;gap:14px}
+.saved:focus{outline:none}
+
+/* v5's photo caption rule also caught this chip and stretched it */
+.coach .ph .chip{bottom:auto;left:auto;color:#fff}
+
+/* Preview-only markers */
+.await{color:var(--text-muted)}
+.icons .await{display:block;opacity:.75}
+
+/* Pages composed from v5 parts */
+.prose{max-width:760px;display:grid;gap:18px;color:var(--text-body)}
+.prose h2{color:var(--white);font-size:clamp(24px,2.6vw,34px);line-height:1.1}
+.docmeta{color:var(--text-muted);font-size:14px}
+.mapframe{margin-top:18px;aspect-ratio:16/8;width:100%;border:0;border-radius:14px;display:block;background:var(--ink2)}
+.cta-gap{margin-top:0}
+.feature-photo{min-height:clamp(260px,34vw,440px);background:var(--leak),url(/images/dumbbells-placeholder.webp) center/cover}
+.oc h3{overflow-wrap:anywhere}
+
+/* v5 headlines ran off the side of phones */
+html{overflow-x:clip}
+@media(max-width:520px){
+  .hero h1{font-size:min(54px,11.6vw)}
+  .phero h1{font-size:min(48px,11.2vw)}
+  /* v5 overlapped the weights and the rating here */
+  .rinfo{grid-template-columns:minmax(0,1fr)}
+  .rinfo .ri{grid-column:1;grid-row:auto;border-left:0;border-right:0}
+  /* v5 cropped both pins out of the map here; the branch cards below say the same */
+  .map{display:none}
+  .map+div{position:relative;margin-top:-96px}
+}
+@media(max-width:760px){
+  .row2{gap:18px}
+  .map{height:auto}
+  .map svg{aspect-ratio:1.8}
+  /* Black on red needs large type: 19px bold or more */
+  .tape .run{font-size:19px}
+  .mapframe{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
+}

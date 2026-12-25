@@ -1,0 +1,65 @@
+"use client";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useRef, useState } from "react";
+import { onlinePrograms } from "@/content/programs";
+import type { Plan } from "@/lib/data/types";
+import { months, rupees } from "@/lib/format";
+
+function PlanCard({ plan, label, href, action }: { plan: Plan; label: string; href: string; action: string }) {
+  const perMonth = plan.price_inr && Math.round(plan.price_inr / plan.duration_months);
+  return (
+    <article className={`plan card${plan.highlight ? " hl" : ""}`} data-plan={plan.slug}>
+      {plan.highlight && <span className="tag">{plan.highlight}</span>}
+      <small>{label}</small>
+      <div className="pr">{plan.price_inr ? rupees(plan.price_inr) : "₹[Price]"}</div>
+      {perMonth && <p className="per">{plan.duration_months === 1 ? "Pay monthly" : `${rupees(perMonth)} a month`}</p>}
+      <ul>{plan.inclusions.map((x) => <li key={x}>{x}</li>)}</ul>
+      <Link className={`pill sm ${plan.highlight ? "dark" : "red"}`} href={href} aria-label={`${action}: ${plan.name}`}>{action} →</Link>
+    </article>
+  );
+}
+
+export function GymPlans({ plans }: { plans: Plan[] }) {
+  return (
+    <div className="plans">
+      {plans.map((p) => (
+        <PlanCard key={p.id} plan={p} label={months(p.duration_months)} href="/gym-training#book" action="Enquire" />
+      ))}
+    </div>
+  );
+}
+
+export function OnlinePlans({ plans }: { plans: Plan[] }) {
+  const offered = onlinePrograms.filter((p) => plans.some((x) => x.program_slug === p.slug));
+  const asked = useSearchParams().get("program");
+  const [picked, setPicked] = useState<string | null>(null);
+  const current = offered.find((p) => p.slug === (picked ?? asked)) ?? offered[0];
+  const tabs = useRef<HTMLDivElement>(null);
+  if (!current) return null;
+
+  const onKey = (e: React.KeyboardEvent) => {
+    const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!move) return;
+    e.preventDefault();
+    const i = (offered.indexOf(current) + move + offered.length) % offered.length;
+    setPicked(offered[i].slug);
+    (tabs.current?.children[i] as HTMLElement | undefined)?.focus();
+  };
+  return (
+    <>
+      <div className="tabs" role="tablist" aria-label="Program" ref={tabs} onKeyDown={onKey}>
+        {offered.map((p) => (
+          <button key={p.slug} id={`tab-${p.slug}`} type="button" role="tab" aria-controls="online-plans" aria-selected={p === current} tabIndex={p === current ? 0 : -1} onClick={() => setPicked(p.slug)}>
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <div className="plans c3" id="online-plans" role="tabpanel" aria-labelledby={`tab-${current.slug}`}>
+        {plans.filter((p) => p.program_slug === current.slug).map((p) => (
+          <PlanCard key={p.id} plan={p} label={`${current.name} · ${months(p.duration_months)}`} href={`/online-coaching?program=${current.slug}#coach`} action="Talk to a coach" />
+        ))}
+      </div>
+    </>
+  );
+}

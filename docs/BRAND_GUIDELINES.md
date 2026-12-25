@@ -204,6 +204,6 @@ Drive and the design artifacts open only for the ArcLabs account.
 ## Open points
 
 - **Logo red** `#FF0000` and Signal red `#E2241F` differ. The kit keeps both; LMF has not confirmed.
-- **Red buttons:** v5 puts 15 px white text on red, at 4.3:1. That misses the 4.5:1 target for small text, and black on red does too. Options are larger bold button text (19 px) or a slightly darker red for buttons. Decide in Phase 1.
-- **Small red labels:** v5 sets the 11 px branch tag in red, against the 24 px rule. Use steel or white instead.
+- **Red buttons:** settled in Phase 1. Text on Signal red is pure white `#FFF`, 4.6:1.
+- **Small red labels:** settled in Phase 1. The branch tag is steel.
 - **Archivo** is in v5 but not in the brand guidelines. Kept because v5 is approved.
