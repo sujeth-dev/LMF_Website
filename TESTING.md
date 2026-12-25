@@ -11,8 +11,8 @@ Status: ✅ passed · ❌ failed · ⬜ not run. Record only checks that were ac
 | L1 | Renders at 360, 768, 844 (landscape) and 1440 px with no sideways scroll | ✅ Chromium | 25 Dec 2026 |
 | L2 | No failed requests or console errors | ✅ Chromium, local server | 25 Dec 2026 |
 | L3 | Official logo, brand fonts and colours display | ✅ by eye, 360 and 1440 px | 25 Dec 2026 |
-| L4 | Live Vercel URL loads over HTTPS | ⬜ no Vercel project linked | |
-| L5 | Planning files are not served on the live URL | ⬜ after deployment | |
+| L4 | Live Vercel URL loads over HTTPS | ⬜ deployed; URL not yet opened | |
+| L5 | Planning files are not served on the live URL | ⬜ URL needed | |
 | L6 | Safari, Firefox and a real phone | ⬜ | |
 
 ## Critical cases

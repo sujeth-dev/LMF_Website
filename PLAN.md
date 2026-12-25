@@ -49,7 +49,8 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 - [x] Standalone `index.html` with the official logo and brand colours
 - [x] Checked at 360, 768, 844 and 1440 px
 - [x] Pushed to GitHub
-- [ ] Vercel project connected to the repo and the live URL checked *(owner action)*
+- [x] Vercel project connected; first deployment succeeded
+- [ ] Live URL opened and checked
 
 ---
 

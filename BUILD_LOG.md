@@ -21,4 +21,5 @@ Newest first.
 
 | Date | Commit | Environment | URL | Result |
 |---|---|---|---|---|
+| 25 Dec 2026 | `26d0e7b` | Vercel, from `main` | Not recorded yet | Vercel reports success; page not opened |
 | 25 Dec 2026 | `892ee0d` | – | – | Not deployed: GitHub shows no Vercel project linked |

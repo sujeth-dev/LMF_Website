@@ -6,7 +6,7 @@
 
 | Phase | Status |
 |---|---|
-| Landing page | Built and pushed; not live yet |
+| Landing page | Merged to `main`; Vercel reports the deployment succeeded; live URL not yet opened and checked |
 | 1. Foundation and public website | Not started |
 | 2. Authentication, dummy payments, onboarding | Not started |
 | 3. Portals | Not started |
@@ -24,7 +24,7 @@
 
 | Blocker | Who | Holds up |
 |---|---|---|
-| No Vercel project linked to the repo | Owner | Live landing page, all previews |
+| Live URL not recorded or checked | Owner to share the URL | Closing the landing page milestone |
 | Go-ahead for Phase 1 | Owner | Everything after this |
 | Supabase staging project and keys | Owner | Live data in Phase 1; schema work can start on local Postgres |
 | Build environment cannot reach Supabase, Vercel or Razorpay hosts | Owner, environment network settings | Checking hosted services from agent sessions |
