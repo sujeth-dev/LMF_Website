@@ -204,7 +204,7 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 - [x] Visitor lead form (`source = chat`), submitted by the visitor and never by the AI
 - [x] Privacy filter: injuries, health conditions and photos never sent to the model
 - [ ] 50-question test set (§8.6), run on both candidate models; choose on accuracy and cost (written; needs the AI key to run)
-- [x] Cross-module pass: site, checkout, portals, leads and chat all consistent
+- [ ] Cross-module pass: site, checkout, portals, leads and chat all consistent
 
 **Acceptance criteria**
 
