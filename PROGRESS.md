@@ -1,7 +1,7 @@
 # Progress
 
 **Updated:** 25 Dec 2026
-**Current:** Phase 3 built on the work branch, not merged. Real sign-in not tested yet (see Blockers).
+**Current:** Phase 3 merged to `main`. Trainer login and file uploads not tried on the hosted preview yet.
 **Branch:** work on `claude/nifty-brahmagupta-iqhi8a`; merged to `main` on 25 Dec 2026
 
 | Phase | Status |
@@ -9,7 +9,7 @@
 | Landing page | Live at https://lmfwebsite.vercel.app and checked |
 | 1. Foundation and public website | Merged to `main`; tested locally and in CI; full site not yet checked on a hosted preview |
 | 2. Authentication, dummy payments, onboarding | Merged to `main`; tested locally and in CI with a stand-in for the login service; not yet tried on a hosted preview |
-| 3. Portals | Built; tested locally with a stand-in for the login and file services; not yet opened on a hosted preview |
+| 3. Portals | Merged to `main`; tested locally and in CI. On the hosted preview, admin and member Google logins, sign-up approval and trainer assignment work; trainer login, uploads and check-ins not tried yet |
 | 4. AI chat | Not started |
 | 5. Razorpay, SEO, optimisation | Not started |
 | 6. Testing and launch | Not started |
@@ -29,7 +29,7 @@
 
 | Blocker | Who | Holds up |
 |---|---|---|
-| Google OAuth client, added in Supabase, with the preview and live `/auth/callback` addresses allowed | Owner | Google sign-in |
+| Google sign-in works on the preview. The live `/auth/callback` address still has to be allowed in Supabase, and the Google app published | Owner | Google sign-in at launch |
 | SMS provider and DLT registration, added in Supabase | Owner, LMF | Phone codes to real numbers; Supabase test numbers work before that |
 | Google Maps Embed API key | Owner | Embedded maps; directions links work without it |
 | Supabase project is in Frankfurt | Owner to decide | Mumbai is closer to visitors; easiest to change before real data exists |
@@ -40,7 +40,7 @@ Launch blockers are in DECISIONS.md.
 
 ## Next action
 
-On the hosted preview, log in with the three demo numbers (needs Supabase test numbers, see `scripts/demo-data.sql`) and try one upload. Merge Phase 3 when the owner agrees. Then Phase 4, first task: chat tables.
+Phase 4, first task: chat tables. Still owed from Phase 3, skipped by the owner for now: on the hosted preview, log in as a trainer, upload a plan file, send a check-in with a photo and review it.
 
 **Visual source of truth:** docs/BRAND_GUIDELINES.md, `src/styles/` and `public/brand/`.
 **Page designs:** the artifact links in LMF-FINAL-PLAN.md §1 hold the v5 pages, CSS and brand kit. They open only for the owner's account. The `/mnt/project-files` path is not available in agent sessions.

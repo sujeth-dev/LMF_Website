@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 25 Dec 2026: Phase 3 merged to `main`
+
+- Merged with the owner's approval. Trainer login and file uploads on the hosted preview are still to be tried.
+
 ## 25 Dec 2026: Phase 3, portals
 
 - Member: dashboard, plan, weekly check-in with photo and chart, membership with receipts and requests, profile editing.

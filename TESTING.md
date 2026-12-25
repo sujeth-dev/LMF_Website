@@ -69,7 +69,8 @@ Run on 25 Dec 2026 on the commit that adds this section, in Chromium against a l
 | Q13 | Private pages: closed to visitors, noindex, not stored by browsers or caches (C14) | ✅ |
 | Q14 | New pages at 360, 768 and 1440 px: accessibility scan, no cut-off text, compared with v5 by eye | ✅ |
 | Q15 | Q3, Q6, Q7, Q9 and Q12 in short form on the `LMF` Supabase project, rolled back; its functions, columns, constraints and policies match the tested ones | ✅ |
-| Q16 | Real Google sign-in and real text messages, on a hosted preview | ⬜ needs settings |
+| Q16 | Real Google sign-in on a hosted preview | ✅ |
+| Q17 | Real text messages | ⬜ needs an SMS provider |
 
 ## Phase 3 results (25 Dec 2026)
 
@@ -85,7 +86,8 @@ Run on 25 Dec 2026 on the commit that adds this section, in Chromium against a l
 | R8 | Excel and PDF hold the page's figures; names cannot run as formulas; closed to others | ✅ |
 | R9 | Portal pages at 360, 768 and 1440 px: accessibility scan, nothing cut off, compared with v5 by eye | ✅ |
 | R10 | `LMF` Supabase project: functions, columns, constraints, grants, policies and views match the tested ones; short role check, rolled back; nightly job scheduled | ✅ |
-| R11 | Portals on a hosted preview with real login and file storage | ⬜ needs test numbers |
+| R11 | Hosted preview: Google login as admin and as member, approve sign-ups, assign a trainer | ✅ |
+| R12 | Hosted preview: trainer login, plan file and photo uploads, check-in and review, pause approval | ⬜ skipped by the owner for now |
 
 ## Critical cases
 
