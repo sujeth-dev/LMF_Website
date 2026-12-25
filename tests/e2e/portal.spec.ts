@@ -30,6 +30,7 @@ test("buy, pay, log in with Google, fill the profile, renew and upgrade", async 
 
   await accept(page).check();
   await page.getByRole("button", { name: "Pay ₹3,333" }).click();
+  await expect(page.getByRole("heading", { name: "₹3,333" })).toBeVisible(); // Else the check may start on the page being left.
   await check(page);
   await page.getByRole("button", { name: "Payment fails" }).click();
   await expect(page.getByRole("heading", { name: "Payment failed." })).toBeVisible();
