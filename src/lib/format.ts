@@ -46,3 +46,16 @@ export const whatsappUrl = (number: string | undefined, text: string) => {
   const digits = number?.replace(/\D/g, "");
   return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : null;
 };
+
+/** Today in India, as "2026-12-25". */
+export const today = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(now);
+
+/** Whole days from one date to another, both as "2026-12-25". */
+export const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+
+/** "2026-12-25" → "25 Dec 2026". Full timestamps are shown as the date in India. */
+export const longDate = (value: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: value.length > 10 ? "Asia/Kolkata" : "UTC" }).format(new Date(value));
+
+/** "arjun@example.com" → "a•••@example.com" */
+export const maskEmail = (email: string) => email.replace(/^(.).*(?=@)/, "$1•••");

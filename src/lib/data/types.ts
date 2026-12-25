@@ -66,5 +66,6 @@ export type LegalText = {
   title: string;
   body: string;
   consent_label: string | null;
+  is_placeholder: boolean;
   published_at: string;
 };

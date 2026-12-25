@@ -48,6 +48,29 @@ Run on 25 Dec 2026 on the commit that adds this section, in Chromium against a l
 | P15 | Safari, Firefox, a real phone; full keyboard and screen reader pass | ⬜ |
 | P16 | Embedded Google Maps; WhatsApp links | ⬜ needs key and number |
 
+### Phase 2: checkout, payments, login, profile
+
+Run on 25 Dec 2026 on the commit that adds this section, in Chromium against a local Postgres with the real migrations. Login used a stand-in for Supabase's login service.
+
+| ID | Check | Result |
+|---|---|---|
+| Q1 | Lint, type-check, 28 unit tests, database checks, 30 preview and 4 production browser tests | ✅ |
+| Q2 | Buy, failed payment, pending, success, log in, profile, renew, upgrade: with Google. Buy, log in, profile: with a phone code | ✅ stand-in login |
+| Q3 | No order without a tick, or with an old or missing waiver or terms version, from a changed page or by calling the database directly (C3) | ✅ |
+| Q4 | Waiver on the summary matches the stored §3.1 text; box starts unticked, also on renewal (C4) | ✅ |
+| Q5 | Acceptance keeps both versions and the time; change, delete and truncate refused, even for the database owner (C5) | ✅ |
+| Q6 | Failed, pending and wrong-amount reports activate nothing (C6) | ✅ |
+| Q7 | Same report five times at once, and a second report of the same payment: one membership, one payment (C7) | ✅ |
+| Q8 | Production build refuses test payments, even correctly signed and with the database switch left on (C8) | ✅ |
+| Q9 | Login links only on a verified Google email or a confirmed phone code; unverified, password, shared-phone and second logins do not (C9) | ✅ |
+| Q10 | Price and discount changes in the page are refused; code dates, limits and ₹1 minimum | ✅ |
+| Q11 | Plan dates follow midnight in India; renewals leave no gap or overlap | ✅ |
+| Q12 | Members read only their own rows and cannot change role, dates or payments; wrong-role pages redirect | ✅ |
+| Q13 | Private pages: closed to visitors, noindex, not stored by browsers or caches (C14) | ✅ |
+| Q14 | New pages at 360, 768 and 1440 px: accessibility scan, no cut-off text, compared with v5 by eye | ✅ |
+| Q15 | Q3, Q6, Q7, Q9 and Q12 in short form on the `LMF` Supabase project, rolled back; its functions, columns, constraints and policies match the tested ones | ✅ |
+| Q16 | Real Google sign-in and real text messages, on a hosted preview | ⬜ needs settings |
+
 ## Critical cases
 
 Add a result row when each one is built. Full lists sit under each phase in PLAN.md.

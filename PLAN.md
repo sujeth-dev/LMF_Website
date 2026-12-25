@@ -106,31 +106,36 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 
 **Accounts and roles**
 
-- [ ] Migrations: `users`, `client_profiles`, `memberships`, `payments`, `discount_codes`, `waiver_acceptances`, checkout orders
-- [ ] Google sign-in and phone one-time code; roles `client`, `trainer`, `admin` set only by the server
-- [ ] Route guards for `/member`, `/trainer`, `/admin`; no-index on all private routes
-- [ ] Match first login to the paid order by verified email or phone; clear help path when nothing matches
+- [x] Migrations: `users`, `client_profiles`, `memberships`, `payments`, `discount_codes`, `waiver_acceptances`, checkout orders
+- [x] Google sign-in and phone one-time code; roles `client`, `trainer`, `admin` set only by the server
+- [x] Route guards for `/member`, `/trainer`, `/admin`; no-index on all private routes
+- [x] Match first login to the paid order by verified email or phone; clear help path when nothing matches
 
 **Checkout**
 
-- [ ] Choose plan → name, email, phone → order summary with discount code (§3)
-- [ ] Waiver on the order summary: exact §3.1 text, readable in full, checkbox never pre-ticked, Terms linked
-- [ ] Server rejects order creation without acceptance of the current waiver and terms versions
-- [ ] Save each acceptance with text versions and time; append-only for every role
-- [ ] Price and discount always calculated on the server
+- [x] Choose plan → name, email, phone → order summary with discount code (§3)
+- [x] Waiver on the order summary: exact §3.1 text, readable in full, checkbox never pre-ticked, Terms linked
+- [x] Server rejects order creation without acceptance of the current waiver and terms versions
+- [x] Save each acceptance with text versions and time; append-only for every role
+- [x] Price and discount always calculated on the server
 
 **Dummy payments**
 
-- [ ] `PaymentProvider` interface: create order, verify, handle event, refund
-- [ ] Dummy provider with success, failure and pending; goes through the same event handler Razorpay will use
-- [ ] Hard block: dummy provider refuses to run when the environment is production
-- [ ] Idempotent activation: one paid order gives one client, membership and payment
-- [ ] New plan, renewal (starts after the current end date) and upgrade, each with its own waiver acceptance
+- [x] `PaymentProvider` interface: create order, verify, handle event, refund
+- [x] Dummy provider with success, failure and pending; goes through the same event handler Razorpay will use
+- [x] Hard block: dummy provider refuses to run when the environment is production
+- [x] Idempotent activation: one paid order gives one client, membership and payment
+- [x] New plan, renewal (starts after the current end date) and upgrade, each with its own waiver acceptance
 
 **Onboarding**
 
-- [ ] Mandatory first-login profile with all §3 questions and a separate health-data consent tick
-- [ ] Member pages blocked until `profile_complete`
+- [x] Mandatory first-login profile with all §3 questions and a separate health-data consent tick
+- [x] Member pages blocked until `profile_complete`
+
+**Hosted checks still to do**
+
+- [ ] Sign in on a hosted preview with a real Google account (needs the OAuth client in Supabase and the secret key in Vercel)
+- [ ] Sign in with a real text message (needs an SMS provider and DLT registration; a test number works before that)
 
 **Acceptance criteria**
 
@@ -255,7 +260,7 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 - [ ] Waiver, Terms and required policy pages approved and published with version numbers
 - [ ] Production Supabase, live Razorpay keys and webhook, SMS, domain, SSL, email records
 - [ ] Error monitoring, uptime check, backups on, one restore and one rollback rehearsed
-- [ ] Test accounts and data absent from production
+- [ ] Test accounts and data absent from production; `private.settings.allow_test_payments` is off there
 - [ ] `SITE_MODE=full`, `noindex` removed, release tagged, smoke test with one small real payment refunded
 
 **Acceptance criteria**

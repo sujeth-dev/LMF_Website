@@ -10,13 +10,14 @@ const health = `http://127.0.0.1:${backend}/health`;
 const env = {
   SUPABASE_URL: `http://127.0.0.1:${backend}`,
   SUPABASE_PUBLISHABLE_KEY: "test-only",
+  SUPABASE_SECRET_KEY: "test-secret",
   VERCEL_ENV: production ? "production" : "preview",
   SITE_MODE: "full",
 };
 
 export default defineConfig({
   testDir: "tests/e2e",
-  testMatch: production ? "production.spec.ts" : "site.spec.ts",
+  testMatch: production ? "production.spec.ts" : /(site|portal)\.spec\.ts/,
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   reporter: "list",

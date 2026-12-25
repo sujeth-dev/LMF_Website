@@ -9,6 +9,7 @@ export async function Footer() {
   const [facts, branches, terms] = await Promise.all([getFacts(), getBranches(), getLegalText("terms")]);
   const hours = sharedHours(branches);
   const preview = showPlaceholders();
+  const loginOpen = Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY);
   const socials = [
     { label: "Instagram", href: facts.instagram_url, icon: <InstagramIcon /> },
     { label: "YouTube", href: facts.youtube_url, icon: <YouTubeIcon /> },
@@ -61,6 +62,7 @@ export async function Footer() {
               <li><Link href="/programs/strength-training">Strength training</Link></li>
               <li><Link href="/plans">Membership plans</Link></li>
               <li><Link href="/locations">Locations</Link></li>
+              {loginOpen && <li><Link href="/login">Member login</Link></li>}
               <li><Link href="/health-disclaimer">Health disclaimer</Link></li>
               {(terms || preview) && <li><Link href="/terms">Terms &amp; Conditions</Link></li>}
             </ul>

@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 25 Dec 2026: Phase 2, checkout, test payments and accounts
+
+- Checkout for online plans: details, order summary, discount code, waiver, payment, result. Buttons lead there only when payment, prices and terms are in place; otherwise they still lead to a coach.
+- Payments: one interface and one event handler. The test provider signs its events like a real one and is refused in production.
+- Login with Google or a phone code, first-login profile, member home, membership and payment history, log out. Trainer and admin have a guarded entry page only.
+- Two migrations, applied to the `LMF` Supabase project, with test payments switched on there.
+- Found and fixed while testing: the server key had no table access on the hosted project, which would have broken checkout; private pages could be pre-built when settings were missing; tick boxes shrank, a label was cut off and log out was missing on phones.
+
 ## 25 Dec 2026: Phase 1, public website
 
 - Next.js app with fifteen public pages, shared components from v5, and the landing page behind `SITE_MODE`. Visible changes from v5 are D18 to D22 in DECISIONS.md.

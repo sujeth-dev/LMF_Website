@@ -1,0 +1,37 @@
+/* Additions to the v5 portal styles. */
+/* v5 put this grid on <body>; here it sits on a wrapper. */
+.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh;background:var(--black)}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.side .out{background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:32px}
+.st.warn{color:#fff}
+.renew,.renew .pl,.renew p,.renew .note2{color:#fff}
+
+.choose .opt{padding:14px;border-radius:14px;border:1px solid rgba(154,161,169,.25);background:var(--black);color:var(--white);display:grid;gap:4px;text-decoration:none}
+.choose .opt small{font-size:12px;color:var(--steel)}
+.choose .opt b{font:800 18px var(--disp);white-space:nowrap}
+.choose .opt:hover{border-color:var(--white)}
+.note2 a{color:var(--white)}
+h2.pl{line-height:1.4}
+
+/* One real input over six drawn boxes: works with paste, autofill and screen readers */
+.otpbox{position:relative}
+.otpbox .otp span{display:grid;place-items:center;min-height:58px;border-radius:14px;background:var(--black);border:1px solid rgba(154,161,169,.3);font:800 22px var(--disp)}
+.otpbox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.otpbox input:focus+.otp{outline:3px solid var(--white);outline-offset:4px;border-radius:14px}
+.or{display:flex;align-items:center;gap:14px;color:var(--steel);font-size:14px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(154,161,169,.25)}
+.pill.google{gap:10px}
+.pill.google svg{width:20px;height:20px}
+.linkbtn{background:none;border:0;padding:0;min-height:32px;color:var(--white);font:inherit;text-decoration:underline;cursor:pointer}
+
+.setup{max-width:820px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--gut)}
+.setup .formcard{margin-top:28px}
+.setup h1{font-size:clamp(34px,5vw,60px)}
+
+.panel .pl{flex-wrap:wrap}
+.panel .pl .st{flex:none;white-space:nowrap}
+/* v5 hides the account block on phones, which left no way to log out */
+@media(max-width:900px){
+  .side .me{display:flex;margin:0;padding:0;border:0}
+  .side .me .who{display:none}
+}

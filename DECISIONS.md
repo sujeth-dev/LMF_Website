@@ -28,6 +28,14 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D20 | On phones, v5's hero headlines are smaller and the drawn map is hidden | v5 cut the headline off and cropped both pins out |
 | D21 | Database edits reach the site within about a minute | Pages stay fast and keep the last good copy if the database is down |
 | D22 | Online plan buttons lead to "Talk to a coach first" until checkout exists; member login link left out | No dead ends |
+| D23 | Orders, payments and memberships change only through database functions that the server key alone can call | One place for price, waiver and activation rules, whatever calls it |
+| D24 | Test payments need both a non-production site and a database switch (`allow_test_payments`), off by default | Two independent blocks |
+| D25 | Login offers Google and a phone code; v5's email code is left out | The spec (§3) names Google and phone |
+| D26 | A login opens a plan only through the email or phone it has proved. Once one login is linked, the other is not linked by itself; the page explains and gives the phone number | Details typed at checkout are not proof of identity |
+| D27 | The code page says the same thing whether or not a number has an account, and only sends codes to numbers that do | Does not reveal members; limits SMS cost |
+| D28 | The browser never talks to Supabase; session cookies cannot be read by scripts | Smaller attack surface |
+| D29 | A plan bought while another runs starts the day after it ends; the last day is included; dates follow India | §3 |
+| D30 | On phones, the portal shows a log out link, which v5 hides; text on the red renew card is white | No way out otherwise; contrast |
 
 ## Assumptions to confirm
 
@@ -43,6 +51,10 @@ Used as defaults so work can continue.
 | A6 | Checkout must exist before a membership does | Add a checkout order record; `payments` links to the membership after success | Phase 2 |
 | A7 | Reports need ratings and cancellations, but no table holds them | Add a cancelled state; leave ratings out until LMF says how they are collected | Phase 3 |
 | A8 | Razorpay activation usually needs privacy and refund pages; the spec lists only the disclaimer and terms | Plan the page slots; LMF supplies the text | Phases 1, 6 |
+| A9 | What does "upgrade" mean for price and time already paid? | A different plan at full price that starts after the current one; no credit is given or promised | Phase 2 |
+| A10 | Online prices are missing, so checkout could not be tried | Obvious test prices (₹1,111, ₹3,333, ₹6,666), labelled, never shown in production | Phase 2 |
+| A11 | Wording of the health-data consent | Plain sentence written for the build; needs LMF's legal review with the waiver | Phase 2, **Launch** |
+| A12 | A refund marks the payment only | The admin decides about the membership, until LMF sets a refund rule | Phases 2–3 |
 
 ## Open decisions from the spec (§12)
 

@@ -1,0 +1,65 @@
+"use client";
+import { useActionState, useEffect, useRef, useState } from "react";
+import { phoneLogin, type LoginState } from "@/lib/auth-actions";
+import { displayPhone } from "@/lib/format";
+import { GoogleIcon } from "./artwork";
+
+function CodeInput({ invalid }: { invalid: boolean }) {
+  const [code, setCode] = useState("");
+  return (
+    <div className="otpbox">
+      <input
+        id="code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus
+        value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+        aria-invalid={invalid || undefined} aria-describedby={invalid ? "login-error" : undefined}
+      />
+      <div className="otp" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((i) => <span key={i}>{code[i] ?? ""}</span>)}</div>
+    </div>
+  );
+}
+
+export function LoginForm({ notice }: { notice?: string }) {
+  const [state, action, pending] = useActionState<LoginState, FormData>(phoneLogin, { step: "phone" });
+  const error = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (state.error) error.current?.focus();
+  }, [state]);
+  const message = state.error && <p className="err" id="login-error" ref={error} tabIndex={-1} role="alert">{state.error}</p>;
+
+  if (state.step === "code") {
+    return (
+      <form action={action} className="lbox" style={{ minHeight: 0, padding: 0 }} noValidate>
+        <div className="lsteps" aria-hidden="true"><i className="on" /><i className="on" /></div>
+        <div>
+          <p className="stepn">Step 2 of 2</p>
+          <h1 style={{ marginTop: 8 }}>Enter the code.</h1>
+          <p style={{ marginTop: 8 }}>If <b style={{ color: "var(--white)" }}>{displayPhone(state.phone!)}</b> has a plan with us, a code is on its way.</p>
+        </div>
+        <input type="hidden" name="phone" value={state.phone} />
+        <div className="fld"><label htmlFor="code">6-digit code</label><CodeInput invalid={!!state.error} /></div>
+        {message}
+        <div className="lact"><button className="pill red block" name="intent" value="verify" disabled={pending}>Verify and log in</button></div>
+        <p className="small">
+          No code? Use the number from your order. <button className="linkbtn" name="intent" value="send" disabled={pending}>Send again</button>{" · "}
+          <button className="linkbtn" name="intent" value="back">Change number</button>
+        </p>
+      </form>
+    );
+  }
+  return (
+    <form action={action} className="lbox" style={{ minHeight: 0, padding: 0 }} noValidate>
+      <div className="lsteps" aria-hidden="true"><i className="on" /><i /></div>
+      <div><h1>Log in.</h1><p style={{ marginTop: 8 }}>Use the same email or number you gave when you paid.</p></div>
+      {notice && <p className="err" role="alert">{notice}</p>}
+      {/* A plain link: the visit goes to Google and must not be prefetched. */}
+      <a className="pill block google" href="/auth/google"><GoogleIcon />Continue with Google</a>
+      <div className="or">or</div>
+      <div className="fld">
+        <label htmlFor="phone">Mobile number</label>
+        <input className="inp" id="phone" name="phone" type="tel" autoComplete="tel" placeholder="98765 43210" key={state.phone} defaultValue={state.phone} aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "login-error" : undefined} />
+      </div>
+      {message}
+      <div className="lact"><button className="pill red block" name="intent" value="send" disabled={pending}>Send code</button></div>
+    </form>
+  );
+}

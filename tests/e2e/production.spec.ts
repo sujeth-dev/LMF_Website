@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { expect, test } from "@playwright/test";
 
 const paths = ["/", "/gym-training", "/online-coaching", "/plans", "/about", "/locations", "/contact", "/health-disclaimer", "/programs/strength-training", "/programs/lean-fit"];
@@ -18,12 +19,28 @@ test("unfinished terms are not reachable in production", async ({ request }) => 
   expect((await request.get("/terms")).status()).toBe(404);
 });
 
+test("test payments do not exist in production, even correctly signed", async ({ page, request }) => {
+  const sql = (q: string) => fetch("http://127.0.0.1:54400/owner-sql", { method: "POST", body: q });
+  // A confirmed plan, and the database switch left on by mistake: the site must still refuse.
+  await sql(`insert into public.plans (slug, type, program_slug, name, duration_months, price_inr, is_placeholder)
+    values ('lean-fit-2-month', 'online', 'lean-fit', 'Lean Fit, 2 months', 2, 4321, false)`);
+  const body = JSON.stringify({ id: "e", type: "paid", providerOrderId: "o", providerPaymentId: "p", amountInr: 1 });
+  const signature = createHmac("sha256", "dummy-payments:test-secret").update(body).digest("hex");
+  const res = await request.post("/api/payments/dummy", { data: body, headers: { "x-signature": signature, "content-type": "text/plain" } });
+  expect(res.status()).toBe(404);
+  expect((await request.get("/checkout/pay/00000000-0000-4000-8000-000000000000")).status()).toBe(404);
+  expect((await request.get("/checkout/lean-fit-3-month")).status()).toBe(404);
+  await page.goto("/checkout/lean-fit-2-month");
+  await expect(page.getByText("Online payment is not open yet")).toBeVisible();
+  await expect(page.locator("main form")).toHaveCount(0);
+});
+
 test("landing mode serves only the landing page", async ({ page, request }) => {
   const site = "http://localhost:3201";
   await page.goto(site);
   await expect(page.getByText("Our new website is coming soon.")).toBeVisible();
   await expect(page.locator("nav,form")).toHaveCount(0);
-  for (const path of [...paths.slice(1), "/terms", "/coming-soon", "/admin", "/api/x"]) {
+  for (const path of [...paths.slice(1), "/terms", "/coming-soon", "/admin", "/member", "/login", "/checkout/lean-fit-3-month", "/api/payments/dummy"]) {
     const res = await request.get(site + path, { maxRedirects: 0 });
     expect([res.status(), new URL(res.headers().location ?? "/", site).pathname], path).toEqual([307, "/"]);
   }

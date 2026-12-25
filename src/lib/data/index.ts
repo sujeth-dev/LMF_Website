@@ -67,9 +67,9 @@ export const getTrainers = cache(async () =>
 export const getLegalText = cache(async (type: LegalText["type"]) => {
   const list = await rows<LegalText>(
     "legal_texts",
-    "id,type,version,title,body,consent_label,published_at",
+    "id,type,version,title,body,consent_label,is_placeholder,published_at",
     "published_at",
     placeholder.legalTexts,
   );
-  return list.filter((t) => t.type === type).at(-1) ?? null;
+  return confirmed(list).filter((t) => t.type === type).at(-1) ?? null;
 });

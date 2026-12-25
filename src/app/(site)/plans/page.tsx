@@ -3,12 +3,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PageHero } from "@/components/parts";
 import { GymPlans, OnlinePlans } from "@/components/plans";
+import { getCheckout } from "@/lib/checkout";
 import { getFacts, getPlans } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Plans and pricing", description: "LMF gym memberships and online coaching plans." };
 
 export default async function Plans() {
-  const [facts, plans] = await Promise.all([getFacts(), getPlans()]);
+  const [facts, plans, checkout] = await Promise.all([getFacts(), getPlans(), getCheckout()]);
   const gym = plans.filter((p) => p.type === "gym");
   const online = plans.filter((p) => p.type === "online");
   return (
@@ -24,8 +25,8 @@ export default async function Plans() {
         <section className="band ink" id="online">
           <div className="wrap">
             <div className="sec-head"><div><div className="eyebrow">Online coaching</div><h2>Pick a program and a length.</h2></div></div>
-            <Suspense><OnlinePlans plans={online} /></Suspense>
-            {online.some((p) => p.is_placeholder) && <p className="fineprint">Prices are coming. Online payment opens with member accounts.</p>}
+            <Suspense><OnlinePlans plans={online} checkout={!!checkout} /></Suspense>
+            {online.some((p) => p.is_placeholder) && <p className="fineprint">Test prices. LMF has not confirmed online prices, and no real payment is taken.</p>}
           </div>
         </section>
       )}

@@ -34,6 +34,9 @@ export const branches: Branch[] = [
 const months = (n: number) => `${n} month${n === 1 ? "" : "s"}`;
 const gymInclusions = ["Both branches", "Coach on the floor", "No long-term contract"];
 
+// Obvious test amounts, so checkout can be tried on previews. LMF has not set online prices.
+const testPrice = { 1: 1111, 3: 3333, 6: 6666 };
+
 export const plans: Plan[] = [
   ...([[1, 1600], [3, 3850], [6, 6900], [12, 8500]] as const).map(([m, price], i) => ({
     id: id(2, i + 1), slug: `gym-${m}-month`, type: "gym" as const, program_slug: null,
@@ -41,9 +44,9 @@ export const plans: Plan[] = [
     inclusions: gymInclusions, highlight: m === 12 ? "Best value" : null, sort: i + 1, is_placeholder: true,
   })),
   ...onlinePrograms.flatMap((p, pi) =>
-    [1, 3, 6].map((m, i) => ({
+    ([1, 3, 6] as const).map((m, i) => ({
       id: id(3, pi * 10 + i + 1), slug: `${p.slug}-${m}-month`, type: "online" as const, program_slug: p.slug,
-      name: `${p.name}, ${months(m)}`, duration_months: m, price_inr: null,
+      name: `${p.name}, ${months(m)}`, duration_months: m, price_inr: testPrice[m],
       inclusions: [`${m * 4} weeks of coaching`, "Plan updated as you progress", "Coach check-ins and WhatsApp support"],
       highlight: m === 3 ? "Recommended" : null, sort: pi * 10 + i + 1, is_placeholder: true,
     })),
@@ -91,6 +94,17 @@ export const legalTexts: LegalText[] = [
     ].join("\n\n"),
     consent_label:
       "I have read, understood and agreed to the Health Disclaimer, Liability Waiver and Terms & Conditions. I voluntarily choose to participate in the fitness program and acknowledge its associated risks.",
+    is_placeholder: false,
+    published_at: "2026-12-25T00:00:00+05:30",
+  },
+  {
+    id: id(6, 2),
+    type: "terms",
+    version: "awaiting-lmf",
+    title: "Awaiting LMF text",
+    body: "LMF has not supplied the Terms & Conditions yet. This text stands in for them on previews, so checkout can be tested. It is never used in production.",
+    consent_label: null,
+    is_placeholder: true,
     published_at: "2026-12-25T00:00:00+05:30",
   },
 ];

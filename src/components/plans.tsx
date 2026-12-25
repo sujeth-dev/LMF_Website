@@ -30,7 +30,7 @@ export function GymPlans({ plans }: { plans: Plan[] }) {
   );
 }
 
-export function OnlinePlans({ plans }: { plans: Plan[] }) {
+export function OnlinePlans({ plans, checkout }: { plans: Plan[]; checkout: boolean }) {
   const offered = onlinePrograms.filter((p) => plans.some((x) => x.program_slug === p.slug));
   const asked = useSearchParams().get("program");
   const [picked, setPicked] = useState<string | null>(null);
@@ -57,7 +57,14 @@ export function OnlinePlans({ plans }: { plans: Plan[] }) {
       </div>
       <div className="plans c3" id="online-plans" role="tabpanel" aria-labelledby={`tab-${current.slug}`}>
         {plans.filter((p) => p.program_slug === current.slug).map((p) => (
-          <PlanCard key={p.id} plan={p} label={`${current.name} · ${months(p.duration_months)}`} href={`/online-coaching?program=${current.slug}#coach`} action="Talk to a coach" />
+          <PlanCard
+            key={p.id}
+            plan={p}
+            label={`${current.name} · ${months(p.duration_months)}`}
+            {...(checkout && p.price_inr
+              ? { href: `/checkout/${p.slug}`, action: `Join for ${months(p.duration_months)}` }
+              : { href: `/online-coaching?program=${current.slug}#coach`, action: "Talk to a coach" })}
+          />
         ))}
       </div>
     </>
