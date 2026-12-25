@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 25 Dec 2026: brand assets
+
+- Added original brand files (`brand-masters/`), web versions (`public/brand/`, `public/images/`), `src/styles/tokens.css`, v5 component styles and `docs/BRAND_GUIDELINES.md`.
+- Moved the landing page to `public/index.html` and pointed it at the shared assets; removed the duplicate `assets/` folder.
+- Added `vercel.json` so only `public/` is served.
+
 ## 25 Dec 2026: merged to `main`
 
 - Landing page and planning documents merged with the owner's approval.

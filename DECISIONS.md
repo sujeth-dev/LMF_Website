@@ -16,6 +16,8 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D8 | Landing page is `noindex` and shows only name, city, services and the phone number from the brand guidelines | Founding year, branches, timings and prices are unconfirmed |
 | D9 | v5 page source is not committed as is | The repo is public and the mock-ups name real people with results and reviews, while consent is still pending. Brand assets are fine |
 | D10 | Commits use the repository owner's identity, with no AI attribution | README rule |
+| D11 | Original brand files live in `brand-masters/`, outside `public/` | Keeps masters separate from web versions and off the website |
+| D12 | Only `public/` is served; the landing page moved there | Vercel treats `public/` as the site root, and asset paths stay the same in Next.js |
 
 ## Assumptions to confirm
 

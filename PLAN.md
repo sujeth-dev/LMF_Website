@@ -35,7 +35,8 @@ Six phases, built from [LMF-FINAL-PLAN.md](LMF-FINAL-PLAN.md) ("the spec"; § nu
 
 ```text
 app/(public)  app/(checkout)  app/login  app/member  app/trainer  app/admin  app/api
-components/   lib/{data,payments,auth,queries}   styles/   public/kit/
+components/   lib/{data,payments,auth,queries}   src/styles/   public/brand/
+brand-masters/ (originals, not deployed)   docs/BRAND_GUIDELINES.md
 supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 ```
 
@@ -49,6 +50,7 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 - [x] Standalone `index.html` with the official logo and brand colours
 - [x] Checked at 360, 768, 844 and 1440 px
 - [x] Pushed to GitHub
+- [x] Brand assets, design tokens and v5 component styles extracted; rules in docs/BRAND_GUIDELINES.md
 - [x] Vercel project connected; first deployment succeeded
 - [ ] Live URL opened and checked
 
@@ -62,8 +64,8 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 **Foundation**
 
 - [ ] Next.js, TypeScript, ESLint, Vitest, Playwright, GitHub Actions; `.env.example` with names only
-- [ ] Import the v5 kit and page source from the design artifact in §1; replace real people's names and results with placeholders before committing (DECISIONS D9)
-- [ ] Move the landing page into the app behind `SITE_MODE`; confirm production still shows it
+- [ ] Bring in the v5 page markup from the design artifact in §1, using the committed brand assets and styles; replace real people's names and results with placeholders before committing (DECISIONS D9)
+- [ ] Move the landing page into the app behind `SITE_MODE`, removing `public/index.html` and `vercel.json`; confirm production still shows it
 - [ ] Shared styles and components: header, footer, pill, chip, card, steel band, plate edge, tape, carousel, before/after slider, form fields
 - [ ] Migrations for public tables: `branches`, `plans`, `faqs`, `trainers`, `legal_texts`, `leads`, with RLS; seed with clearly marked placeholders
 
@@ -72,6 +74,7 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 - [ ] Home, gym training, online coaching (with goal quiz), program page
 - [ ] Plans, about, locations, contact, composed from v5 components (no v5 page exists for these)
 - [ ] Health Disclaimer page with the exact §3.1 text; Terms & Conditions page marked "awaiting LMF text", not indexed
+- [ ] Settle red button and small red label contrast (brand guidelines, Open points)
 - [ ] Not-found and error pages
 
 **Integrations**

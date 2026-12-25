@@ -19,6 +19,7 @@
 - Design, brand and requirements review
 - Landing page built, checked locally and pushed
 - Plan and tracking files
+- Brand assets, tokens, v5 styles and brand guidelines extracted and checked
 
 ## Blockers
 
@@ -29,6 +30,7 @@
 | Supabase staging project and keys | Owner | Live data in Phase 1; schema work can start on local Postgres |
 | Build environment cannot reach Supabase, Vercel or Razorpay hosts | Owner, environment network settings | Checking hosted services from agent sessions |
 | WhatsApp number | LMF | WhatsApp links |
+| Real photos; origin or licence record for placeholder pictures and icons | LMF, kit designer | Launch |
 
 Launch blockers are in DECISIONS.md.
 
@@ -36,4 +38,5 @@ Launch blockers are in DECISIONS.md.
 
 After the go-ahead, Phase 1, first task: set up the Next.js project with tooling and CI, then move the landing page in behind `SITE_MODE`.
 
-**Design source:** the artifact links in LMF-FINAL-PLAN.md §1 hold the v5 pages, CSS and brand kit. They open only for the owner's account. The `/mnt/project-files` path is not available in agent sessions.
+**Visual source of truth:** docs/BRAND_GUIDELINES.md, `src/styles/` and `public/brand/`.
+**Page designs:** the artifact links in LMF-FINAL-PLAN.md §1 hold the v5 pages, CSS and brand kit. They open only for the owner's account. The `/mnt/project-files` path is not available in agent sessions.

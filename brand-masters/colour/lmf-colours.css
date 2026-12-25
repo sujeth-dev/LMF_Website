@@ -1,0 +1,8 @@
+:root {
+  --lmf-black: #0B0B0C;
+  --lmf-graphite: #353839;
+  --lmf-steel: #9AA1A9;
+  --lmf-white: #F4F5F6;
+  --lmf-signal-red: #E2241F;
+  --lmf-brushed-steel: linear-gradient(90deg, #141516, #2C3034 34%, #5E656C 70%, #2C3034 88%, #141516);
+}

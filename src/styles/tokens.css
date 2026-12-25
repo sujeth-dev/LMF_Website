@@ -1,0 +1,84 @@
+/* LMF design tokens. Source: approved v5 design and brand kit.
+   Rules for use: docs/BRAND_GUIDELINES.md. Values marked "derived" name a
+   value v5 repeats inline; they add nothing new to the design. */
+
+@font-face{font-family:Unbounded;src:url(/brand/fonts/Unbounded-var.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Barlow;src:url(/brand/fonts/Barlow-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(/brand/fonts/Barlow-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(/brand/fonts/Barlow-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(/brand/fonts/Barlow-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Archivo;src:url(/brand/fonts/Archivo-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Barlow has no rupee sign: take that one character from Unbounded. */
+@font-face{font-family:LMFINR;src:url(/brand/fonts/Unbounded-var.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+20B9}
+
+:root{
+  color-scheme:dark;
+
+  /* Brand colours */
+  --black:#0B0B0C;
+  --graphite:#353839;
+  --steel:#9AA1A9;
+  --silver:#D5D9DD;      /* light version only */
+  --white:#F4F5F6;
+  --red:#E2241F;         /* one accent per view; as text on black, 24px and up */
+
+  /* Dark surfaces, from page to raised card */
+  --ink2:#141516;
+  --ink3:#1B1D1F;
+  --ink4:#232527;
+
+  /* Text on dark (derived) */
+  --text:var(--white);
+  --text-soft:#DADDE0;
+  --text-body:#C9CDD2;
+  --text-muted:var(--steel);
+
+  /* Hairlines (derived) */
+  --line-soft:rgba(154,161,169,.12);
+  --line:rgba(154,161,169,.16);
+  --line-strong:rgba(154,161,169,.35);
+
+  /* Gradients */
+  --steel-grad:linear-gradient(90deg,#141516,#2C3034 34%,#5E656C 70%,#2C3034 88%,#141516);
+  --spot:radial-gradient(60% 55% at 50% 28%,rgba(120,126,132,.32),rgba(53,56,57,.10) 55%,transparent 80%);
+  --leak:linear-gradient(180deg,transparent 58%,rgba(226,36,31,.32) 100%);
+  --hero-grad:radial-gradient(55% 60% at 50% 18%,#3B3E41 0,#1E2022 42%,var(--black) 78%); /* derived */
+  --card-grad:linear-gradient(160deg,var(--ink4),var(--ink3) 60%);                        /* derived */
+
+  /* Type */
+  --disp:Unbounded,"Arial Black",sans-serif;
+  --body:Barlow,Arial,sans-serif;
+  --body-inr:LMFINR,Barlow,Arial,sans-serif;       /* body text that shows prices */
+  --nav:Archivo,Barlow,Arial,sans-serif;           /* navigation, tabs, "open now" */
+  --h1:clamp(54px,10vw,148px);
+  --h2:clamp(34px,4.8vw,64px);
+  --h3:clamp(17px,1.5vw,21px);
+  --text-size:17px;
+  --text-line:1.55;
+  --head-line:.96;
+  --head-track:-.02em;
+  --nav-track:.08em;
+  --label-track:.18em;
+  --eyebrow-track:.22em;
+
+  /* Space (derived, except --gut and --max) */
+  --gut:max(5vw,16px);
+  --max:1240px;
+  --gap:18px;
+  --band:clamp(72px,9vw,120px);
+
+  /* Shape */
+  --r:20px;
+  --r-inner:12px;        /* derived */
+  --r-pill:999px;        /* derived */
+  --skew:skewX(-12deg);  /* the one brand angle */
+
+  /* Depth (derived) */
+  --shadow-card:0 30px 60px rgba(0,0,0,.45);
+  --shadow-raised:0 40px 80px rgba(0,0,0,.45);
+
+  /* Controls (derived) */
+  --pill-h:48px;
+  --pill-h-sm:38px;
+  --focus:3px solid var(--white);  /* with outline-offset:3px */
+}

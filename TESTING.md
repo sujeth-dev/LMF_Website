@@ -15,6 +15,16 @@ Status: ✅ passed · ❌ failed · ⬜ not run. Record only checks that were ac
 | L5 | Planning files are not served on the live URL | ⬜ URL needed | |
 | L6 | Safari, Firefox and a real phone | ⬜ | |
 
+### Brand assets
+
+| ID | Check | Result | When |
+|---|---|---|---|
+| B1 | All 283 web images open and are not blank | ✅ Chromium | 25 Dec 2026 |
+| B2 | v5's 20 inner pages with the extracted styles match the design at 1440 and 390 px | ✅ no pixel differs by more than 10 of 255 | 25 Dec 2026 |
+| B3 | Landing page after the move: L1 and L2 repeated at 360, 768, 844 and 1440 px | ✅ Chromium | 25 Dec 2026 |
+| B4 | Vercel's build output holds only `index.html`, `brand/` and `images/` | ✅ `vercel build`, run locally | 25 Dec 2026 |
+| B5 | Same on the live URL | ⬜ URL needed | |
+
 ## Critical cases
 
 Add a result row when each one is built. Full lists sit under each phase in PLAN.md.
