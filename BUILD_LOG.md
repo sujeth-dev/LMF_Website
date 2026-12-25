@@ -43,6 +43,8 @@ Newest first.
 
 | Date | Commit | Environment | URL | Result |
 |---|---|---|---|---|
+| 25 Dec 2026 | `a4bad3c` | Vercel, from `main` | https://lmfwebsite.vercel.app | Opened and checked: landing page only, not indexed; checkout, login, member, admin and payment addresses redirect to it |
+| 25 Dec 2026 | `a4bad3c` | Vercel, branch preview, redeployed with the Supabase values | Not recorded yet | Build read the `LMF` database; page not opened |
 | 25 Dec 2026 | `7d3767c` | Vercel, from `main` | https://lmfwebsite.vercel.app | Opened and checked: landing page only, not indexed |
 | 25 Dec 2026 | `ad18537` | Vercel, branch preview | Not recorded yet | Vercel and GitHub Actions report success; page not opened |
 | 25 Dec 2026 | `6533db9` | Vercel, from `main` | Not recorded yet | Vercel reports success; page not opened |
