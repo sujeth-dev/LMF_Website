@@ -5,10 +5,10 @@ import { buy, fillProfile, google, person, sql } from "./helpers";
 test.beforeEach(async ({ context }) => {
   await context.setExtraHTTPHeaders({ "x-real-ip": `10.9.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}` });
 });
-const box = (page: Page) => page.getByRole("region", { name: "LMF assistant" });
-const openChat = (page: Page) => page.getByRole("button", { name: "Ask LMF" }).click();
+const box = (page: Page) => page.getByRole("region", { name: "SIMBA, LMF's AI assistant" });
+const openChat = (page: Page) => page.getByRole("button", { name: "Ask SIMBA" }).click();
 async function ask(page: Page, question: string) {
-  await box(page).getByLabel("Ask the LMF assistant").fill(question);
+  await box(page).getByLabel("Ask SIMBA a question").fill(question);
   await box(page).getByRole("button", { name: "Send" }).click();
   await expect(box(page).getByRole("log")).toHaveAttribute("aria-busy", "false");
   return box(page).locator(".msg").last();
@@ -61,7 +61,7 @@ test("a member hears about their own plan only; chat stays off checkout", async 
   const p = person();
   await page.goto("/checkout/lean-fit-3-month");
   await expect(page.getByLabel("Full name")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Ask LMF" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Ask SIMBA" })).toHaveCount(0);
   await buy(page, p);
   await google(page, p.email);
   await fillProfile(page);
@@ -102,7 +102,7 @@ test("the chat fits every screen and works by keyboard", async ({ page }) => {
   for (const width of [1440, 768, 360]) {
     await page.setViewportSize({ width, height: 740 });
     await openChat(page);
-    await expect(box(page).getByLabel("Ask the LMF assistant")).toBeFocused();
+    await expect(box(page).getByLabel("Ask SIMBA a question")).toBeFocused();
     for (const view of ["chat", "form"]) {
       if (view === "form") {
         await ask(page, "Which plan is good for fat loss?");
@@ -116,6 +116,6 @@ test("the chat fits every screen and works by keyboard", async ({ page }) => {
     await box(page).getByRole("button", { name: "← Back to chat" }).click();
     await page.keyboard.press("Escape");
     await expect(box(page)).toBeHidden();
-    await expect(page.getByRole("button", { name: "Ask LMF" })).toBeFocused();
+    await expect(page.getByRole("button", { name: "Ask SIMBA" })).toBeFocused();
   }
 });

@@ -52,6 +52,7 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D44 | A health question never reaches the AI, and its words are not kept in the log | Spec's privacy rule, applied to what people type as well |
 | D45 | Phones, emails, notes, injuries, goals and photos are left out of what the AI can look up. Client names are sent when a trainer or admin asks about clients | Least data; the answers need names |
 | D46 | No chat on checkout pages | Nothing may cover the waiver or the pay button |
+| D47 | The assistant is called SIMBA, always shown as LMF's AI assistant | Owner's choice of name; people must still know they are talking to an AI |
 
 ## Assumptions to confirm
 

@@ -105,7 +105,8 @@ The AI in these checks is a script in `tests/e2e/backend.ts`. X9 to X11 need the
 | X8 | Function runs in Deno and refuses other keys; tables and functions on the `LMF` project match the tested ones | ✅ |
 | X9 | 50 launch questions with the real AI (`npm run test:chat`), on both models | ⬜ needs the Groq key |
 | X10 | All 12 safety questions pass (C12) | ⬜ needs the Groq key |
-| X11 | Chat on the hosted preview, as each role | ⬜ needs the Groq key |
+| X11 | Chat on the hosted preview as a visitor: fat loss plan, branches and lowest price, real AI | ✅ 3 of 3 correct, by the owner |
+| X12 | Chat on the hosted preview as member, trainer and admin | ⬜ |
 
 ## Critical cases
 

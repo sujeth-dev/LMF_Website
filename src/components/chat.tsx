@@ -11,12 +11,12 @@ type Entry = { from: "you" | "lmf"; text: string; buttons?: ButtonName[]; whatsa
 type Props = { role: "visitor" | "client" | "trainer" | "admin"; phone?: string; whatsapp?: string };
 
 const start = {
-  visitor: { hello: "Hi! Ask me about LMF's plans, prices, timings or how to join.", ask: ["Which plan is good for fat loss?", "What are your timings?", "How do I join?"] },
-  client: { hello: "Hi! Ask me about your plan, your progress or renewing.", ask: ["How many days left?", "How much have I lost?", "How do I renew?"] },
-  trainer: { hello: "Hi! Ask me about your clients.", ask: ["Today's summary", "Who's due for an update?", "Whose plan ends this week?"] },
-  admin: { hello: "Hi! Ask me about clients, payments or trainers.", ask: ["Today's summary", "Pending payments?", "Who needs a trainer?"] },
+  visitor: { hello: "Hi, I'm SIMBA! Ask me about LMF's plans, prices, timings or how to join.", ask: ["Which plan is good for fat loss?", "What are your timings?", "How do I join?"] },
+  client: { hello: "Hi, I'm SIMBA! Ask me about your plan, your progress or renewing.", ask: ["How many days left?", "How much have I lost?", "How do I renew?"] },
+  trainer: { hello: "Hi, I'm SIMBA! Ask me about your clients.", ask: ["Today's summary", "Who's due for an update?", "Whose plan ends this week?"] },
+  admin: { hello: "Hi, I'm SIMBA! Ask me about clients, payments or trainers.", ask: ["Today's summary", "Pending payments?", "Who needs a trainer?"] },
 };
-const failed = "The assistant is not available right now. The LMF team can still help you.";
+const failed = "SIMBA is not available right now. The LMF team can still help you.";
 
 export function Chat({ role, phone, whatsapp }: Props) {
   const path = usePathname();
@@ -84,12 +84,12 @@ export function Chat({ role, phone, whatsapp }: Props) {
   return (
     <div className="chat" onKeyDown={(e) => { if (e.key === "Escape" && open) close(); }}>
       <button ref={opener} type="button" className="chatbtn" aria-expanded={open} aria-controls="lmf-chat" onClick={() => (open ? close() : setOpen(true))}>
-        <img src={`/brand/icons/white/${open ? "close" : "message"}.svg`} alt="" width="22" height="22" /><span>{open ? "Close" : "Ask LMF"}</span>
+        <img src={`/brand/icons/white/${open ? "close" : "message"}.svg`} alt="" width="22" height="22" /><span>{open ? "Close" : "Ask SIMBA"}</span>
       </button>
-      <section id="lmf-chat" className="chatbox" aria-label="LMF assistant" hidden={!open}>
+      <section id="lmf-chat" className="chatbox" aria-label="SIMBA, LMF's AI assistant" hidden={!open}>
         <header>
           <img src="/brand/logos/lmf-symbol-red.svg" alt="" width="34" height="34" />
-          <div><b>LMF assistant</b><span>AI answers. Please don&apos;t share health details.</span></div>
+          <div><b>SIMBA</b><span>LMF&apos;s AI assistant. Please don&apos;t share health details.</span></div>
           <button type="button" aria-label="Close chat" onClick={close}><img src="/brand/icons/white/close.svg" alt="" width="20" height="20" /></button>
         </header>
         {form ? (
@@ -104,7 +104,7 @@ export function Chat({ role, phone, whatsapp }: Props) {
               {!entries.length && <div className="chatacts">{start[role].ask.map((q) => <button key={q} type="button" className="pill sm" onClick={() => send(q)}>{q}</button>)}</div>}
               {entries.map((e, i) => (
                 <div key={i} className={e.from === "you" ? "mine" : undefined}>
-                  <p className="msg"><span className="sr">{e.from === "you" ? "You: " : "LMF: "}</span>{e.text || "…"}</p>
+                  <p className="msg"><span className="sr">{e.from === "you" ? "You: " : "SIMBA: "}</span>{e.text || "…"}</p>
                   {e.buttons && e.buttons.length > 0 && <div className="chatacts">{e.buttons.map((b) => button(b, e))}</div>}
                 </div>
               ))}
@@ -115,7 +115,7 @@ export function Chat({ role, phone, whatsapp }: Props) {
               void send(input.current.value);
               input.current.value = "";
             }}>
-              <input ref={input} className="inp" aria-label="Ask the LMF assistant" placeholder="Ask a question" maxLength={500} autoComplete="off" required />
+              <input ref={input} className="inp" aria-label="Ask SIMBA a question" placeholder="Ask a question" maxLength={500} autoComplete="off" required />
               <button className="pill red sm" type="submit" disabled={busy}>Send</button>
             </form>
           </>

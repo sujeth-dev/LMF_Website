@@ -82,7 +82,7 @@ const healthText: Record<Role, string> = {
   trainer: "I don't handle health details. You can read what the client shared on their page.",
   admin: "I don't handle health details. Please speak to the client or their trainer.",
 };
-const down = "The assistant is not available right now. The LMF team can still help you.";
+const down = "SIMBA is not available right now. The LMF team can still help you.";
 const limitText: Record<string, string> = {
   session: "That's the limit for one chat. The LMF team would love to take it from here.",
   hour: "There have been a lot of messages from your network. Please try again in an hour, or contact the LMF team.",
