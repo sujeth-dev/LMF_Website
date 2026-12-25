@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 25 Dec 2026: Phase 4 merged to `main`
+
+- Merged with the owner's approval. The 50 launch questions, 12 of them on safety, have not run with the real AI yet and must pass before the full site opens.
+
 ## 25 Dec 2026: Phase 4, AI chat
 
 - "Ask SIMBA" on the website and in all three portals. Answers come from the site's own prices, timings and FAQs, or from read-only lookups with the person's own access.
