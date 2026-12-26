@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 26 Dec 2026: Phase 5 merged
+
+- Merged at the owner's request before a real Razorpay test payment; that test is still owed (TESTING Z8).
+- Smaller home headline, so the numbers show before the first scroll.
+
 ## 25 Dec 2026: Phase 5, Razorpay and search
 
 - "Log in" button in the header on every screen, "Trainer and staff login" in the footer, and a login page that says who it is for.

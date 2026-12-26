@@ -1,7 +1,7 @@
 # Progress
 
 **Updated:** 25 Dec 2026
-**Current:** Phase 5 built on the work branch: Razorpay (tested with a stand-in, no real test payment yet) and search setup. Phase 4 merged to `main` and answering with the real AI on the preview for visitors. The 50 launch questions have not run yet.
+**Current:** Phase 5 merged to `main` with real payments off: Razorpay (tested with a stand-in, no real test payment yet) and search setup. Phase 4 merged to `main` and answering with the real AI on the preview for visitors. The 50 launch questions have not run yet.
 **Branch:** work on `claude/nifty-brahmagupta-iqhi8a`; merged to `main` on 25 Dec 2026
 
 | Phase | Status |
@@ -11,7 +11,7 @@
 | 2. Authentication, dummy payments, onboarding | Merged to `main`; tested locally and in CI with a stand-in for the login service; not yet tried on a hosted preview |
 | 3. Portals | Merged to `main`; tested locally and in CI. On the hosted preview, admin and member Google logins, sign-up approval and trainer assignment work; trainer login, uploads and check-ins not tried yet |
 | 4. AI chat | Merged to `main`. Tested locally and in CI with a scripted AI; three visitor questions right with the real one, question set not run |
-| 5. Razorpay, SEO, optimisation | Built, not merged. Waiting for Razorpay test keys and invoice details |
+| 5. Razorpay, SEO, optimisation | Merged, payments off. Waiting for Razorpay test keys and invoice details |
 | 6. Testing and launch | Not started |
 
 ## Done
