@@ -24,7 +24,7 @@ async function addTrainer(boss: Page, t: Person) {
   const box = boss.getByRole("form", { name: "Add a trainer" });
   if (!(await box.isVisible())) await boss.getByText("Add a trainer", { exact: true }).click();
   await box.getByLabel("Name").fill(t.name);
-  await box.getByLabel("Google email").fill(t.email);
+  await box.getByLabel("Login email").fill(t.email);
   await box.getByLabel("WhatsApp number").fill(t.phone);
   await box.getByLabel("Title").fill("Strength coach");
   await box.getByRole("button", { name: "Add trainer" }).click();

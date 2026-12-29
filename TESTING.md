@@ -125,6 +125,18 @@ Razorpay in these checks is a stand-in in `tests/e2e/backend.ts`, written from R
 | Z9 | Lighthouse on a phone profile, local production build with unconfirmed facts hidden, all public page types: performance 85+, the rest 95+ | ✅ 10 pages: performance 96 to 99, the rest 100 |
 | Z10 | Lighthouse on the hosted site | ⬜ at launch |
 
+## Improvements after Phase 5 (29 Dec 2026)
+
+The login service in these checks is a stand-in. E5 needs the owner's Supabase settings.
+
+| ID | Check | Result |
+|---|---|---|
+| E1 | Buy, log in with an emailed code, log out, Google opens the same account | ✅ |
+| E2 | Wrong code refused; stops after ten guesses; unknown emails get no code and the page does not say so | ✅ |
+| E3 | Unconfirmed emails, phone codes and passwords cannot claim an account by email; a password reads nothing, even for an admin | ✅ |
+| E4 | Phone codes hidden unless switched on; both login steps pass the width and accessibility checks | ✅ |
+| E5 | Real emailed code on the hosted preview | ⬜ needs the email texts saved in Supabase |
+
 ## Critical cases
 
 Add a result row when each one is built. Full lists sit under each phase in PLAN.md.

@@ -20,3 +20,6 @@ export const isIndexable = (env: Env = process.env) => isProduction(env) && site
 
 /** Whether logging in can work here, so that no link leads to a closed door. */
 export const loginOpen = (env: Env = process.env) => Boolean(env.SUPABASE_URL && env.SUPABASE_SECRET_KEY);
+
+/** Codes by text message need an SMS company and Indian DLT approval, so they stay off until PHONE_LOGIN=on. */
+export const phoneLoginOpen = (env: Env = process.env) => env.PHONE_LOGIN === "on";

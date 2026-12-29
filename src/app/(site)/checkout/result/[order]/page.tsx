@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TalkLine } from "@/components/lead-section";
 import { getViewer } from "@/lib/auth";
 import { getOrder, orderLogin } from "@/lib/checkout";
+import { phoneLoginOpen } from "@/lib/env";
 import { maskEmail } from "@/lib/format";
 import { testPayments } from "@/lib/payments";
 
@@ -27,7 +28,7 @@ export default async function OrderResult({ params, searchParams }: { params: Pr
               <div className="ctas"><Link className="pill red" href="/member/membership">See your membership</Link></div>
             ) : (
               <>
-                <p className="sub">Log in with Google as {maskEmail(login.email)}, or with a code sent to the number ending {login.phone.slice(-4)}. Other logins will not find this plan.</p>
+                <p className="sub">Log in as {maskEmail(login.email)}, with Google or a code we email you{phoneLoginOpen() && `, or with a code sent to the number ending ${login.phone.slice(-4)}`}. Other logins will not find this plan.</p>
                 <div className="ctas"><Link className="pill red" href="/login">Log in</Link></div>
               </>
             )}

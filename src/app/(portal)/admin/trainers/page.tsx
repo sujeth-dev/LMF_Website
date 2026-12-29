@@ -26,7 +26,7 @@ export default async function Trainers() {
         <ActionForm action={addTrainer} className="stack" label="Add a trainer">
           <div className="g g3">
             <div className="fld"><label htmlFor="t-name">Name</label><input className="inp" id="t-name" name="name" required /></div>
-            <div className="fld"><label htmlFor="t-email">Google email</label><input className="inp" id="t-email" name="email" type="email" required /></div>
+            <div className="fld"><label htmlFor="t-email">Login email</label><input className="inp" id="t-email" name="email" type="email" required /></div>
             <div className="fld"><label htmlFor="t-phone">WhatsApp number</label><input className="inp" id="t-phone" name="phone" type="tel" required /></div>
             <div className="fld"><label htmlFor="t-title">Title</label><input className="inp" id="t-title" name="title" placeholder="Strength coach" maxLength={80} required /></div>
             <div className="fld"><label htmlFor="t-cap">Client limit</label><input className="inp" id="t-cap" name="capacity" type="number" min={0} max={500} defaultValue={30} required /></div>

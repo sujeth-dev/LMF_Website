@@ -66,7 +66,7 @@ export const faqs: Faq[] = [
   // Answered by the chat only. They describe how this website works; LMF still has to approve the wording.
   ...answers("chat", 11, [
     ["How do I join online coaching?", "Choose a program and length on the Plans page, enter your details, read and accept the health waiver, and pay."],
-    ["What happens after I pay?", "Log in with the same email or mobile number you paid with and fill in your profile. LMF then assigns your trainer, who writes your plan."],
+    ["What happens after I pay?", "Log in with the same email you paid with and fill in your profile. LMF then assigns your trainer, who writes your plan."],
     ["How do I join the gym?", "Book a visit or send an enquiry on this website, and LMF contacts you."],
     ["I'm a beginner, can I join?", "Yes. You tell us your training experience when you set up your profile, and your coach plans around it."],
     ["Is there an age limit?", "Online coaching is for people aged 18 and over."],

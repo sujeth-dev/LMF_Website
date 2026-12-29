@@ -1,6 +1,6 @@
 import { createHmac, randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { accept, buy, check, fillProfile, google, memberships, orders, person, phoneCode, sql, toSummary } from "./helpers";
+import { accept, buy, check, fillProfile, google, memberships, orders, person, loginCode, sql, toSummary } from "./helpers";
 
 test.beforeEach(({ page }) => page.setExtraHTTPHeaders({ "x-real-ip": `10.1.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}` }));
 
@@ -98,7 +98,7 @@ test("buy, pay, log in with Google, fill the profile, renew and upgrade", async 
 test("buy, then log in with a phone code; the other login is explained, not opened", async ({ page }) => {
   const p = person();
   await buy(page, p);
-  await phoneCode(page, p.phone, "000000");
+  await loginCode(page, p.phone, "000000");
   await expect(page.getByText("That code is wrong or has expired.")).toBeVisible();
   await page.getByLabel("6-digit code").fill("123456");
   await page.getByRole("button", { name: "Verify and log in" }).click();
@@ -124,9 +124,15 @@ test("unknown logins get help, and the page does not say who is a member", async
   const { phone } = person();
   await page.getByLabel("Mobile number").fill(phone);
   await page.getByRole("button", { name: "Send code" }).click();
-  await expect(page.getByText("has a plan with us, a code is on its way")).toBeVisible();
+  await expect(page.getByText("has an account with us, a code is on its way")).toBeVisible();
   await check(page);
   expect(await sql(`select 1 from auth.users where phone = '91${phone}'`)).toEqual([]);
+  const { email } = person();
+  await page.goto("/login");
+  await page.getByLabel("Email or mobile number").fill(email);
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByText("has an account with us, a code is on its way")).toBeVisible();
+  expect(await sql(`select 1 from auth.users where email = '${email}'`)).toEqual([]);
   await page.goto("/auth/callback?code=made-up");
   await expect(page.getByText("Google sign-in did not finish.")).toBeVisible();
 });
@@ -218,4 +224,44 @@ test("private pages: closed to visitors, right role only, never indexed or store
     await page.goto("/member");
     await expect(page).toHaveURL(new RegExp(`/${role}$`));
   }
+});
+
+test("buy, then log in with an emailed code; Google opens the same account", async ({ page }) => {
+  const p = person();
+  await buy(page, p);
+  await expect(page.getByText("with Google or a code we email you")).toBeVisible();
+  await loginCode(page, p.email.toUpperCase(), "000000");
+  await expect(page.getByText("That code is wrong or has expired.")).toBeVisible();
+  await check(page);
+  await page.getByLabel("6-digit code").fill("123456");
+  await page.getByRole("button", { name: "Verify and log in" }).click();
+  await expect(page).toHaveURL(/\/member\/setup$/);
+  await page.getByRole("button", { name: "Log out" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await google(page, p.email);
+  await expect(page).toHaveURL(/\/member\/setup$/);
+});
+
+test("guessing a code stops after ten tries, even with the right one", async ({ page }) => {
+  const p = person();
+  await buy(page, p);
+  await loginCode(page, p.email, "000000");
+  await expect(page.getByText("That code is wrong or has expired.")).toBeVisible();
+  await sql(`update lead_throttle set hits = 10 where client_hash = 'try:${p.email}'`);
+  await page.getByLabel("6-digit code").fill("123456");
+  await page.getByRole("button", { name: "Verify and log in" }).click();
+  await expect(page.getByText("Too many tries.")).toBeVisible();
+  await page.goto("/member");
+  await expect(page).toHaveURL(/\/login$/);
+});
+
+// Port 3101 runs without PHONE_LOGIN, as the hosted site does today.
+test("with text messages off, the login page asks for an email only", async ({ page }) => {
+  await page.goto("http://localhost:3101/login");
+  await expect(page.getByLabel("Email", { exact: true })).toBeVisible();
+  await expect(page.getByText(/mobile number/i)).toHaveCount(0);
+  await check(page);
+  await page.getByLabel("Email", { exact: true }).fill("9876543210");
+  await page.getByRole("button", { name: "Email me a code" }).click();
+  await expect(page.getByText("Enter your email address, like you@example.com.")).toBeVisible();
 });

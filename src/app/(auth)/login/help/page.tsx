@@ -5,8 +5,8 @@ import { LoginHelp, LoginTop } from "@/components/login-top";
 export const metadata: Metadata = { title: "Plan not found" };
 
 const reasons: Record<string, [string, string]> = {
-  none: ["No plan found.", "This login does not match a paid order. Use the same Google email or mobile number you gave when you paid."],
-  other_login: ["Try your other login.", "This plan already opens with a different login. If you used Google the first time, use Google again. If you used a phone code, use that number."],
+  none: ["No plan found.", "This login does not match a paid order. Use the same email you gave when you paid."],
+  other_login: ["Try your other login.", "This plan already opens with a different login. If you used your email or Google the first time, use that again. If you used a phone code, use that number."],
   multiple: ["We need to check.", "More than one plan uses these details, so we did not guess which is yours. Try your other login, or call us and we will sort it out."],
 };
 

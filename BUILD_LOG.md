@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 29 Dec 2026: login by emailed code
+
+- Email code login, its email design (`supabase/templates/login-code.html`) and migration `email_codes`.
+- Phone codes hidden until `PHONE_LOGIN=on`. Checkout, login and help texts say so.
+
 ## 26 Dec 2026: Phase 5 merged
 
 - Merged at the owner's request before a real Razorpay test payment; that test is still owed (TESTING Z8).

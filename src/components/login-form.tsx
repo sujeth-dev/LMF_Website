@@ -1,6 +1,6 @@
 "use client";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { phoneLogin, type LoginState } from "@/lib/auth-actions";
+import { codeLogin, type LoginState } from "@/lib/auth-actions";
 import { displayPhone } from "@/lib/format";
 import { GoogleIcon } from "./artwork";
 
@@ -18,8 +18,8 @@ function CodeInput({ invalid }: { invalid: boolean }) {
   );
 }
 
-export function LoginForm({ notice }: { notice?: string }) {
-  const [state, action, pending] = useActionState<LoginState, FormData>(phoneLogin, { step: "phone" });
+export function LoginForm({ notice, phone }: { notice?: string; phone: boolean }) {
+  const [state, action, pending] = useActionState<LoginState, FormData>(codeLogin, { step: "start" });
   const error = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (state.error) error.current?.focus();
@@ -27,21 +27,22 @@ export function LoginForm({ notice }: { notice?: string }) {
   const message = state.error && <p className="err" id="login-error" ref={error} tabIndex={-1} role="alert">{state.error}</p>;
 
   if (state.step === "code") {
+    const sent = state.to!;
     return (
       <form action={action} className="lbox" style={{ minHeight: 0, padding: 0 }} noValidate>
         <div className="lsteps" aria-hidden="true"><i className="on" /><i className="on" /></div>
         <div>
           <p className="stepn">Step 2 of 2</p>
           <h1 style={{ marginTop: 8 }}>Enter the code.</h1>
-          <p style={{ marginTop: 8 }}>If <b style={{ color: "var(--white)" }}>{displayPhone(state.phone!)}</b> has a plan with us, a code is on its way.</p>
+          <p style={{ marginTop: 8 }}>If <b style={{ color: "var(--white)" }}>{sent.includes("@") ? sent : displayPhone(sent)}</b> has an account with us, a code is on its way.</p>
         </div>
-        <input type="hidden" name="phone" value={state.phone} />
+        <input type="hidden" name="to" value={sent} />
         <div className="fld"><label htmlFor="code">6-digit code</label><CodeInput invalid={!!state.error} /></div>
         {message}
         <div className="lact"><button className="pill red block" name="intent" value="verify" disabled={pending}>Verify and log in</button></div>
         <p className="small">
-          No code? Use the number from your order. <button className="linkbtn" name="intent" value="send" disabled={pending}>Send again</button>{" · "}
-          <button className="linkbtn" name="intent" value="back">Change number</button>
+          No code after a minute? {sent.includes("@") && "Look in your spam folder. "}Codes can be sent once a minute. <button className="linkbtn" name="intent" value="send" disabled={pending}>Send again</button>{" · "}
+          <button className="linkbtn" name="intent" value="back">Change it</button>
         </p>
       </form>
     );
@@ -55,12 +56,12 @@ export function LoginForm({ notice }: { notice?: string }) {
       <a className="pill block google" href="/auth/google"><GoogleIcon />Continue with Google</a>
       <div className="or">or</div>
       <div className="fld">
-        <label htmlFor="phone">Mobile number</label>
-        <input className="inp" id="phone" name="phone" type="tel" autoComplete="tel" placeholder="98765 43210" key={state.phone} defaultValue={state.phone} aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "login-error" : undefined} />
+        <label htmlFor="to">{phone ? "Email or mobile number" : "Email"}</label>
+        <input className="inp" id="to" name="to" type={phone ? "text" : "email"} autoComplete={phone ? "username" : "email"} autoCapitalize="none" spellCheck={false} placeholder="you@example.com" key={state.to} defaultValue={state.to} aria-invalid={state.error ? true : undefined} aria-describedby={state.error ? "login-error" : undefined} />
       </div>
-      <p className="small" style={{ textAlign: "left" }}><b>Members:</b> use the email or number you gave when you paid.<br /><b>Trainers and staff:</b> use the one LMF added for you.</p>
+      <p className="small" style={{ textAlign: "left" }}><b>Members:</b> use the email{phone && " or number"} you gave when you paid.<br /><b>Trainers and staff:</b> use the one LMF added for you.</p>
       {message}
-      <div className="lact"><button className="pill red block" name="intent" value="send" disabled={pending}>Send code</button></div>
+      <div className="lact"><button className="pill red block" name="intent" value="send" disabled={pending}>{pending ? "Sending" : phone ? "Send code" : "Email me a code"}</button></div>
     </form>
   );
 }

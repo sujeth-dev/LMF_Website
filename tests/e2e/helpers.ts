@@ -33,9 +33,10 @@ export async function google(page: Page, email: string) {
   await page.getByLabel("Google account").fill(email);
   await page.getByRole("button", { name: "Use account" }).click();
 }
-export async function phoneCode(page: Page, phone: string, code: string) {
+/** Logs in with a code sent to an email address or a mobile number. */
+export async function loginCode(page: Page, to: string, code: string) {
   await page.goto("/login");
-  await page.getByLabel("Mobile number").fill(phone);
+  await page.getByLabel("Email or mobile number").fill(to);
   await page.getByRole("button", { name: "Send code" }).click();
   await page.getByLabel("6-digit code").fill(code);
   await page.getByRole("button", { name: "Verify and log in" }).click();

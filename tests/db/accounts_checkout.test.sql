@@ -156,6 +156,31 @@ select pg_temp.login('00000000-0000-4000-a000-000000000005', 'otp');
 select pg_temp.ok(public.claim_account() ->> 'status' = 'multiple', 'shared phone is not guessed');
 select pg_temp.login('00000000-0000-4000-a000-000000000006', 'oauth');
 select pg_temp.ok(public.claim_account() ->> 'role' = 'admin', 'staff account comes first');
+-- Codes by email. The other login of each pair differs in one thing only.
+set role service_role; select pg_temp.pay(pg_temp.buy('m')); select pg_temp.pay(pg_temp.buy('n')); reset role;
+insert into auth.users (id, email, email_confirmed_at, phone, phone_confirmed_at) values
+  ('00000000-0000-4000-a000-000000000007', 'M@example.com', now(), null, null),
+  ('00000000-0000-4000-a000-000000000008', 'n@example.com', null, null, null),
+  ('00000000-0000-4000-a000-000000000009', 'n@example.com', now(), '919333333333', now());
+set role authenticated;
+select pg_temp.login('00000000-0000-4000-a000-000000000008', 'otp');
+select pg_temp.ok(public.claim_account() ->> 'status' = 'none', 'an unconfirmed email claims nothing');
+select pg_temp.login('00000000-0000-4000-a000-000000000009', 'otp');
+select pg_temp.ok(public.claim_account() ->> 'status' = 'none', 'a phone code does not prove an email');
+select pg_temp.login('00000000-0000-4000-a000-000000000007', 'password');
+select pg_temp.ok(public.claim_account() ->> 'status' = 'none', 'a password claims nothing by email');
+select pg_temp.login('00000000-0000-4000-a000-000000000007', 'otp');
+select pg_temp.ok(public.claim_account() = '{"status":"linked","role":"client"}', 'an emailed code claims by email');
+select pg_temp.ok((select count(*) from public.users) = 1 and (select count(*) from public.payments) > 0, 'and reads the account');
+select pg_temp.login('00000000-0000-4000-a000-000000000007', 'password');
+select pg_temp.ok((select count(*) from public.users) = 0 and (select count(*) from public.payments) = 0, 'a password on the same login reads nothing');
+select pg_temp.ok(public.claim_account() ->> 'status' = 'none', 'nor does it claim');
+select pg_temp.login('00000000-0000-4000-a000-000000000006', 'password');
+select pg_temp.ok(not private.is_admin() and private.my_user_id() is null and (select count(*) from public.users) = 0, 'not even for an admin');
+select pg_temp.denied($q$select public.may_try_code('x')$q$);
+set role service_role;
+select pg_temp.ok(public.may_send_code('m@example.com', 'h9') and not public.may_send_code('nobody@example.com', 'h9'), 'codes go to accounts only');
+select pg_temp.ok((select array_agg(public.may_try_code('m@example.com')) from generate_series(1, 11)) = array_append(array_fill(true, array[10]), false), 'ten guesses an hour');
 -- Visitors.
 set role anon;
 select pg_temp.denied('select * from public.' || x) from unnest(array['users', 'client_profiles', 'memberships', 'payments', 'checkout_orders']) x;

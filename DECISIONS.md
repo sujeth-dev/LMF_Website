@@ -62,6 +62,9 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D54 | Public pages may be listed only when production runs with `SITE_MODE=full`; `SITE_URL` sets the address in links and the sitemap | Launch is one switch |
 | D55 | One "Log in" button in the header for members, trainers and staff | Owner's request; v5 had none. The account decides which portal opens, so nobody can pick the wrong door |
 | D56 | The home headline is smaller than v5 and also sized by screen height; on phones the chat button is an icon | Owner's request: the numbers must show before the first scroll |
+| D57 | Login by a 6-digit emailed code next to Google, through Supabase. The same email opens the same account either way | Owner's request, for people without a Google account |
+| D58 | Text message codes stay built but hidden until `PHONE_LOGIN=on` | They need an SMS company and LMF's DLT approval; a box that sends nothing misleads people |
+| D59 | A password login opens nothing, enforced in the database; ten guesses an hour per email or number | Somebody could register a password on another person's email before that person's first login |
 
 ## Assumptions to confirm
 

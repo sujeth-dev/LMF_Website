@@ -55,7 +55,7 @@ export function CheckoutForm({ planSlug, linkId, isMember, initial, waiver, term
             {field("name", "Full name", { autoComplete: "name", placeholder: "Your name" })}
             {field("email", "Email", { type: "email", autoComplete: "email", placeholder: "you@example.com" })}
             {field("phone", "Mobile number", { type: "tel", autoComplete: "tel", placeholder: "98765 43210" })}
-            <p className="formnote">After you pay, you log in with Google using this email, or with a code sent to this number. Check both.</p>
+            <p className="formnote">After you pay, you log in with this email, using Google or a code we send to it. Check it before you continue.</p>
           </>
         )}
         <button className="pill red block" name="intent" value="review" disabled={pending}>Continue</button>

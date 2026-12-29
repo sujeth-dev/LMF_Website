@@ -1,7 +1,7 @@
 # Progress
 
-**Updated:** 25 Dec 2026
-**Current:** Phase 5 merged to `main` with real payments off: Razorpay (tested with a stand-in, no real test payment yet) and search setup. Phase 4 merged to `main` and answering with the real AI on the preview for visitors. The 50 launch questions have not run yet.
+**Updated:** 29 Dec 2026
+**Current:** Improvements before Phase 6, on the work branch. First: login by emailed code (built, real email not tried yet). Phase 5 merged to `main` with real payments off: Razorpay (tested with a stand-in, no real test payment yet) and search setup. Phase 4 merged to `main` and answering with the real AI on the preview for visitors. The 50 launch questions have not run yet.
 **Branch:** work on `claude/nifty-brahmagupta-iqhi8a`; merged to `main` on 25 Dec 2026
 
 | Phase | Status |
@@ -31,7 +31,9 @@
 | Blocker | Who | Holds up |
 |---|---|---|
 | Google sign-in works on the preview. The live `/auth/callback` address still has to be allowed in Supabase, and the Google app published | Owner | Google sign-in at launch |
-| SMS provider and DLT registration, added in Supabase | Owner, LMF | Phone codes to real numbers; Supabase test numbers work before that |
+| Login email text saved in Supabase (both templates, 6 digits) | Owner | Trying emailed codes |
+| Email service (SMTP) and LMF's domain, added in Supabase | Owner, LMF | Emailed codes to anyone outside the Supabase team |
+| SMS provider and DLT registration, added in Supabase | Owner, LMF | Phone codes, later. Not needed for launch |
 | Google Maps Embed API key | Owner | Embedded maps; directions links work without it |
 | Supabase project is in Frankfurt | Owner to decide | Mumbai is closer to visitors; easiest to change before real data exists |
 | Groq key in the test environment | Owner | The 50 launch questions |

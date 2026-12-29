@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/login-form";
 import { LoginHelp, LoginTop } from "@/components/login-top";
 import { getViewer, homeFor } from "@/lib/auth";
+import { phoneLoginOpen } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Log in" };
 
@@ -21,7 +22,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
   return (
     <div className="lbox">
       <LoginTop />
-      <LoginForm notice={error ? notices[error] : undefined} />
+      <LoginForm notice={error ? notices[error] : undefined} phone={phoneLoginOpen()} />
       <p className="small">New to LMF? <Link href="/gym-training#book">Book a visit</Link> or <Link href="/online-coaching#plans">join online</Link>.</p>
       <LoginHelp />
     </div>

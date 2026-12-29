@@ -127,10 +127,13 @@ async function login(req: IncomingMessage, url: URL, body: string): Promise<unkn
   const data = body ? JSON.parse(body) : {};
   switch (url.pathname.slice(9)) {
     case "otp":
-      await db.query("insert into auth.users (phone) values ($1) on conflict do nothing", [data.phone.replace("+", "")]);
+      if (data.email) await db.query("insert into auth.users (email) select $1 where not exists (select 1 from auth.users where email = $1)", [data.email]);
+      else await db.query("insert into auth.users (phone) values ($1) on conflict do nothing", [data.phone.replace("+", "")]);
       return {};
     case "verify": {
-      const { rows } = await db.query("update auth.users set phone_confirmed_at = now() where phone = $1 and $2 = '123456' returning id", [data.phone.replace("+", ""), data.token]);
+      const { rows } = data.email
+        ? await db.query("update auth.users set email_confirmed_at = now() where email = $1 and $2 = '123456' and $3 = 'email' returning id", [data.email, data.token, data.type])
+        : await db.query("update auth.users set phone_confirmed_at = now() where phone = $1 and $2 = '123456' returning id", [data.phone.replace("+", ""), data.token]);
       if (!rows[0]) throw new Refused(403, "otp_expired");
       return session(rows[0].id, "otp");
     }
@@ -160,7 +163,8 @@ async function google(url: URL) {
   const known = await db.query("select user_id from auth.identities where identity_data ->> 'email' = $1", [email]);
   let sub = known.rows[0]?.user_id;
   if (!sub) {
-    sub = (await db.query("insert into auth.users (email) values ($1) returning id", [email])).rows[0].id;
+    sub = (await db.query("select id from auth.users where email = $1 and email_confirmed_at is not null", [email])).rows[0]?.id
+      ?? (await db.query("insert into auth.users (email, email_confirmed_at) values ($1, now()) returning id", [email])).rows[0].id;
     await db.query("insert into auth.identities values ($1, 'google', $2)", [sub, { email, email_verified: true }]);
   }
   const code = randomUUID();
