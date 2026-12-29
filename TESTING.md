@@ -135,7 +135,8 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E2 | Wrong code refused; stops after ten guesses; unknown emails get no code and the page does not say so | ✅ |
 | E3 | Unconfirmed emails, phone codes and passwords cannot claim an account by email; a password reads nothing, even for an admin | ✅ |
 | E4 | Phone codes hidden unless switched on; both login steps pass the width and accessibility checks | ✅ |
-| E5 | Real emailed code on the hosted preview | ⬜ needs the email texts saved in Supabase |
+| E5 | The link in the email logs in, only in the browser that asked | ✅ |
+| E6 | Real email on the hosted preview, link and code | ⬜ needs somebody with the inbox; codes also need the email text saved in Supabase |
 
 ## Critical cases
 

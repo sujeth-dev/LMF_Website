@@ -65,6 +65,7 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D57 | Login by a 6-digit emailed code next to Google, through Supabase. The same email opens the same account either way | Owner's request, for people without a Google account |
 | D58 | Text message codes stay built but hidden until `PHONE_LOGIN=on` | They need an SMS company and LMF's DLT approval; a box that sends nothing misleads people |
 | D59 | A password login opens nothing, enforced in the database; ten guesses an hour per email or number | Somebody could register a password on another person's email before that person's first login |
+| D60 | The link in Supabase's standard email logs in too | Email login then works before anyone edits the email texts |
 
 ## Assumptions to confirm
 

@@ -131,10 +131,10 @@ test("unknown logins get help, and the page does not say who is a member", async
   await page.goto("/login");
   await page.getByLabel("Email or mobile number").fill(email);
   await page.getByRole("button", { name: "Send code" }).click();
-  await expect(page.getByText("has an account with us, a code is on its way")).toBeVisible();
+  await expect(page.getByText("has an account with us, an email is on its way")).toBeVisible();
   expect(await sql(`select 1 from auth.users where email = '${email}'`)).toEqual([]);
   await page.goto("/auth/callback?code=made-up");
-  await expect(page.getByText("Google sign-in did not finish.")).toBeVisible();
+  await expect(page.getByText("That login did not finish.")).toBeVisible();
 });
 
 test("a changed page cannot skip the waiver or lower the price", async ({ page }) => {
@@ -262,6 +262,21 @@ test("with text messages off, the login page asks for an email only", async ({ p
   await expect(page.getByText(/mobile number/i)).toHaveCount(0);
   await check(page);
   await page.getByLabel("Email", { exact: true }).fill("9876543210");
-  await page.getByRole("button", { name: "Email me a code" }).click();
+  await page.getByRole("button", { name: "Email me a login code" }).click();
   await expect(page.getByText("Enter your email address, like you@example.com.")).toBeVisible();
+});
+
+test("the link in the email logs in too, but only in the browser that asked for it", async ({ page, browser, baseURL }) => {
+  const p = person();
+  await buy(page, p);
+  await page.goto("/login");
+  await page.getByLabel("Email or mobile number").fill(p.email);
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(page.getByText("an email is on its way")).toBeVisible();
+  const link = async () => `/auth/callback?code=${await (await fetch(`http://127.0.0.1:54399/mail-link?email=${p.email}`)).json()}`;
+  const other = await browser.newPage({ baseURL });
+  await other.goto(await link());
+  await expect(other.getByText("in the browser where you asked for it")).toBeVisible();
+  await page.goto(await link());
+  await expect(page).toHaveURL(/\/member\/setup$/);
 });

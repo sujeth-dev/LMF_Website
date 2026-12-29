@@ -9,7 +9,7 @@ import { phoneLoginOpen } from "@/lib/env";
 export const metadata: Metadata = { title: "Log in" };
 
 const notices: Record<string, string> = {
-  google: "Google sign-in did not finish. Please try again.",
+  callback: "That login did not finish. Please try again. A link from an email works once, in the browser where you asked for it.",
   closed: "Login is not open yet. Please call us.",
   "no-access": "This account has no access right now. Please call us if that looks wrong.",
   "try-again": "Something went wrong on our side. Please try again.",

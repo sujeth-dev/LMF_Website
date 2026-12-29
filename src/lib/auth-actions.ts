@@ -1,4 +1,5 @@
 "use server";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { finishLogin } from "./auth";
@@ -11,6 +12,9 @@ import { serverClient, sessionClient } from "./supabase";
 export type LoginState = { step: "start" | "code"; to?: string; error?: string };
 
 const email = z.email().max(254);
+
+/** Where the link in Supabase's standard email leads. The page asks for a code or the link, whichever the email holds. */
+const callbackUrl = async () => new URL("/auth/callback", `https://${(await headers()).get("host")}`).href;
 
 /** Logs in with a 6-digit code sent by email, or by text message once PHONE_LOGIN is on. */
 export async function codeLogin(_: LoginState, form: FormData): Promise<LoginState> {
@@ -38,7 +42,7 @@ export async function codeLogin(_: LoginState, form: FormData): Promise<LoginSta
   const { data: allowed, error } = await server.rpc("may_send_code", { p_to: to, p_client_hash: await clientHash() });
   if (error) return { step: "start", to: typed, error: "Something went wrong. Please try again." };
   if (allowed) {
-    const sent = await db.auth.signInWithOtp(phone ? { phone } : { email: to });
+    const sent = await db.auth.signInWithOtp(phone ? { phone } : { email: to, options: { emailRedirectTo: await callbackUrl() } });
     if (sent.error) console.error("could not send a login code", sent.error.code);
   }
   return { step: "code", to };

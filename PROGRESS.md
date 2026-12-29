@@ -31,7 +31,7 @@
 | Blocker | Who | Holds up |
 |---|---|---|
 | Google sign-in works on the preview. The live `/auth/callback` address still has to be allowed in Supabase, and the Google app published | Owner | Google sign-in at launch |
-| Login email text saved in Supabase (both templates, 6 digits) | Owner | Trying emailed codes |
+| Login email text saved in Supabase (both templates, 6 digits) | Owner | Emails with a code; until then they hold a link, which also logs in |
 | Email service (SMTP) and LMF's domain, added in Supabase | Owner, LMF | Emailed codes to anyone outside the Supabase team |
 | SMS provider and DLT registration, added in Supabase | Owner, LMF | Phone codes, later. Not needed for launch |
 | Google Maps Embed API key | Owner | Embedded maps; directions links work without it |

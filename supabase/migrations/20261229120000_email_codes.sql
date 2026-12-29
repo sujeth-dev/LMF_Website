@@ -48,11 +48,12 @@ begin
   if auth.jwt() -> 'amr' @> '[{"method": "otp"}]' then
     select '+' || ltrim(phone, '+') into v_phone from auth.users
       where id = v_auth and phone_confirmed_at is not null and phone <> '';
-    -- The session does not say where the code went, so an email counts only when the login has no phone.
-    if v_email is null then
-      select lower(email) into v_email from auth.users
-        where id = v_auth and email_confirmed_at is not null and email <> '' and coalesce(phone, '') = '';
-    end if;
+  end if;
+  -- A code or link from an email. The session does not say where a code went, so the email counts only when the login has no phone.
+  if v_email is null and exists (
+    select 1 from jsonb_array_elements(coalesce(auth.jwt() -> 'amr', '[]')) a where a ->> 'method' in ('otp', 'magiclink', 'email/signup')) then
+    select lower(email) into v_email from auth.users
+      where id = v_auth and email_confirmed_at is not null and email <> '' and coalesce(phone, '') = '';
   end if;
 
   -- Staff accounts come first, so an order placed with a trainer's details cannot block their login.

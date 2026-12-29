@@ -231,7 +231,13 @@ createServer(async (req, res) => {
   const body = url.pathname.startsWith("/storage/") ? "" : raw.toString();
   try {
     let result: unknown;
-    if (url.pathname === "/health") result = "ok";
+    if (url.pathname === "/mail-link") {
+      // The link in an email: pressing it confirms the address and sends the person back with a code.
+      const { rows } = await db.query("update auth.users set email_confirmed_at = now() where email = $1 returning id", [url.searchParams.get("email")]);
+      const code = randomUUID();
+      sessions.set(code, { sub: rows[0].id, method: "magiclink" });
+      result = code;
+    } else if (url.pathname === "/health") result = "ok";
     else if (url.pathname.startsWith("/rzp/")) result = rzp(req, url.pathname.slice(4), body);
     else if (url.pathname === "/ai-saw") result = aiSaw;
     else if (url.pathname === "/ai") {
