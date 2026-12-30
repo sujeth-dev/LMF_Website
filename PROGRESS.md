@@ -1,7 +1,7 @@
 # Progress
 
-**Updated:** 29 Dec 2026
-**Current:** Improvements before Phase 6, on the work branch. First: login by email (the link works on the preview; the code needs the email text changed in Supabase). Phase 5 merged to `main` with real payments off: Razorpay (tested with a stand-in, no real test payment yet) and search setup. Phase 4 merged to `main` and answering with the real AI on the preview for visitors. The 50 launch questions have not run yet.
+**Updated:** 30 Dec 2026
+**Current:** Improvements before Phase 6, on the work branch. First: login by email (the link works on the preview; the code needs the email text changed in Supabase). Also done: one coach slider, one Programs and pricing page, online and gym tags, shorter pages. Phase 5 merged to `main` with real payments off: Razorpay (tested with a stand-in, no real test payment yet) and search setup. Phase 4 merged to `main` and answering with the real AI on the preview for visitors. The 50 launch questions have not run yet.
 **Branch:** work on `claude/nifty-brahmagupta-iqhi8a`; merged to `main` on 25 Dec 2026
 
 | Phase | Status |

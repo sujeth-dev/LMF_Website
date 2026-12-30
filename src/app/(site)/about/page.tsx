@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CoachStrip } from "@/components/coach-strip";
-import { PageHero } from "@/components/parts";
-import { getFacts } from "@/lib/data";
+import { HeroFacts, PageHero } from "@/components/parts";
+import { getBranches, getFacts } from "@/lib/data";
 
 export const metadata: Metadata = { title: "About", description: "LMF is a strength gym in Bengaluru built on iron and discipline." };
 
 export default async function About() {
-  const facts = await getFacts();
-  const years = facts.years_in_bengaluru?.replace("+", "");
+  const [facts, branches] = await Promise.all([getFacts(), getBranches()]);
   return (
     <>
-      <PageHero crumb={<><Link href="/">Home</Link> / About</>} title={["More than", "a gym"]} lead="A standard." sub={`LMF is not a trend. It is a tradition built on iron, discipline and an unrelenting pursuit of excellence${years ? `, in Bengaluru for over ${years} years` : ""}.`} />
+      <PageHero
+        crumb={<><Link href="/">Home</Link> / About</>}
+        title={["More than", "a gym"]}
+        sub="A tradition built on iron, discipline and an unrelenting pursuit of excellence."
+        aside={
+          <HeroFacts facts={[
+            facts.years_in_bengaluru && { value: facts.years_in_bengaluru, label: "years in Bengaluru" },
+            branches.length > 1 && { value: branches.length, label: "branches" },
+            facts.google_rating && { value: `${facts.google_rating}★`, label: "Google rating" },
+          ]} />
+        }
+      />
       <section className="band ink">
         <div className="wrap">
           <div className="card feature-photo" role="img" aria-label="Dumbbells on the training floor" />

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CoachStrip } from "@/components/coach-strip";
 import { LeadFormSection, TalkLine } from "@/components/lead-section";
-import { Icon, PageHero, Tape } from "@/components/parts";
+import { HeroFacts, Icon, PageHero, Tape } from "@/components/parts";
 import { getBranches, getFacts } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
-import { branchCount, hoursText, sharedHours } from "@/lib/format";
+import { clock, hoursText, sharedHours } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Gym training",
@@ -16,7 +16,6 @@ export default async function GymTraining() {
   const [facts, branches] = await Promise.all([getFacts(), getBranches()]);
   const shared = sharedHours(branches);
   const hours = shared && hoursText(shared.opens, shared.closes);
-  const lead = [branches.length > 1 && `${branchCount(branches.length)}.`, hours && `Open every day, ${hours}.`].filter(Boolean).join(" ");
   // Facilities come from the design and are not confirmed per branch yet.
   const facilities = [
     ["barbell", "Free weights and racks", "Barbells, plates, dumbbells"],
@@ -30,7 +29,15 @@ export default async function GymTraining() {
   ];
   return (
     <>
-      <PageHero way="gym" crumb={<><Link href="/">Home</Link> / Gym training</>} title={["Train on", "the floor"]} lead={lead || "Strength training with a coach on the floor."}>
+      <PageHero way="gym" crumb={<><Link href="/">Home</Link> / Gym training</>} title={["Train on", "the floor"]}
+        sub="Barbells, plates and a coach on the floor, every session."
+        aside={
+          <HeroFacts facts={[
+            branches.length > 1 && { value: branches.length, label: "branches" },
+            shared && { value: clock(shared.opens), label: `to ${clock(shared.closes)}, every day` },
+          ]} />
+        }
+      >
         <div className="ctas">
           <Link className="pill red" href="#book">Book a visit</Link>
           <Link className="pill" href="/programs#gym">See prices</Link>
@@ -63,7 +70,7 @@ export default async function GymTraining() {
             </div>
           </div>
           <div className="wrap lift">
-            <div className="hgrid c4" style={{ boxShadow: "var(--shadow-raised)" }}>
+            <div className="hgrid c4 pair2" style={{ boxShadow: "var(--shadow-raised)" }}>
               {facilities.map(([icon, title, text]) => <div key={title}><Icon name={icon} /><h3>{title}</h3><p>{text}</p></div>)}
             </div>
             <div className="bento">

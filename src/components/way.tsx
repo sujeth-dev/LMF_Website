@@ -18,6 +18,14 @@ export const WayPanel = ({ way }: { way: Way }) => (
   <div className={`way-panel ${way}`}><WayIcon way={way} size={56} /></div>
 );
 
+/** The two ways side by side in a page heading, each a jump to its prices. */
+export const WayLinks = ({ online, gym }: { online: string; gym?: string }) => (
+  <div className="way-links">
+    <a className="online" href="#online"><WayIcon way="online" size={30} /><span><b>Online</b> {online}</span></a>
+    <a className="gym" href="#gym"><WayIcon way="gym" size={30} /><span><b>At the gym</b> {gym ?? "Strength training"}</span></a>
+  </div>
+);
+
 /** The picture on top of a card: a coach chat on a phone, or the training floor. */
 export const WayPicture = ({ way }: { way: Way }) => (
   <div className={`way-pic ${way}`}>

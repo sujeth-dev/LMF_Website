@@ -31,7 +31,6 @@ export default async function ProgramPage({ params }: Props) {
   const [branches, plans, checkout] = await Promise.all([getBranches(), getPlans(), getCheckout()]);
   const lengths = plans.filter((p) => p.program_slug === slug);
   const canBuy = !gym && !!checkout && lengths.some((p) => p.price_inr);
-  const words = program.name.split(" ");
   const talk = `/online-coaching?program=${slug}#coach`;
   const facts = gym
     ? [["Format", "Gym or online"], ["Level", "Beginner to advanced"], ["Sessions", "3 to 4 a week"], ...(branches.length ? [["Branches", branches.map((b) => b.name).join(", ")]] : [])]
@@ -43,7 +42,7 @@ export default async function ProgramPage({ params }: Props) {
       <PageHero
         way={gym ? "gym" : "online"}
         crumb={<><Link href="/programs">Programs</Link> / {program.name}</>}
-        title={words}
+        title={[program.name]}
         lead={program.summary}
         sub={program.detail}
         aside={<ProgramDial />}
@@ -91,7 +90,7 @@ export default async function ProgramPage({ params }: Props) {
         <section className="band ink" id="plans">
           <div className="wrap">
             <div className="sec-head"><div><div className="eyebrow">Plans</div><h2>Pick a length.</h2></div></div>
-            <div className="plans c3"><ProgramPlans plans={lengths} name={program.name} checkout={!!checkout} /></div>
+            <div className="plans c3 swipe"><ProgramPlans plans={lengths} name={program.name} checkout={!!checkout} /></div>
             <PlanNotes plans={lengths} />
           </div>
         </section>

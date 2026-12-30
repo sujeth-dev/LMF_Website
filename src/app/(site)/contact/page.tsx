@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LeadFormSection, TalkLine } from "@/components/lead-section";
-import { PageHero } from "@/components/parts";
-import { getBranches } from "@/lib/data";
-import { directionsUrl, hoursText } from "@/lib/format";
+import { HeroFacts, PageHero } from "@/components/parts";
+import { getBranches, getFacts } from "@/lib/data";
+import { clock, directionsUrl, displayPhone, hoursText, sharedHours } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Contact", description: "Ask LMF a question about gym training or online coaching." };
 
 export default async function Contact() {
-  const branches = await getBranches();
+  const [facts, branches] = await Promise.all([getFacts(), getBranches()]);
+  const hours = sharedHours(branches);
   return (
     <>
-      <PageHero crumb={<><Link href="/">Home</Link> / Contact</>} title={["Talk", "to us"]} lead="Ask about training, plans or a visit." />
+      <PageHero crumb={<><Link href="/">Home</Link> / Contact</>} title={["Talk", "to us"]}
+        sub="Ask about training, plans or a visit."
+        aside={
+          <HeroFacts facts={[
+            facts.phone && { value: <a href={`tel:${facts.phone}`}>{displayPhone(facts.phone)}</a>, label: "call the desk" },
+            hours && { value: clock(hours.opens), label: `to ${clock(hours.closes)}, every day` },
+          ]} />
+        }
+      />
       <section className="band">
         <div className="wrap split">
           <div className="qd">

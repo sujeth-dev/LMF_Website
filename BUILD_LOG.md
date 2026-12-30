@@ -7,6 +7,7 @@ Newest first.
 - Programs and Pricing are one page, `/programs`; `/plans` redirects.
 - The coach slider is on Home only; other pages have a short strip.
 - Online and gym programs have their own tag, icon and picture.
+- Shorter pages: compact headings with facts beside them, tighter gaps, one footer with the social links, cards that swipe on phones.
 
 ## 29 Dec 2026: login by emailed code
 

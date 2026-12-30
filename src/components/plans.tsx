@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { onlinePrograms } from "@/content/programs";
 import type { Plan } from "@/lib/data/types";
 import { months, rupees } from "@/lib/format";
@@ -23,7 +23,7 @@ function PlanCard({ way, plan, label, href, action }: { way: Way; plan: Plan; la
 
 export function GymPlans({ plans }: { plans: Plan[] }) {
   return (
-    <div className="plans">
+    <div className="plans swipe">
       {plans.map((p) => (
         <PlanCard key={p.id} way="gym" plan={p} label={months(p.duration_months)} href="/gym-training#book" action="Enquire" />
       ))}
@@ -52,6 +52,17 @@ export function OnlinePlans({ plans, checkout }: { plans: Plan[]; checkout: bool
   const [picked, setPicked] = useState<string | null>(null);
   const current = offered.find((p) => p.slug === (picked ?? asked)) ?? offered[0];
   const tabs = useRef<HTMLDivElement>(null);
+  // On phones the program names sit in one row that swipes: keep the picked one in view.
+  useEffect(() => {
+    const show = () => {
+      const row = tabs.current;
+      const on = row?.querySelector<HTMLElement>("[aria-selected=true]");
+      if (row && on) row.scrollLeft = on.offsetLeft - row.offsetLeft - 18;
+    };
+    show();
+    // The names get wider once the brand font arrives.
+    document.fonts.ready.then(show);
+  }, [current]);
   if (!current) return null;
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -81,7 +92,7 @@ export function OnlinePlans({ plans, checkout }: { plans: Plan[]; checkout: bool
           </div>
           <div><small>Is this you?</small><ul>{current.forWho.map((x) => <li key={x}>{x}</li>)}</ul></div>
         </div>
-        <div className="plans c3">
+        <div className="plans c3 swipe">
           <ProgramPlans plans={plans.filter((p) => p.program_slug === current.slug)} name={current.name} checkout={checkout} />
         </div>
       </div>

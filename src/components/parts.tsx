@@ -12,14 +12,12 @@ export function Tape({ words, reverse }: { words: string[]; reverse?: boolean })
   );
 }
 
-export function PlateEdge({ variant }: { variant?: "to-social" | "flip" }) {
+export function PlateEdge() {
   return (
-    <div className={`pedge${variant ? ` ${variant}` : ""}`} aria-hidden="true">
+    <div className="pedge" aria-hidden="true">
       <svg viewBox="0 0 1200 96" preserveAspectRatio="none">
         <path className="pf" d="M0 96V62H520Q548 62 556 46L568 22Q576 6 604 6H1200V96Z" />
-        {variant !== "flip" && (
-          <path d="M0 50H508Q536 50 544 34L556 10Q560 2 572 0" fill="none" stroke="#9AA1A9" strokeOpacity=".45" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-        )}
+        <path d="M0 50H508Q536 50 544 34L556 10Q560 2 572 0" fill="none" stroke="#9AA1A9" strokeOpacity=".45" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
         <path d="M0 62H520Q548 62 556 46L568 22Q576 6 604 6H1200" fill="none" stroke="#E2241F" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
       </svg>
     </div>
@@ -32,8 +30,19 @@ export const Icon = ({ name, tone = "white" }: { name: string; tone?: "white" | 
 
 /** "Two branches." over "One standard." style headings: one entry per line. */
 export const Lines = ({ of }: { of: string[] }) => (
-  <>{of.map((line, i) => <span key={line}>{i > 0 && <br />}{line}</span>)}</>
+  <>{of.map((line, i) => <span key={line}>{i > 0 && <> <br /></>}{line}</span>)}</>
 );
+
+/** The useful half of a page heading: two or three short facts beside the title. */
+export function HeroFacts({ facts }: { facts: (false | null | undefined | "" | { value: React.ReactNode; label: string })[] }) {
+  const known = facts.filter((f) => !!f);
+  if (!known.length) return null;
+  return (
+    <div className="hfacts">
+      {known.map((f) => <div key={f.label}><b>{f.value}</b> <span>{f.label}</span></div>)}
+    </div>
+  );
+}
 
 export function PageHero({ crumb, title, lead, sub, children, aside, way }: {
   crumb: React.ReactNode;

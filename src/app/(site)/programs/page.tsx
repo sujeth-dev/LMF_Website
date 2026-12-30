@@ -5,11 +5,11 @@ import { PageHero } from "@/components/parts";
 import { GymPlans, OnlinePlans } from "@/components/plans";
 import { PlanNotes } from "@/components/plan-notes";
 import { ProgramCards } from "@/components/program-cards";
-import { WayPanel, WayTag } from "@/components/way";
+import { WayLinks, WayPanel, WayTag } from "@/components/way";
 import { onlinePrograms } from "@/content/programs";
 import { getCheckout } from "@/lib/checkout";
 import { getBranches, getFacts, getPlans } from "@/lib/data";
-import { hoursText, sharedHours } from "@/lib/format";
+import { branchCount, hoursText, sharedHours } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Programs and pricing", description: "Every LMF online program and gym membership, with prices." };
 
@@ -20,12 +20,9 @@ export default async function Programs() {
   const online = plans.filter((p) => p.type === "online");
   return (
     <>
-      <PageHero crumb={<><Link href="/">Home</Link> / Programs and pricing</>} title={["Programs", "& pricing"]} lead="Be coached anywhere, or train on the floor.">
-        <div className="ctas">
-          <Link className="pill red" href="#online">Online coaching</Link>
-          <Link className="pill" href="#gym">Gym membership</Link>
-        </div>
-      </PageHero>
+      <PageHero crumb={<><Link href="/">Home</Link> / Programs and pricing</>} title={["Programs", "& pricing"]} sub="Be coached anywhere, or train on the floor."
+        aside={<WayLinks online={`${onlinePrograms.length} programs`} gym={branches.length > 1 ? branchCount(branches.length) : undefined} />}
+      />
 
       <section className="band ink" id="online">
         <div className="wrap">

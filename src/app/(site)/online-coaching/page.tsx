@@ -4,7 +4,7 @@ import { CoachStrip } from "@/components/coach-strip";
 import { FaqList } from "@/components/faq-list";
 import { faqPage, JsonLd } from "@/lib/seo";
 import { LeadFormSection, TalkLine } from "@/components/lead-section";
-import { Icon, PageHero, Tape } from "@/components/parts";
+import { HeroFacts, Icon, PageHero, Tape } from "@/components/parts";
 import { ProgramCards } from "@/components/program-cards";
 import { Quiz } from "@/components/quiz";
 import { included } from "@/content/online";
@@ -28,16 +28,16 @@ export default async function OnlineCoaching() {
         title={["Coached", "anywhere"]}
         lead="A plan for your goal. A coach who checks your progress."
         sub="The same LMF coaches, the same standard, wherever you train. At home, at your gym or on the road."
+        aside={preview ? (
+          <div className="video card" role="img" aria-label="Placeholder for the how it works video">
+            <span className="play"><Icon name="play" /></span><span className="chip">How it works · video to come</span>
+          </div>
+        ) : <HeroFacts facts={[{ value: onlinePrograms.length, label: "programs" }, { value: "Weekly", label: "check-ins with your coach" }]} />}
       >
         <div className="ctas">
           <Link className="pill red" href="#quiz">Find my program</Link>
           <Link className="pill" href="/programs#online">Programs &amp; prices</Link>
         </div>
-        {preview && (
-          <div className="video card" role="img" aria-label="Placeholder for the how it works video">
-            <span className="play"><Icon name="play" /></span><span className="chip">How it works · video to come</span>
-          </div>
-        )}
       </PageHero>
       <Tape words={onlinePrograms.map((p) => p.name)} />
 
@@ -62,7 +62,7 @@ export default async function OnlineCoaching() {
       <section className="band">
         <div className="wrap">
           <div className="sec-head"><div><div className="eyebrow">What you get</div><h2>Everything in every plan.</h2></div></div>
-          <div className="hgrid c3">
+          <div className="hgrid c3 pair2">
             {included.map((x) => <div key={x.title}><Icon name={x.icon} /><h3>{x.title}</h3><p>{x.text}</p></div>)}
           </div>
         </div>
@@ -74,7 +74,7 @@ export default async function OnlineCoaching() {
         <section className="band">
           <div className="wrap">
             <div className="sec-head"><div><div className="eyebrow">Member results</div><h2>Results, in numbers.</h2></div><p>Shown only with each client’s written consent.</p></div>
-            <div className="res3">
+            <div className="res3 swipe" tabIndex={0} role="group" aria-label="Member results">
               {["Lean Fit", "Bear Build", "Longevity Fit"].map((p) => (
                 <article className="card" key={p}>
                   <div className="pair"><div>Before</div><div>After</div></div>

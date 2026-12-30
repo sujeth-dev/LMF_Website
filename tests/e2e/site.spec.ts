@@ -26,7 +26,7 @@ for (const path of pages) {
         return [...document.querySelectorAll("h1,h2,h3,h1 *,p,a,button,input,select,label,li")]
           .filter((e) => {
             const r = e.getBoundingClientRect();
-            return r.width > 1 && r.right > wide + 1 && !e.closest(".track,.tape,.hp");
+            return r.width > 1 && r.right > wide + 1 && !e.closest(".track,.tape,.hp,.swipe,[role=tablist]");
           })
           .map((e) => `${e.tagName} ${e.textContent?.slice(0, 30)}`);
       });
@@ -239,4 +239,31 @@ test("online and gym programs carry their own tag wherever they appear", async (
   }
   await page.goto("/checkout/lean-fit-3-month");
   await tag("main", "Online");
+});
+
+test("page headings stay short, so the page itself shows on the first screen", async ({ page }) => {
+  for (const [width, most] of [[1440, 0.56], [390, 0.72]]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of pages.slice(1)) {
+      await page.goto(path);
+      const box = (await page.locator(".phero").boundingBox())!;
+      expect(box.height / 900, `${path} at ${width}`).toBeLessThan(most);
+    }
+  }
+  await expect(page.locator("footer #socials")).toHaveCount(1);
+});
+
+test("on phones prices swipe, with the recommended length first and every length reachable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/programs?program=longevity-fit");
+  await expect(page.getByRole("tab", { name: "Longevity Fit" })).toBeInViewport({ ratio: 1 });
+  const cards = page.locator("#online-plans .plan");
+  await expect(cards).toHaveCount(3);
+  const left = (i: number) => cards.nth(i).evaluate((e) => e.getBoundingClientRect().left);
+  expect(await page.locator("#online-plans .plan.hl").evaluate((e) => e.getBoundingClientRect().left)).toBeLessThan(Math.min(await left(0), await left(2)));
+  await cards.first().scrollIntoViewIfNeeded();
+  for (const i of [0, 1, 2]) {
+    await cards.nth(i).evaluate((e) => { const row = e.parentElement!; row.scrollLeft += e.getBoundingClientRect().left - 18; });
+    await expect(cards.nth(i).getByRole("link")).toBeInViewport({ ratio: 1 });
+  }
 });

@@ -141,6 +141,8 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E8 | The strips on About, Gym Training and Online Coaching lead to the coach slider on Home; its branch filter works; program pages show no coaches | ✅ |
 | E9 | Programs & pricing: tabs, prices and buying work; old `/plans` links arrive there with the program kept; the quiz leads to the suggested program's prices | ✅ |
 | E10 | Online and gym tags show on Home, Programs & pricing, program pages and checkout | ✅ |
+| E11 | Page headings stay under 56% (laptop) and 72% (phone) of a 900px screen; measured page length on 8 pages fell 31% on a laptop and 33% on a phone | ✅ |
+| E12 | On phones prices swipe, the recommended length comes first, the picked program name stays in view and every price button can be reached | ✅ |
 
 ## Critical cases
 
