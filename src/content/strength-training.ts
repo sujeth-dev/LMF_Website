@@ -6,7 +6,7 @@ export const strengthTraining = {
   name: "Strength training",
   goal: "Build strength",
   tag: "Get strong",
-  summary: "Powerlifting, hypertrophy and raw force.",
+  summary: "Powerlifting and muscle building, with a coach beside you.",
   detail:
     "Learn the squat, bench and deadlift properly, then load them week by week. A coach watches your form and decides when the weight goes up.",
   forWho: [

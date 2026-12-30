@@ -88,7 +88,7 @@ export default async function GymTraining() {
       <section className="band">
         <div className="wrap">
           <div className="ctaband card cta-gap">
-            <div><h2>Pick a length. Show up.</h2><p>{facts.contract_policy ? `${facts.contract_policy}. ` : ""}Compare every membership in one place.</p></div>
+            <div><h2>Gym membership.</h2><p>{facts.contract_policy ? `${facts.contract_policy}. ` : ""}Compare every membership in one place.</p></div>
             <Link className="pill red" href="/programs#gym">See prices</Link>
           </div>
         </div>

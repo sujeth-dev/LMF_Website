@@ -13,7 +13,7 @@ export default async function About() {
       <PageHero
         crumb={<><Link href="/">Home</Link> / About</>}
         title={["More than", "a gym"]}
-        sub="A tradition built on iron, discipline and an unrelenting pursuit of excellence."
+        sub="You learn the lifts properly, follow a written plan, and add weight when your form is ready."
         aside={
           <HeroFacts facts={[
             facts.years_in_bengaluru && { value: facts.years_in_bengaluru, label: "years in Bengaluru" },
@@ -31,7 +31,7 @@ export default async function About() {
       />
       <section className="band">
         <div className="wrap">
-          <div className="sec-head"><div className="qd"><div className="eyebrow">How we coach</div><h2>Direct. Calm. Earned.</h2></div></div>
+          <div className="sec-head"><div className="qd"><h2>How we coach.</h2></div></div>
           <div className="how3">
             <article className="card"><b>01</b><h3>Form first</h3><p>Load goes up only when form holds.</p></article>
             <article className="card"><b>02</b><h3>A written plan</h3><p>Every program is built for your goal, level and equipment.</p></article>
@@ -43,7 +43,7 @@ export default async function About() {
       <section className="band">
         <div className="wrap">
           <div className="ctaband card cta-gap">
-            <div><h2>See the floor.</h2><p>Visit a branch. Meet a coach.</p></div>
+            <div><h2>See the floor.</h2><p>Come by either branch, look around and talk to a coach.</p></div>
             <Link className="pill red" href="/gym-training#book">Book a visit</Link>
           </div>
         </div>

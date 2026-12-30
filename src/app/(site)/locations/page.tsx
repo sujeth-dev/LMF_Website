@@ -16,7 +16,7 @@ export default async function Locations() {
     <div className="flow">
       {branches.length > 0 && <JsonLd data={gyms(branches, facts.phone)} />}
       <PageHero crumb={<><Link href="/">Home</Link> / Locations</>} title={branches.length > 1 ? ["Find your", "branch"] : ["Find", "us"]}
-        sub={branches.length > 1 ? "One standard in every branch." : "A strength gym in Bengaluru."}
+        sub={branches.length > 1 ? "Get directions, call the desk, or book a visit." : "A strength gym in Bengaluru."}
         aside={
           <HeroFacts facts={[
             branches.length > 1 && { value: branches.length, label: "branches" },

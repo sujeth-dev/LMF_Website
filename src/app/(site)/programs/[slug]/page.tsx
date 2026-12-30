@@ -77,7 +77,7 @@ export default async function ProgramPage({ params }: Props) {
       </section>
 
       <section>
-        <div className="sband steel"><div className="wrap"><div className="eyebrow">How it works</div><h2>{gym ? "Test. Train. Retest." : "Assess. Build. Adjust."}</h2></div></div>
+        <div className="sband steel"><div className="wrap"><h2>How it works.</h2></div></div>
         <div className="wrap lift">
           <div className="how3">
             {(gym ? strengthTraining.steps : onlineSteps).map(([title, text], i) => (
@@ -102,7 +102,7 @@ export default async function ProgramPage({ params }: Props) {
           <div className="eyebrow">More programs</div>
           <div className="more3">{others.map((p) => <Link className="card" key={p.slug} href={`/programs/${p.slug}`}><span><WayTag way={p === strengthTraining ? "gym" : "online"} />{p.name}</span></Link>)}</div>
           <div className="ctaband card">
-            <div><h2>Strength starts with one rep.</h2><p>{gym ? "Visit a branch. Meet a coach." : "Tell a coach your goal."}</p></div>
+            <div><h2>Not sure yet?</h2><p>{gym ? "Come by either branch, look around and talk to a coach." : "Tell a coach your goal. They will say if this is the right program."}</p></div>
             <Link className="pill red" href={gym ? "/gym-training#book" : talk}>{gym ? "Book a visit" : "Talk to a coach"}</Link>
           </div>
         </div>

@@ -24,8 +24,7 @@ export default async function Contact() {
       <section className="band">
         <div className="wrap split">
           <div className="qd">
-            <div className="eyebrow">Contact</div>
-            <h2>One question. One answer.</h2>
+            <h2>Call, write or visit.</h2>
             {branches.length > 0 && (
               <div className="steps plain">
                 {branches.map((b) => (

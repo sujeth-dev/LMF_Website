@@ -32,7 +32,7 @@ export default async function Home() {
     branches.length > 1 && { icon: "location", text: `${branchCount(branches.length)}, one standard` },
     { icon: "barbell", text: facts.equipment ? `Premium ${facts.equipment}` : "Built for strength" },
     { icon: "coach", text: "Professional trainers" },
-    { icon: "results", tone: "red" as const, text: "Transformation focused" },
+    { icon: "results", tone: "red" as const, text: "Written training plans" },
   ].filter((f) => !!f);
   const knownMap = branches.some((b) => b.slug === "kammanahalli") && branches.some((b) => b.slug === "hrbr-layout");
 
@@ -46,7 +46,7 @@ export default async function Home() {
         <div className="wrap">
           <h1>Forge<br />your<br />strength<i>.</i></h1>
           <div className="under">
-            <p>Where iron meets discipline. A premium training experience for people who refuse average.</p>
+            <p>{names.length > 0 ? `Strength training in ${names.join(" and ")}` : "Strength training in Bengaluru"}, and online coaching wherever you are.</p>
             <div>
               <Link className="pill red" href="/contact">Enquire</Link>
               <Link className="pill" href="/locations">Visit a location →</Link>
@@ -68,8 +68,8 @@ export default async function Home() {
               <div className="eyebrow">About LMF</div>
               <h2>More than a gym.<br />A standard.</h2>
               <p>
-                LMF is not a trend. It is a tradition built on iron, discipline and an unrelenting pursuit of excellence
-                {years ? `, in Bengaluru for over ${years.replace("+", "")} years.` : "."}
+                {years ? `LMF has trained people in Bengaluru for over ${years.replace("+", "")} years. ` : ""}
+                You learn the lifts properly, follow a written plan, and add weight when your form is ready.
               </p>
             </div>
             <div className="abp card" role="img" aria-label="Kettlebells on the training floor">
@@ -91,7 +91,7 @@ export default async function Home() {
       <section className="programs" id="programs">
         <div className="sband steel">
           <div className="wrap phd">
-            <div><div className="eyebrow">Choose your fitness journey</div><h2>Two ways<br />to train.</h2></div>
+            <div><div className="eyebrow">Online or at the gym</div><h2>Two ways<br />to train.</h2></div>
             <div className="chips">
               {facts.offer && <span className="chip offer">{facts.offer}</span>}
               {facts.contract_policy && <span className="chip">{facts.contract_policy}</span>}
@@ -173,7 +173,7 @@ export default async function Home() {
         <section className="band closing">
           <div className="wrap">
             <div className="ctaband card cta-gap">
-              <div><h2>Start with one visit.</h2><p>See the floor. Meet a coach. Ask anything.</p></div>
+              <div><h2>Start with one visit.</h2><p>Come by either branch, look around and talk to a coach.</p></div>
               <div className="ctas">
                 <Link className="pill red" href="/gym-training#book">Book a visit</Link>
                 <Link className="pill" href="/contact">Enquire</Link>

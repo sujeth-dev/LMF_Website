@@ -27,7 +27,7 @@ export default async function Programs() {
       <section className="band ink" id="online">
         <div className="wrap">
           <div className="sec-head">
-            <div><WayTag way="online" /><h2>{online.length ? "Pick your program." : <>Five programs.<br />One for you.</>}</h2></div>
+            <div><WayTag way="online" /><h2>{online.length ? "Pick your program." : <>Five online programs.</>}</h2></div>
             <p>Not sure which one? <Link href="/online-coaching#quiz">Answer four quick questions</Link></p>
           </div>
           {online.length ? <Suspense><OnlinePlans plans={online} checkout={!!checkout} /></Suspense> : <ProgramCards programs={onlinePrograms} />}
@@ -38,7 +38,7 @@ export default async function Programs() {
       <section className="band" id="gym">
         <div className="wrap">
           <div className="sec-head">
-            <div><WayTag way="gym" /><h2>Pick a length.<br />Show up.</h2></div>
+            <div><WayTag way="gym" /><h2>Gym membership.</h2></div>
             {facts.contract_policy && <p>{facts.contract_policy}. Paid at the branch.</p>}
           </div>
           <div className="about-program card">
@@ -63,7 +63,7 @@ export default async function Programs() {
           </div>
           {gym.some((p) => p.is_placeholder) && <p className="fineprint">Prices are placeholders until LMF confirms them.</p>}
           <div className="ctaband card">
-            <div><h2>See the floor first.</h2><p>Visit a branch. Meet a coach.</p></div>
+            <div><h2>See the floor first.</h2><p>Come by either branch, look around and talk to a coach.</p></div>
             <Link className="pill red" href="/gym-training#book">Book a visit</Link>
           </div>
         </div>

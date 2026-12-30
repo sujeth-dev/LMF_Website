@@ -28,7 +28,7 @@ export default async function OnlineCoaching() {
         crumb={<><Link href="/">Home</Link> / Online coaching</>}
         title={["Coached", "anywhere"]}
         lead="A plan for your goal. A coach who checks your progress."
-        sub="The same LMF coaches, the same standard, wherever you train. At home, at your gym or on the road."
+        sub="The same LMF coaches, whether you train at home, at your own gym or while travelling."
         aside={<div className="hero-phone"><CheckInPhone /></div>}
       >
         <div className="ctas">
@@ -51,14 +51,14 @@ export default async function OnlineCoaching() {
 
       <section className="band ink" id="programs">
         <div className="wrap">
-          <div className="sec-head"><div><div className="eyebrow">What’s your goal?</div><h2>Five programs.<br />One for you.</h2></div></div>
+          <div className="sec-head"><div><div className="eyebrow">What’s your goal?</div><h2>Five online programs.</h2></div></div>
           <ProgramCards programs={onlinePrograms} />
         </div>
       </section>
 
       <section className="band">
         <div className="wrap">
-          <div className="sec-head"><div><div className="eyebrow">What you get</div><h2>Everything in every plan.</h2></div></div>
+          <div className="sec-head"><div><h2>What every plan includes.</h2></div></div>
           <div className="hgrid c3 pair2">
             {included.map((x) => <div key={x.title}><Icon name={x.icon} /><h3>{x.title}</h3><p>{x.text}</p></div>)}
           </div>
@@ -107,7 +107,7 @@ export default async function OnlineCoaching() {
       {faqs.length > 0 && (
         <section className="band ink" id="faqs">
           <div className="wrap split">
-            <div><div className="eyebrow">FAQs</div><h2>Questions, answered.</h2><p className="talk">Still unsure? <Link href="#coach">Ask a coach</Link></p></div>
+            <div><h2>Common questions.</h2><p className="talk">Still unsure? <Link href="#coach">Ask a coach</Link></p></div>
             <JsonLd data={faqPage(faqs)} /><FaqList faqs={faqs} />
           </div>
         </section>
