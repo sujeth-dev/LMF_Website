@@ -294,6 +294,7 @@ footer img{width:84px}
 .stat b small{font-size:.5em;letter-spacing:0}
 .stat b small:first-of-type{margin-right:.22em}
 @media(max-width:760px){.hero .stat{padding-inline:16px 0}.hero .stat:nth-child(odd){padding-left:0}.hero .stat:nth-child(n+3){padding-bottom:34px}}
+@media(max-width:380px){.hero .stat b{font-size:25px}}
 @media(min-width:1001px){.stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto}}
 /* Things you can press answer the pointer. Red stays as dark as it is, or its white text gets too faint */
 .way{position:relative}
