@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 30 Dec 2026: Home polish
+
+- Uncut tapes, even gaps, soft fades, cleaner photos, hover states, tidier hero.
+
 ## 30 Dec 2026: improvements merged to `main`
 
 - Email login, coach slider, one pricing page, online and gym tags, shorter pages, softer section changes. The public site still shows the landing page only.

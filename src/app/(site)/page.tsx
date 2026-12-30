@@ -8,7 +8,13 @@ import { WayPicture } from "@/components/way";
 import { getBranches, getFacts, getTrainers } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
 import { JsonLd, organization } from "@/lib/seo";
-import { branchCount, hoursText, sharedHours } from "@/lib/format";
+import { branchCount, clock, hoursText, sharedHours } from "@/lib/format";
+
+/** "5 AM" with the AM set smaller than the hour. */
+function Hour({ time }: { time: string }) {
+  const [hour, half] = clock(time).split(" ");
+  return <>{hour}<small> {half}</small></>;
+}
 
 export default async function Home() {
   const [facts, branches, trainers] = await Promise.all([getFacts(), getBranches(), getTrainers()]);
@@ -17,8 +23,8 @@ export default async function Home() {
   const years = facts.years_in_bengaluru;
   const stats = [
     years && { value: years, label: "years in Bengaluru" },
-    branches.length > 1 && { value: branches.length, label: `branches · ${names.join(" · ")}` },
-    hours && { value: `${hours.opens.slice(0, 2)}–${hours.closes.slice(0, 2)}`, label: "open daily" },
+    branches.length > 1 && { value: branches.length, label: "branches in Bengaluru" },
+    hours && { value: <><Hour time={hours.opens} />–{"\u2009"}<Hour time={hours.closes} /></>, label: "open daily" },
     facts.google_rating && { value: <>{facts.google_rating}<i>★</i></>, label: "Google rating" },
   ].filter((s) => !!s);
   const features = [

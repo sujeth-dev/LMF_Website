@@ -273,3 +273,24 @@ test("on phones prices swipe, with the recommended length first and every length
     await expect(cards.nth(i).getByRole("link")).toBeInViewport({ ratio: 1 });
   }
 });
+
+test("the red tapes show both edges in full and the hero badge lines up with the page", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [390, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cut = await page.locator(".tape").evaluateAll((tapes) => tapes.map((tape) => {
+      const box = tape.getBoundingClientRect(), strip = tape.querySelector(".t")!.getBoundingClientRect();
+      return getComputedStyle(tape).overflowY !== "visible" && (strip.top < box.top || strip.bottom > box.bottom);
+    }));
+    expect(cut).toEqual([false, false]);
+    const [badge, line] = await Promise.all([page.locator(".round").boundingBox(), page.locator(".stats").boundingBox()]);
+    expect(Math.abs(badge!.x + badge!.width - line!.x - line!.width)).toBeLessThan(2);
+    // The tilted tape must stay clear of the last label
+    const clear = await page.evaluate(() => {
+      const label = [...document.querySelectorAll(".stat span")].at(-1)!.getBoundingClientRect();
+      const tape = document.querySelector(".tape .t")!.getBoundingClientRect();
+      return tape.top - label.bottom;
+    });
+    expect(clear).toBeGreaterThan(0);
+  }
+});

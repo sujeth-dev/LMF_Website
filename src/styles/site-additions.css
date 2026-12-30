@@ -69,7 +69,7 @@ html{overflow-x:clip}
   .rinfo .ri{grid-column:1;grid-row:auto;border-left:0;border-right:0}
   /* v5 cropped both pins out of the map here; the branch cards below say the same */
   .map{display:none}
-  .map+div{position:relative;margin-top:-96px}
+  .map+div{position:relative;margin-top:calc(var(--head-gap) - 110px)}
 }
 @media(max-width:760px){
   .row2{gap:18px}
@@ -257,7 +257,7 @@ footer img{width:84px}
 .flow .band:not(.ink)+.band:not(.ink){padding-top:0}
 /* Grey sections and steel headers fade in and out instead of starting at a line */
 .flow .band.ink{background:linear-gradient(180deg,var(--black),var(--ink2) 110px,var(--ink2) calc(100% - 110px),var(--black))}
-.flow .sband{-webkit-mask-image:linear-gradient(180deg,transparent,#000 clamp(32px,4.2vw,60px),#000 calc(100% - 110px),transparent);mask-image:linear-gradient(180deg,transparent,#000 clamp(32px,4.2vw,60px),#000 calc(100% - 110px),transparent)}
+.sband{-webkit-mask-image:linear-gradient(180deg,transparent,#000 clamp(32px,4.2vw,60px),#000 calc(100% - 110px),transparent);mask-image:linear-gradient(180deg,transparent,#000 clamp(32px,4.2vw,60px),#000 calc(100% - 110px),transparent)}
 .flow .phero .video{border:0;background:radial-gradient(closest-side,rgba(154,161,169,.24),transparent)}
 /* The last band fades up from the footer in brushed steel */
 .flow .ctaband,.flow .team{background:none;border:0;border-radius:0;box-shadow:none;padding-inline:0}
@@ -275,3 +275,38 @@ footer img{width:84px}
 }
 /* Gym training: the facts sit above the kettlebells, never across a handle */
 @media(min-width:901px){.hero-photo.kettlebells+.wrap .hfacts{align-self:start;margin-top:52px}}
+
+/* Polish (D66). One gap between a section heading and its cards */
+:root{--head-gap:clamp(24px,2.3vw,32px)}
+.lift,.map{margin-top:calc(var(--head-gap) - clamp(110px,11vw,165px))}
+.sec-head{margin-bottom:var(--head-gap)}
+.ra{margin-top:var(--head-gap)}
+/* The tape is tilted: leave room for its rise so its ends are never cut flat */
+.tape{overflow-x:clip;overflow-y:visible;padding-block:calc(1.9vw + 3px);margin-bottom:-1.9vw;pointer-events:none}
+.tape.rev{padding-block:calc(1.5vw + 3px);margin-bottom:-1.5vw}
+/* Home: grey sections fade into the black ones */
+.about{background:linear-gradient(180deg,var(--black),var(--ink2) 140px,var(--ink2) calc(100% - 110px),var(--black))}
+.reviews{background:linear-gradient(180deg,var(--ink2) calc(100% - 110px),var(--black))}
+.pedge{margin-bottom:-1px}
+/* Hero: badge inside the page edge, numbers as wide as they need */
+.round{right:max(var(--gut),calc(50% - var(--max)/2 + var(--gut)))}
+.stat b{white-space:nowrap}
+.stat b small{font-size:.5em;letter-spacing:0}
+.stat b small:first-of-type{margin-right:.22em}
+@media(max-width:760px){.hero .stat{padding-inline:16px 0}.hero .stat:nth-child(odd){padding-left:0}.hero .stat:nth-child(n+3){padding-bottom:34px}}
+@media(min-width:1001px){.stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto}}
+/* Things you can press answer the pointer. Red stays as dark as it is, or its white text gets too faint */
+.way{position:relative}
+.way .in .pill::after,.p5 a::after{content:"";position:absolute;inset:0}
+.p5 article{position:relative}
+@media(hover:hover){
+  .pill:not([disabled]):hover{border-color:var(--white);background-color:rgba(244,245,246,.1)}
+  .pill.red:not([disabled]):hover{background-color:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(244,245,246,.18)}
+  .pill.dark:not([disabled]):hover{background-color:var(--ink4)}
+  .filters button[aria-pressed=false]:hover,.arrows button:hover{border-color:var(--white);color:var(--white)}
+  .way:hover,.p5 article:hover{border-color:rgba(154,161,169,.4)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .pill,.chip,.arrows button,.way,.p5 article,.way-links a{transition:background-color .2s,border-color .2s,box-shadow .2s,transform .2s}
+  @media(hover:hover){.way:hover,.p5 article:hover,.way-links a:hover{transform:translateY(-3px)}}
+}

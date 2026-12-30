@@ -41,7 +41,7 @@
   /* Gradients */
   --steel-grad:linear-gradient(90deg,#141516,#2C3034 34%,#5E656C 70%,#2C3034 88%,#141516);
   --spot:radial-gradient(60% 55% at 50% 28%,rgba(120,126,132,.32),rgba(53,56,57,.10) 55%,transparent 80%);
-  --leak:linear-gradient(180deg,transparent 58%,rgba(226,36,31,.32) 100%);
+  --leak:linear-gradient(180deg,transparent 58%,rgba(226,36,31,.11) 100%);
   --hero-grad:radial-gradient(55% 60% at 50% 18%,#3B3E41 0,#1E2022 42%,var(--black) 78%); /* derived */
   --card-grad:linear-gradient(160deg,var(--ink4),var(--ink3) 60%);                        /* derived */
 

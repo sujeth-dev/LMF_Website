@@ -143,6 +143,7 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E10 | Online and gym tags show on Home, Programs & pricing, program pages and checkout | ✅ |
 | E11 | Page headings stay under 56% (laptop) and 72% (phone) of a 900px screen; measured page length on 8 pages fell 31% on a laptop and 33% on a phone | ✅ |
 | E12 | On phones prices swipe, the recommended length comes first, the picked program name stays in view and every price button can be reached | ✅ |
+| E13 | The red tapes are never cut, stay clear of the hero numbers, and the hero badge lines up with the page edge | ✅ |
 
 ## Critical cases
 
