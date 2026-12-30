@@ -28,7 +28,7 @@ export default async function Home() {
     facts.google_rating && { value: <>{facts.google_rating}<i>★</i></>, label: "Google rating" },
   ].filter((s) => !!s);
   const features = [
-    years && { icon: "timer", text: `${years} years of excellence` },
+    branches.length > 1 && { icon: "location", text: `${branchCount(branches.length)}, one standard` },
     { icon: "barbell", text: facts.equipment ? `Premium ${facts.equipment}` : "Built for strength" },
     { icon: "coach", text: "Professional trainers" },
     { icon: "results", tone: "red" as const, text: "Transformation focused" },

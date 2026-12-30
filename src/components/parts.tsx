@@ -12,12 +12,14 @@ export function Tape({ words, reverse }: { words: string[]; reverse?: boolean })
   );
 }
 
-export function PlateEdge() {
+export function PlateEdge({ variant }: { variant?: "to-social" | "flip" }) {
   return (
-    <div className="pedge" aria-hidden="true">
+    <div className={`pedge${variant ? ` ${variant}` : ""}`} aria-hidden="true">
       <svg viewBox="0 0 1200 96" preserveAspectRatio="none">
         <path className="pf" d="M0 96V62H520Q548 62 556 46L568 22Q576 6 604 6H1200V96Z" />
-        <path d="M0 50H508Q536 50 544 34L556 10Q560 2 572 0" fill="none" stroke="#9AA1A9" strokeOpacity=".45" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        {variant !== "flip" && (
+          <path d="M0 50H508Q536 50 544 34L556 10Q560 2 572 0" fill="none" stroke="#9AA1A9" strokeOpacity=".45" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        )}
         <path d="M0 62H520Q548 62 556 46L568 22Q576 6 604 6H1200" fill="none" stroke="#E2241F" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
       </svg>
     </div>

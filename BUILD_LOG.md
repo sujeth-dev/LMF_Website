@@ -5,6 +5,7 @@ Newest first.
 ## 30 Dec 2026: Home polish
 
 - Uncut tapes, even gaps, soft fades, cleaner photos, hover states, tidier hero.
+- Social strip back above the footer; About section tidied.
 
 ## 30 Dec 2026: improvements merged to `main`
 

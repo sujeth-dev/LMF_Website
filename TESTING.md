@@ -144,6 +144,7 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E11 | Page headings stay under 56% (laptop) and 72% (phone) of a 900px screen; measured page length on 8 pages fell 31% on a laptop and 33% on a phone | ✅ |
 | E12 | On phones prices swipe, the recommended length comes first, the picked program name stays in view and every price button can be reached | ✅ |
 | E13 | The red tapes are never cut, stay clear of the hero numbers, and the hero badge lines up with the page edge | ✅ |
+| E14 | The About heading on Home stays on two lines and nothing in its strip is cut, from 360 to 1920 px; the social strip is above the footer | ✅ |
 
 ## Critical cases
 

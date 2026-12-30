@@ -250,7 +250,7 @@ test("page headings stay short, so the page itself shows on the first screen", a
       expect(box.height / 900, `${path} at ${width}`).toBeLessThan(most);
     }
   }
-  await expect(page.locator("footer #socials")).toHaveCount(1);
+  await expect(page.locator("#socials")).toHaveCount(1);
   // About: one picture behind the heading and the mission, all on the first laptop screen.
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/about");
@@ -293,4 +293,25 @@ test("the red tapes show both edges in full and the hero badge lines up with the
     });
     expect(clear).toBeGreaterThan(0);
   }
+});
+
+test("the About heading keeps to two lines and nothing in the strip below it is cut", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [360, 390, 820, 1024, 1201, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const seen = await page.evaluate(() => {
+      const h2 = document.querySelector(".abt h2")!;
+      const lines = Math.round(h2.getBoundingClientRect().height / parseFloat(getComputedStyle(h2).lineHeight));
+      const room = [...document.querySelectorAll(".feat")].map((feat) => {
+        const words = document.createRange();
+        words.selectNodeContents(feat.querySelector("h3")!);
+        return feat.getBoundingClientRect().right - words.getBoundingClientRect().right;
+      });
+      return { lines, tightest: Math.min(...room) };
+    });
+    expect(seen.lines, `lines at ${width}`).toBe(2);
+    expect(seen.tightest, `room at ${width}`).toBeGreaterThan(15);
+  }
+  await expect(page.locator("#socials")).toContainText("Follow the floor");
 });
