@@ -70,6 +70,7 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D62 | One page, `/programs`, holds every program, membership and price; `/plans` redirects to it. Online Coaching and Gym Training link there instead of repeating prices; each program page keeps its own | Two menu items led to overlapping content (owner approved, 30 Dec 2026) |
 | D63 | Online is a white tag with a phone, gym a red tag with a barbell, on Home, Programs & pricing, program pages and checkout; the two Home cards carry pictures | The difference was too subtle (owner chose from four ideas, 30 Dec 2026) |
 | D64 | Page headings are about half their old height, with facts, the two ways, the video or the dial beside them; tighter gaps; socials sit inside one compact footer; on phones prices, program cards and results swipe, recommended first | Owner asked for about 25% less scrolling and chose "heading plus facts" (30 Dec 2026). The v5 heading size, gaps and separate socials band are replaced in `site-additions.css` |
+| D65 | About is a trial of a page without boxes: the photo fades in under the heading and out into the next section, with the mission on it; the parts below are split by thin lines. Other pages follow only if the owner passes it | Owner found the step from heading to photo too rough (30 Dec 2026). Departs from the brand rule "heading area without a photo" at the owner's request |
 
 ## Assumptions to confirm
 

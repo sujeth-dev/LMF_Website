@@ -47,7 +47,6 @@ fieldset.fld legend{padding:0;margin-bottom:8px}
 .docmeta{color:var(--text-muted);font-size:14px}
 .mapframe{margin-top:18px;aspect-ratio:16/8;width:100%;border:0;border-radius:14px;display:block;background:var(--ink2)}
 .cta-gap{margin-top:0}
-.feature-photo{min-height:clamp(260px,34vw,440px);background:var(--leak),url(/images/dumbbells-placeholder.webp) center/cover}
 
 /* A short way to the coach slider on Home */
 .team{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,3.4vw,40px)}
@@ -241,4 +240,27 @@ footer img{width:84px}
   .fbrand,.flinks{grid-column:1/-1}
   footer .wrap{gap:24px 20px;padding-block:28px 20px}
   footer .big{font-size:18px}
+}
+
+/* One flowing page instead of stacked boxes: the photo grows out of the heading and fades into the next section */
+.phero.blend{background:radial-gradient(60% 420px at 60% 40px,#3B3E41 0,#1E2022 45%,transparent 85%),var(--black)}
+.hero-photo{position:absolute;inset:clamp(110px,9vw,150px) 0 0;background:url(/images/dumbbells-placeholder.webp) center 42%/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 42%,#000 58%,transparent 96%);mask-image:linear-gradient(180deg,transparent,#000 42%,#000 58%,transparent 96%)}
+.phero.blend .hero-mission{margin-block:clamp(210px,23vw,360px) 0;padding-block:0 clamp(28px,3.4vw,48px)}
+.hero-mission small{font:700 12px var(--body);letter-spacing:.18em;color:#DADDE0;text-transform:uppercase}
+.hero-mission blockquote{margin:12px 0 0;max-width:30ch;font:800 clamp(20px,2.3vw,34px)/1.2 var(--disp);text-transform:uppercase;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(11,11,12,.9)}
+.flow .how3{gap:0}
+.flow .how3 article{background:none;border:0;border-radius:0;box-shadow:none;padding:4px clamp(18px,2.4vw,34px) 8px;border-left:1px solid rgba(154,161,169,.3)}
+.flow .how3 article:first-child{border-left:0;padding-left:0}
+.flow .how3 article{align-content:start}
+.flow .band+.band{padding-top:0}
+/* The last band fades up from the footer in brushed steel */
+.flow .ctaband,.flow .team{background:none;border:0;border-radius:0;box-shadow:none;padding-inline:0}
+.flow .team{border-top:1px solid rgba(154,161,169,.3);padding-block:clamp(26px,3.4vw,44px) 0}
+.flow .faces .ph{border-color:var(--black)}
+.flow .band:has(.cta-gap){position:relative;isolation:isolate}
+.flow .band:has(.cta-gap)::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(rgba(11,11,12,.45),rgba(11,11,12,.45)),url(/brand/textures/brushed-steel.webp) center/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000);mask-image:linear-gradient(180deg,transparent,#000)}
+.flow .ctaband{padding-block:clamp(20px,2.4vw,32px) 0}
+@media(max-width:760px){
+  .flow .how3 article,.flow .how3 article:first-child{padding:16px 0;border-left:0;border-top:1px solid rgba(154,161,169,.22)}
+  .flow .how3 article:first-child{border-top:0;padding-top:0}
 }

@@ -44,7 +44,7 @@ export function HeroFacts({ facts }: { facts: (false | null | undefined | "" | {
   );
 }
 
-export function PageHero({ crumb, title, lead, sub, children, aside, way }: {
+export function PageHero({ crumb, title, lead, sub, children, aside, way, photo, below }: {
   crumb: React.ReactNode;
   title: string[];
   lead?: string;
@@ -52,6 +52,9 @@ export function PageHero({ crumb, title, lead, sub, children, aside, way }: {
   children?: React.ReactNode;
   aside?: React.ReactNode;
   way?: Way;
+  /** What the photo behind the heading shows. It fades in under the text and out into the next section. */
+  photo?: string;
+  below?: React.ReactNode;
 }) {
   const text = (
     <div>
@@ -64,8 +67,10 @@ export function PageHero({ crumb, title, lead, sub, children, aside, way }: {
     </div>
   );
   return (
-    <header className="phero" id="top">
+    <header className={`phero${photo ? " blend" : ""}`} id="top">
+      {photo && <div className="hero-photo" role="img" aria-label={photo} />}
       <div className={`wrap${aside ? " grid2" : ""}`}>{text}{aside}</div>
+      {below}
     </header>
   );
 }

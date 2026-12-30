@@ -246,11 +246,15 @@ test("page headings stay short, so the page itself shows on the first screen", a
     await page.setViewportSize({ width, height: 900 });
     for (const path of pages.slice(1)) {
       await page.goto(path);
-      const box = (await page.locator(".phero").boundingBox())!;
+      const box = (await page.locator(".phero > .wrap").first().boundingBox())!;
       expect(box.height / 900, `${path} at ${width}`).toBeLessThan(most);
     }
   }
   await expect(page.locator("footer #socials")).toHaveCount(1);
+  // About: one picture behind the heading and the mission, all on the first laptop screen.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/about");
+  await expect(page.getByText("To build a community where")).toBeInViewport({ ratio: 1 });
 });
 
 test("on phones prices swipe, with the recommended length first and every length reachable", async ({ page }) => {

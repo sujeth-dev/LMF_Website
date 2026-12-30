@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "About", description: "LMF is a stren
 export default async function About() {
   const [facts, branches] = await Promise.all([getFacts(), getBranches()]);
   return (
-    <>
+    <div className="flow">
       <PageHero
         crumb={<><Link href="/">Home</Link> / About</>}
         title={["More than", "a gym"]}
@@ -21,16 +21,14 @@ export default async function About() {
             facts.google_rating && { value: `${facts.google_rating}★`, label: "Google rating" },
           ]} />
         }
-      />
-      <section className="band ink">
-        <div className="wrap">
-          <div className="card feature-photo" role="img" aria-label="Dumbbells on the training floor" />
-          <figure className="mission steel card" style={{ marginTop: 18 }}>
+        photo="Dumbbells on the training floor"
+        below={
+          <figure className="wrap hero-mission">
             <small>Our mission</small>
             <blockquote>To build a community where discipline, strength and transformation are not goals. They are expectations.</blockquote>
           </figure>
-        </div>
-      </section>
+        }
+      />
       <section className="band">
         <div className="wrap">
           <div className="sec-head"><div className="qd"><div className="eyebrow">How we coach</div><h2>Direct. Calm. Earned.</h2></div></div>
@@ -50,6 +48,6 @@ export default async function About() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
