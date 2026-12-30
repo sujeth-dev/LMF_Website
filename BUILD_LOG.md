@@ -2,6 +2,10 @@
 
 Newest first.
 
+## 30 Dec 2026: improvements merged to `main`
+
+- Email login, coach slider, one pricing page, online and gym tags, shorter pages, softer section changes. The public site still shows the landing page only.
+
 ## 30 Dec 2026: fewer repeats
 
 - Programs and Pricing are one page, `/programs`; `/plans` redirects.
