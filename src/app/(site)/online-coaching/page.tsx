@@ -23,6 +23,7 @@ export default async function OnlineCoaching() {
   return (
     <>
       <PageHero
+        way="online"
         crumb={<><Link href="/">Home</Link> / Online coaching</>}
         title={["Coached", "anywhere"]}
         lead="A plan for your goal. A coach who checks your progress."

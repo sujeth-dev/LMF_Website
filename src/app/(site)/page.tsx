@@ -4,6 +4,7 @@ import { BeforeAfter } from "@/components/before-after";
 import { BranchCards } from "@/components/branch-cards";
 import { CoachCarousel } from "@/components/coach-carousel";
 import { Icon, PlateEdge, Tape } from "@/components/parts";
+import { WayPicture } from "@/components/way";
 import { getBranches, getFacts, getTrainers } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
 import { JsonLd, organization } from "@/lib/seo";
@@ -93,22 +94,24 @@ export default async function Home() {
         <div className="wrap lift">
           <div className="pg2">
             <article className="way card">
-              <div className="top"><b>01</b><Icon name="barbell" /></div>
-              <small>Offline · Gym training</small>
-              <h3>Train on the floor.</h3>
-              <ul>
-                {names.length > 0 && <li>{names.join(" and ")}</li>}
-                {hours && <li>Open every day, {hoursText(hours.opens, hours.closes)}</li>}
-                <li>Coaches on the floor, every session</li>
-              </ul>
-              <Link className="pill red sm" href="/gym-training">Join now →</Link>
+              <WayPicture way="online" />
+              <div className="in">
+                <h3>Coached anywhere.</h3>
+                <ul><li>A plan built for your goal</li><li>Regular check-ins with your coach</li><li>Train at home or at any gym</li></ul>
+                <Link className="pill red" href="/online-coaching">Start online</Link>
+              </div>
             </article>
             <article className="way card">
-              <div className="top"><b>02</b><Icon name="coach" /></div>
-              <small>Online · Coaching</small>
-              <h3>Coached anywhere.</h3>
-              <ul><li>A plan built for your goal</li><li>Regular check-ins with your coach</li><li>Train at home or at any gym</li></ul>
-              <Link className="pill red sm" href="/online-coaching">Start online →</Link>
+              <WayPicture way="gym" />
+              <div className="in">
+                <h3>Train on the floor.</h3>
+                <ul>
+                  {names.length > 0 && <li>{names.join(" and ")}</li>}
+                  {hours && <li>Open every day, {hoursText(hours.opens, hours.closes)}</li>}
+                  <li>Coaches on the floor, every session</li>
+                </ul>
+                <Link className="pill red" href="/gym-training">Visit the gym</Link>
+              </div>
             </article>
           </div>
         </div>

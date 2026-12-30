@@ -224,3 +224,19 @@ test("the numbers under the headline show before the first scroll", async ({ pag
     expect(stats.y + stats.height, `${width}x${height}`).toBeLessThanOrEqual(height);
   }
 });
+
+test("online and gym programs carry their own tag wherever they appear", async ({ page }) => {
+  const tag = (scope: string, text: string) => expect(page.locator(scope).getByText(text, { exact: true }).first()).toBeVisible();
+  await page.goto("/");
+  await tag(".way:has(a[href='/online-coaching'])", "Online");
+  await tag(".way:has(a[href='/gym-training'])", "At the gym");
+  await page.goto("/programs");
+  await tag("#online", "Online");
+  await tag("#gym", "At the gym");
+  for (const [path, text] of [["/online-coaching", "Online"], ["/gym-training", "At the gym"], ["/programs/lean-fit", "Online"], ["/programs/strength-training", "At the gym"]]) {
+    await page.goto(path);
+    await tag(".phero", text);
+  }
+  await page.goto("/checkout/lean-fit-3-month");
+  await tag("main", "Online");
+});

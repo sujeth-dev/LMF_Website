@@ -1,4 +1,6 @@
 // Small shared pieces of the v5 design.
+import { WayTag, type Way } from "./way";
+
 export function Tape({ words, reverse }: { words: string[]; reverse?: boolean }) {
   if (!words.length) return null;
   return (
@@ -33,17 +35,19 @@ export const Lines = ({ of }: { of: string[] }) => (
   <>{of.map((line, i) => <span key={line}>{i > 0 && <br />}{line}</span>)}</>
 );
 
-export function PageHero({ crumb, title, lead, sub, children, aside }: {
+export function PageHero({ crumb, title, lead, sub, children, aside, way }: {
   crumb: React.ReactNode;
   title: string[];
   lead?: string;
   sub?: string;
   children?: React.ReactNode;
   aside?: React.ReactNode;
+  way?: Way;
 }) {
   const text = (
     <div>
       <div className="crumb">{crumb}</div>
+      {way && <WayTag way={way} />}
       <h1><Lines of={title} /><i>.</i></h1>
       {lead && <p className="lead">{lead}</p>}
       {sub && <p className="sub">{sub}</p>}

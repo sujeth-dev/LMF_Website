@@ -5,13 +5,14 @@ import { useRef, useState } from "react";
 import { onlinePrograms } from "@/content/programs";
 import type { Plan } from "@/lib/data/types";
 import { months, rupees } from "@/lib/format";
+import { WayIcon, WayPanel, type Way } from "./way";
 
-function PlanCard({ plan, label, href, action }: { plan: Plan; label: string; href: string; action: string }) {
+function PlanCard({ way, plan, label, href, action }: { way: Way; plan: Plan; label: string; href: string; action: string }) {
   const perMonth = plan.price_inr && Math.round(plan.price_inr / plan.duration_months);
   return (
     <article className={`plan card${plan.highlight ? " hl" : ""}`} data-plan={plan.slug}>
       {plan.highlight && <span className="tag">{plan.highlight}</span>}
-      <small>{label}</small>
+      <small><WayIcon way={way} size={20} />{label}</small>
       <div className="pr">{plan.price_inr ? rupees(plan.price_inr) : "₹[Price]"}</div>
       {perMonth && <p className="per">{plan.duration_months === 1 ? "Pay monthly" : `${rupees(perMonth)} a month`}</p>}
       <ul>{plan.inclusions.map((x) => <li key={x}>{x}</li>)}</ul>
@@ -24,7 +25,7 @@ export function GymPlans({ plans }: { plans: Plan[] }) {
   return (
     <div className="plans">
       {plans.map((p) => (
-        <PlanCard key={p.id} plan={p} label={months(p.duration_months)} href="/gym-training#book" action="Enquire" />
+        <PlanCard key={p.id} way="gym" plan={p} label={months(p.duration_months)} href="/gym-training#book" action="Enquire" />
       ))}
     </div>
   );
@@ -35,6 +36,7 @@ export function ProgramPlans({ plans, name, checkout }: { plans: Plan[]; name: s
   return plans.map((p) => (
     <PlanCard
       key={p.id}
+      way="online"
       plan={p}
       label={`${name} · ${months(p.duration_months)}`}
       {...(checkout && p.price_inr
@@ -71,6 +73,7 @@ export function OnlinePlans({ plans, checkout }: { plans: Plan[]; checkout: bool
       </div>
       <div id="online-plans" role="tabpanel" aria-labelledby={`tab-${current.slug}`}>
         <div className="about-program card">
+          <WayPanel way="online" />
           <div>
             <h3>{current.summary}</h3>
             <p>{current.detail}</p>

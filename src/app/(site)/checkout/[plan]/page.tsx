@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckoutForm } from "@/components/checkout-form";
 import { TalkLine } from "@/components/lead-section";
+import { WayTag } from "@/components/way";
 import { getViewer } from "@/lib/auth";
 import { getCheckout, getLink, getSellablePlan } from "@/lib/checkout";
 import { clientHash } from "@/lib/client-hash";
@@ -33,6 +34,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
       <div className="wrap split">
         <div>
           <div className="crumb"><Link href={`/programs?program=${plan.program_slug}#online`}>Programs</Link> / Checkout</div>
+          <WayTag way="online" />
           <h1 style={{ fontSize: "clamp(34px,5vw,64px)", marginTop: 18 }}>{plan.name.split(",")[0]}.</h1>
           <p style={{ marginTop: 14, fontWeight: 700 }}>{months(plan.duration_months)} of online coaching</p>
           <ul className="for">{plan.inclusions.map((x) => <li key={x}>{x}</li>)}</ul>

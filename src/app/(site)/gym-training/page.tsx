@@ -30,7 +30,7 @@ export default async function GymTraining() {
   ];
   return (
     <>
-      <PageHero crumb={<><Link href="/">Home</Link> / Gym training</>} title={["Train on", "the floor"]} lead={lead || "Strength training with a coach on the floor."}>
+      <PageHero way="gym" crumb={<><Link href="/">Home</Link> / Gym training</>} title={["Train on", "the floor"]} lead={lead || "Strength training with a coach on the floor."}>
         <div className="ctas">
           <Link className="pill red" href="#book">Book a visit</Link>
           <Link className="pill" href="/programs#gym">See prices</Link>

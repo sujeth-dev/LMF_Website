@@ -5,6 +5,7 @@ import { ProgramDial } from "@/components/artwork";
 import { PageHero } from "@/components/parts";
 import { PlanNotes } from "@/components/plan-notes";
 import { ProgramPlans } from "@/components/plans";
+import { WayTag } from "@/components/way";
 import { onlinePrograms, programBySlug } from "@/content/programs";
 import { strengthTraining } from "@/content/strength-training";
 import { getCheckout } from "@/lib/checkout";
@@ -40,6 +41,7 @@ export default async function ProgramPage({ params }: Props) {
   return (
     <>
       <PageHero
+        way={gym ? "gym" : "online"}
         crumb={<><Link href="/programs">Programs</Link> / {program.name}</>}
         title={words}
         lead={program.summary}
@@ -98,7 +100,7 @@ export default async function ProgramPage({ params }: Props) {
       <section className="band">
         <div className="wrap">
           <div className="eyebrow">More programs</div>
-          <div className="more3">{others.map((p) => <Link className="card" key={p.slug} href={`/programs/${p.slug}`}>{p.name}</Link>)}</div>
+          <div className="more3">{others.map((p) => <Link className="card" key={p.slug} href={`/programs/${p.slug}`}><span><WayTag way={p === strengthTraining ? "gym" : "online"} />{p.name}</span></Link>)}</div>
           <div className="ctaband card">
             <div><h2>Strength starts with one rep.</h2><p>{gym ? "Visit a branch. Meet a coach." : "Tell a coach your goal."}</p></div>
             <Link className="pill red" href={gym ? "/gym-training#book" : talk}>{gym ? "Book a visit" : "Talk to a coach"}</Link>
