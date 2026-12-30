@@ -5,7 +5,8 @@ import { requireRole } from "./auth";
 import { checkInSchema, readForm } from "./check-in";
 import { bucket, storeFile } from "./files";
 import { getClient, getWorkoutPlans, portalDb, recentWeeks } from "./portal";
-import { dayNames, writeWeek } from "./week-plan";
+import { today, weekOf } from "./format";
+import { dayNames, exerciseLines, meals, writeDiet, writeWeek } from "./week-plan";
 
 const no = (message: string): ActionState => ({ ok: false, message });
 const failed = no("We could not save this. Please try again.");
@@ -20,7 +21,7 @@ export async function savePlan(clientId: string, type: "workout" | "diet", _: Ac
   const client = await ownClient(clientId);
   if (!client || !["workout", "diet"].includes(type)) return no("This client is not assigned to you.");
   const text = (name: string) => String(form.get(name) ?? "").replace(/\r\n/g, "\n");
-  const content = type === "workout" ? writeWeek({ days: dayNames.map((d) => text(d)), notes: text("notes") }) : text("notes").trim();
+  const content = type === "workout" ? writeWeek({ days: dayNames.map((d) => text(d)), exercises: dayNames.map((d) => exerciseLines(text(`${d}-exercises`))), notes: text("notes") }) : writeDiet({ meals: meals.map((m) => exerciseLines(text(m))), notes: text("notes") });
   if (content.length > 6000) return no("This is too long. Put the full plan in a file instead.");
   const file = await storeFile(form.get("file"), clientId, "plans");
   if (file.error) return no(file.error);
@@ -30,7 +31,8 @@ export async function savePlan(clientId: string, type: "workout" | "diet", _: Ac
   if (!content && !path) return no("Write the plan or choose a file.");
   const { data: trainer } = await db.from("client_overview").select("trainer_id").eq("id", clientId).limit(1).maybeSingle();
   const { error } = await db.from("workout_plans").upsert(
-    { client_id: clientId, trainer_id: trainer?.trainer_id, type, content, file_path: path, updated_at: new Date().toISOString() },
+    { client_id: clientId, trainer_id: trainer?.trainer_id, type, content, file_path: path, updated_at: new Date().toISOString(),
+      ...(form.get("new_plan") === "yes" && { starts_on: weekOf(today()) }) },
     { onConflict: "client_id,type" },
   );
   // Only the file that lost its place goes: the old one after a save, the new one after a failure.

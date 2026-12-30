@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 30 Dec 2026: member portal people train from
+
+- The week is a row of plate stacks. The chosen day opens as a workout: tick, enter the weight, finish. Last time's weight sits beside each exercise.
+- A workout can be done on any day of its week, so a missed one can be caught up.
+- Workout plans run four weeks. The trainer sees which clients need a new one.
+- My plan has a Workout and a Diet view. Diets are written meal by meal.
+- Progress joins the weight line and the check-ins, and shows weights lifted and workouts each week.
+- Share cards: week, best lift, plan and progress, as a story or a post.
+
 ## 30 Dec 2026: Home polish
 
 - Uncut tapes, even gaps, soft fades, cleaner photos, hover states, tidier hero.

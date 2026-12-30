@@ -43,6 +43,7 @@ insert into public.check_ins (client_id, week_start, weight_kg, entered_by) valu
   (pg_temp.u('21'), private.week_of(private.today()) - 14, 79, 'client'), (pg_temp.u('21'), private.week_of(private.today()) - 21, 79.5, 'client'),
   (pg_temp.u('21'), private.week_of(private.today()) - 28, 80, 'client'), (pg_temp.u('23'), private.week_of(private.today()) - 7, 70, 'client');
 insert into public.workout_plans (client_id, trainer_id, type, content) values (pg_temp.u('21'), pg_temp.tr('11'), 'workout', 'Mon: squat'), (pg_temp.u('23'), pg_temp.tr('12'), 'diet', 'Eat');
+insert into public.workout_logs (client_id, week_start, day, title) select pg_temp.u(c), private.week_of(private.today()) - 7, 0, 'Squat' from unnest(array['21', '23']) c;
 insert into storage.objects (bucket_id, name) values ('client-files', pg_temp.u('21') || '/check-ins/a.jpg'), ('client-files', pg_temp.u('21') || '/plans/a.pdf'), ('client-files', pg_temp.u('23') || '/check-ins/b.jpg');
 
 select pg_temp.ok((select count(*) from public.pending_actions where type = 'signup') = 1, 'a plan without a trainer asks for a check');
@@ -50,7 +51,7 @@ select pg_temp.ok((select count(*) from public.pending_actions where type = 'sig
 -- Every private table, as each role: how many rows it may read.
 create temp table want (tbl text, visitor int, client int, trainer int, admin int);
 insert into want values ('users', -1, 1, 3, 7), ('client_profiles', -1, 1, 2, 4), ('memberships', -1, 1, 2, 4), ('payments', -1, 1, 0, 4),
-  ('payment_list', -1, 0, 0, 4), ('checkout_orders', -1, 0, 0, 4), ('waiver_acceptances', -1, 0, 0, 0), ('workout_plans', -1, 1, 1, 2),
+  ('payment_list', -1, 0, 0, 4), ('checkout_orders', -1, 0, 0, 4), ('waiver_acceptances', -1, 0, 0, 0), ('workout_plans', -1, 1, 1, 2), ('workout_logs', -1, 1, 1, 2),
   ('check_ins', -1, 3, 3, 4), ('pending_actions', -1, 0, 0, 1), ('payment_links', -1, 0, 0, 0), ('membership_pauses', -1, 0, 0, 0),
   ('trainer_settings', -1, 1, 1, 2), ('client_overview', -1, 1, 2, 4), ('discount_codes', -1, 0, 0, 0), ('leads', -1, 0, 0, 0), ('payment_events', -1, -1, -1, -1);
 grant select on want to public;
@@ -96,6 +97,22 @@ select pg_temp.denied(format('insert into public.check_ins (client_id, week_star
   from (values (pg_temp.u('23'), private.week_of(private.today()), 'client'), (pg_temp.u('21'), private.week_of(private.today()) - 7, 'client'), (pg_temp.u('21'), private.week_of(private.today()) - 7, 'trainer')) v (c, w, b);
 select pg_temp.nothing('update public.check_ins set trainer_note = ''x''');
 select pg_temp.denied('update public.check_ins set weight_kg = 60');
+insert into public.workout_logs (client_id, week_start, day, title, lifts) values (pg_temp.u('21'), private.week_of(private.today()), 6, 'Squat', '{"Back squat": 62.5}');
+select pg_temp.denied(format('insert into public.workout_logs (client_id, week_start, day, title) values (%L, %L, 1, ''x'')', c, d))
+  from (values (pg_temp.u('23'), private.week_of(private.today())), (pg_temp.u('21'), private.week_of(private.today()) + 7), (pg_temp.u('21'), private.week_of(private.today()) - 7)) v (c, d);
+select pg_temp.denied(format('insert into public.workout_logs (client_id, week_start, day, title, done_on) values (%L, %L, 1, ''x'', ''2026-01-01'')', pg_temp.u('21'), private.week_of(private.today())));
+select pg_temp.denied('update public.workout_logs set day = 2');
+do $$ declare bad jsonb; begin
+  foreach bad in array array['{"a": "60"}', '{"a": 501}', '{"a": 0}', '[1]', '{"a": {"b": 1}}']::jsonb[] loop
+    begin
+      insert into public.workout_logs (client_id, week_start, day, title, lifts) values (pg_temp.u('21'), private.week_of(private.today()), 2, 'x', bad);
+      raise exception 'accepted %', bad;
+    exception when check_violation then null; end;
+  end loop;
+end $$;
+delete from public.workout_logs;
+select pg_temp.ok((select array_agg(week_start) = array[private.week_of(private.today()) - 7] from public.workout_logs), 'only this week can be undone');
+insert into public.workout_logs (client_id, week_start, day, title) values (pg_temp.u('21'), private.week_of(private.today()), 0, 'Squat');
 select pg_temp.denied(format('insert into public.workout_plans (client_id, type, content) values (%L, ''diet'', ''x'')', pg_temp.u('21')));
 insert into storage.objects (bucket_id, name) values ('client-files', pg_temp.u('21') || '/check-ins/n.jpg');
 select pg_temp.denied(format('insert into storage.objects (bucket_id, name) values (''client-files'', %L)', n)) from unnest(array[pg_temp.u('21') || '/plans/x.pdf', pg_temp.u('23') || '/check-ins/x.jpg']) n;
@@ -121,6 +138,10 @@ select pg_temp.ok((select count(*) from public.trainers where slug like 'tt-%') 
 -- The figures: 7 days left counts as ending, 8 does not; four full weeks are due.
 select pg_temp.is((public.portal_numbers() - 'renewals_month')::text, '{"active": 2, "ending": 1, "missed": 1, "clients": 2, "to_review": 4, "weeks_due": 8, "no_trainer": 0, "weeks_done": 4}'::jsonb::text, 'trainer numbers');
 select pg_temp.ok((select weeks_done = 3 and weeks_due = 4 and missed_last from public.client_overview where id = pg_temp.u('21')), 'three of four weeks');
+
+select pg_temp.ok((select count(*) from public.workout_logs) = 2, 'trainer reads own clients'' workouts');
+select pg_temp.nothing('delete from public.workout_logs');
+select pg_temp.denied(format('insert into public.workout_logs (client_id, week_start, day, title) values (%L, %L, 0, ''x'')', pg_temp.u('22'), private.week_of(private.today())));
 
 -- Admin.
 select pg_temp.act('01');

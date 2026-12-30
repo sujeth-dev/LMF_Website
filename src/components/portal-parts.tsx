@@ -1,5 +1,4 @@
-import { dayNames, readWeek } from "@/lib/week-plan";
-import { initials, kg, longDate, shortDate, today } from "@/lib/format";
+import { initials, kg, longDate, shortDate } from "@/lib/format";
 import type { CheckIn, ClientRow, WorkoutPlan } from "@/lib/portal";
 
 export function Top({ small, title, children }: { small: React.ReactNode; title: string; children?: React.ReactNode }) {
@@ -62,16 +61,6 @@ export function WeightChart({ start, checkIns }: { start: number | null; checkIn
       </div>
       <div className="wx"><span>{points[0].name}</span><span>{points.at(-1)!.name}</span></div>
     </figure>
-  );
-}
-
-export function WeekGrid({ content }: { content: string }) {
-  const { days } = readWeek(content);
-  const now = (new Date(today()).getUTCDay() + 6) % 7;
-  return (
-    <div className="pweek">
-      {days.map((d, i) => <div key={dayNames[i]} className={i === now ? "now" : ""}><small>{dayNames[i].toUpperCase()}</small><b>{d || "Rest"}</b>{i === now && <span>Today</span>}</div>)}
-    </div>
   );
 }
 

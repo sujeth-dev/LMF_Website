@@ -148,6 +148,9 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E15 | Home sections fade in once; after a jump to the bottom, and with reduced motion, nothing stays hidden | ✅ |
 | E16 | On phones the chat button hides while scrolling down, returns on the way up, and opens | ✅ |
 | E17 | No form or quiz answer is picked in advance; a visit without a branch and an enquiry without gym or online ask for it | ✅ |
+| E18 | A member trains from the dashboard: entries survive a reload, finishing saves the weights, undo brings them back, another day can be done today, and the trainer sees the weights but cannot change them | ✅ |
+| E19 | Members can save and undo only their own workouts, only this week, with weights from above 0 to 500 kg | ✅ |
+| E20 | Share cards draw and save as a picture; the share sheet on a real phone | Drawing ✅, real phone still to check |
 
 ## Critical cases
 

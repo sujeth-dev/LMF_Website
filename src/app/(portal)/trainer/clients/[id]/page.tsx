@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Avatar, CheckInDetail, ClientStatus, PlanFile, WeekGrid, WeightChart } from "@/components/portal-parts";
+import { ClientWeek } from "@/components/client-week";
+import { Avatar, CheckInDetail, ClientStatus, PlanFile, WeightChart } from "@/components/portal-parts";
 import { requireRole } from "@/lib/auth";
 import { kg, longDate, plural, weightChange, whatsappUrl } from "@/lib/format";
 import { choices } from "@/lib/profile";
@@ -58,7 +59,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
           </section>
           <section className="panel card">
             <div className="pl"><h2>Workout and diet plan</h2><Link href={`/trainer/plans?client=${c.id}`}>Edit plans →</Link></div>
-            {plans.workout?.content && <WeekGrid content={plans.workout.content} />}
+            {plans.workout && <ClientWeek client={c} plan={plans.workout} trainer />}
             <div className="btnrow" style={{ justifyContent: "flex-start" }}>{plans.workout && <PlanFile plan={plans.workout} />}{plans.diet && <PlanFile plan={plans.diet} />}</div>
             <p className="note2">Workout plan: {plans.workout ? `updated ${longDate(plans.workout.updated_at)}` : "not added yet"}. Diet plan: {plans.diet ? `updated ${longDate(plans.diet.updated_at)}` : "not added yet"}.</p>
           </section>

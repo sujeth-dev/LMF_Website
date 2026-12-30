@@ -4,7 +4,8 @@ import { fileKind, typeOf } from "../../src/lib/file-kind";
 import { addDays, percent, weekOf, weightChange } from "../../src/lib/format";
 import { makePdf, printable } from "../../src/lib/pdf";
 import { reportRange } from "../../src/lib/report-range";
-import { readWeek, writeWeek } from "../../src/lib/week-plan";
+import { bestLifts, lastLifts, lastOf } from "../../src/lib/lifts";
+import { dayStatus, exerciseLines, planWeek, readDiet, readWeek, splitExercise, takesWeight, writeDiet, writeWeek } from "../../src/lib/week-plan";
 import writeXlsxFile from "write-excel-file/node";
 import type { Report } from "../../src/lib/admin";
 import type { ClientRow } from "../../src/lib/portal";
@@ -39,10 +40,13 @@ describe("figures in words", () => {
 
 describe("workout plan text", () => {
   it("comes back as it was written", () => {
-    const week = { days: ["Squat: heavy", "", "Bench", "", "", "", "Walk"], notes: "Warm up first.\n\nMon: is not a day line here" };
+    const week = { days: ["Squat: heavy", "", "Bench", "", "", "", "Walk"], exercises: [["Back squat 5 x 5", "Plank 40 sec"], [], [], [], [], [], ["Walk 30 min"]], notes: "Warm up first.\n\nMon: is not a day line here" };
     expect(readWeek(writeWeek(week))).toEqual(week);
-    expect(readWeek("Just notes")).toEqual({ days: Array(7).fill(""), notes: "Just notes" });
-    expect(writeWeek({ days: Array(7).fill(" "), notes: " " })).toBe("");
+    expect(readWeek("Just notes")).toEqual({ days: Array(7).fill(""), exercises: Array(7).fill([]), notes: "Just notes" });
+    // Plans written before exercises had their own day, with bullets in the notes.
+    expect(readWeek("Mon: Squat\n\n- Warm up")).toMatchObject({ exercises: Array(7).fill([]), notes: "- Warm up" });
+    expect(writeWeek({ days: Array(7).fill(""), exercises: [exerciseLines(" - Squat 5 x 5\n\n• Row"), ...Array(6).fill([])], notes: "" })).toBe("Mon: Workout\n- Squat 5 x 5\n- Row");
+    expect(writeWeek({ days: Array(7).fill(" "), exercises: Array(7).fill([]), notes: " " })).toBe("");
   });
 });
 
@@ -79,4 +83,31 @@ describe("exports", () => {
     const file = await makePdf("Report", ["ಅಆ"], [{ title: "T", head: ["A", "B"], rows: Array.from({ length: 120 }, (_, i) => [`Row ${i}`, i]) }]);
     expect(Buffer.from(file).subarray(0, 5).toString()).toBe("%PDF-");
   });
+  it("splits the sets from the exercise only when it is sure", () => {
+    expect(["Back squat 5 x 5", "Plank: 3 x 40 sec", "Walk 30 min", "Row – 4×8 @ 60 kg", "Stretch", "21s curls"].map((x) => Object.values(splitExercise(x)))).toEqual([
+      ["Back squat", "5 x 5"], ["Plank", "3 x 40 sec"], ["Walk", "30 min"], ["Row", "4×8 @ 60 kg"], ["Stretch", ""], ["21s curls", ""]]);
+  });
+  it("gives each day one status", () => {
+    const at = (day: string, planned = true, done = false) => dayStatus(day, { planned, done, now: "2026-12-31" });
+    expect([at("2026-12-29"), at("2026-12-29", true, true), at("2026-12-30", false), at("2026-12-31"), at("2027-01-01")]).toEqual(["left", "done", "rest", "today", "next"]);
+  });
+  it("asks for a weight only where there is one", () =>
+    expect(["5 x 5", "3 × 8 medium", "3 x 40 sec", "30 min", ""].map(takesWeight)).toEqual([true, true, false, false, false]));
+  it("counts the weeks of a plan", () =>
+    expect(["2026-12-28", "2027-01-03", "2027-01-04", "2027-01-25", "2026-12-01"].map((d) => planWeek("2026-12-28", d))).toEqual([1, 1, 2, 5, 1]));
+  it("keeps diet plans as they were written, old ones too", () => {
+    const diet = { meals: [[], ["3 eggs", "2 rotis"], [], ["Dal"], [], [], []], notes: "Drink water.\nLunch: not a meal here" };
+    expect(readDiet(writeDiet(diet))).toEqual(diet);
+    expect(readDiet("Eat more protein")).toEqual({ meals: Array(7).fill([]), notes: "Eat more protein" });
+    expect(readDiet("Breakfast: eggs\nDinner: fish").meals).toEqual([[], ["eggs"], [], [], [], ["fish"], []]);
+  });
+});
+
+describe("weights lifted", () => {
+  const log = (week_start: string, day: number, lifts: Record<string, number>) => ({ week_start, day, title: "x", lifts, done_on: week_start });
+  const logs = [log("2026-12-28", 0, { "Back squat": 62.5 }), log("2026-12-21", 3, { "back squat": 65, Row: 40 }), log("2026-12-21", 0, { "Back squat": 50, Row: 40 })];
+  it("finds the last weight before a workout", () =>
+    expect([lastOf(lastLifts(logs, "2026-12-28", 0), "Back Squat"), lastOf(lastLifts(logs, "2026-12-28", 1), "Back squat"), lastOf(lastLifts([], "x"), "Row")]).toEqual([65, 62.5, undefined]));
+  it("finds the best, biggest gain first", () =>
+    expect(bestLifts(logs).map((b) => [b.name, b.first, b.best, b.on, b.times])).toEqual([["Back squat", 50, 65, "2026-12-21", 3], ["Row", 40, 40, "2026-12-21", 2]]));
 });

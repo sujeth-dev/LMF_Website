@@ -72,6 +72,8 @@ async function table(req: IncomingMessage, url: URL, body: string) {
     const query = `select ${list} from ${target} ${where && `where ${where}`} ${by && `order by ${by}`} ${limit ? `limit ${Number(limit)}` : "limit 1000"} ${offset ? `offset ${Number(offset)}` : ""}`;
     return as(req, `select to_jsonb(t) as r from (${query}) t`, values);
   }
+  if (req.method === "DELETE" && Object.keys(filters).length)
+    return as(req, `delete from ${target} where ${Object.entries(filters).map(([k, v]) => filter(k, v, values)).join(" and ")}`, values);
   const row = JSON.parse(body);
   const keys = Object.keys(row).map(name);
   // Like the real API, rows come back only when asked for, because reading them needs permission too.

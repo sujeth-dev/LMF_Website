@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { addDays, today, weekOf } from "./format";
+import type { WorkoutLog } from "./lifts";
 import { sessionClient } from "./supabase";
 
 // Reads for the portals. Everything runs as the signed-in person, so the database
@@ -18,7 +19,7 @@ export type CheckIn = {
   id: string; client_id: string; week_start: string; weight_kg: number; photo_path: string | null; note: string;
   entered_by: "client" | "trainer"; trainer_note: string | null; reviewed_at: string | null; created_at: string;
 };
-export type WorkoutPlan = { client_id: string; type: "workout" | "diet"; content: string; file_path: string | null; updated_at: string };
+export type WorkoutPlan = { client_id: string; type: "workout" | "diet"; content: string; file_path: string | null; updated_at: string; starts_on: string };
 export type Numbers = {
   clients: number; active: number; ending: number; missed: number; no_trainer: number; weeks_due: number; weeks_done: number; to_review: number; renewals_month: number;
 };
@@ -59,9 +60,14 @@ export const getCheckIns = cache(async (clientId: string) =>
   must<CheckIn[]>((await portalDb()).from("check_ins").select("*").eq("client_id", clientId).order("week_start", { ascending: false }).limit(60)));
 
 export const getWorkoutPlans = cache(async (clientId: string) => {
-  const rows = await must<WorkoutPlan[]>((await portalDb()).from("workout_plans").select("client_id,type,content,file_path,updated_at").eq("client_id", clientId));
+  const rows = await must<WorkoutPlan[]>((await portalDb()).from("workout_plans").select("client_id,type,content,file_path,updated_at,starts_on").eq("client_id", clientId));
   return { workout: rows.find((p) => p.type === "workout") ?? null, diet: rows.find((p) => p.type === "diet") ?? null };
 });
+
+/** Finished workouts, newest first. */
+export const getWorkoutLogs = cache(async (clientId: string) =>
+  must<WorkoutLog[]>((await portalDb()).from("workout_logs").select("week_start,day,title,lifts,done_on").eq("client_id", clientId)
+    .order("done_on", { ascending: false }).order("created_at", { ascending: false }).limit(500)));
 
 /** This week, then the weeks before it, newest first. */
 export const recentWeeks = (n: number) => Array.from({ length: n }, (_, i) => addDays(weekOf(today()), -7 * i));

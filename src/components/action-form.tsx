@@ -2,7 +2,7 @@
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import type { ActionState, PortalAction } from "@/lib/action-state";
 
-const toast = (detail: string) => window.dispatchEvent(new CustomEvent("lmf-toast", { detail }));
+export const toast = (detail: string) => window.dispatchEvent(new CustomEvent("lmf-toast", { detail }));
 
 type Props = { action: PortalAction; children: React.ReactNode; className?: string; confirm?: string; label?: string };
 

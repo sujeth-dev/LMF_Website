@@ -43,8 +43,8 @@ begin
     end loop;
     if c.coached then
       insert into public.workout_plans (client_id, trainer_id, type, content) values
-        (v_client, v_trainer, 'workout', E'Mon: Lower, heavy\nTue: Upper, push\nThu: Lower, volume\nFri: Upper, pull\nSat: Easy walk\n\nSample plan. Back squat 5 x 5, bench press 4 x 6, row 4 x 8.'),
-        (v_client, v_trainer, 'diet', E'Sample diet plan.\nBreakfast: eggs or paneer, fruit\nLunch: rice, dal, vegetables\nDinner: protein and salad');
+        (v_client, v_trainer, 'workout', E'Mon: Lower, heavy\n- Back squat 5 x 5\n- Romanian deadlift 3 x 8\n- Leg press 3 x 10\n- Plank 3 x 40 sec\nTue: Upper, push\n- Bench press 4 x 6\n- Overhead press 3 x 8\nWed: Lower, volume\n- Front squat 4 x 8\n- Walking lunge 3 x 12\nFri: Upper, pull\n- Barbell row 4 x 8\n- Lat pulldown 3 x 10\nSat: Easy walk\n- Walk outside 30 min\n\nSample plan. Warm up for ten minutes first.'),
+        (v_client, v_trainer, 'diet', E'Breakfast:\n- 3 eggs or 100 g paneer\n- 1 bowl of fruit\nLunch:\n- 1 cup rice\n- Dal\n- Vegetables\nDinner:\n- 2 rotis\n- 100 g fish or paneer\n\nSample diet plan.');
     end if;
   end loop;
 

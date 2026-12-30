@@ -6,7 +6,8 @@ import { requireMember } from "./auth";
 import { checkInSchema, readForm } from "./check-in";
 import { storeFile } from "./files";
 import { today, weekOf } from "./format";
-import { portalDb } from "./portal";
+import { getClient, getWorkoutPlans, portalDb } from "./portal";
+import { readWeek, splitExercise } from "./week-plan";
 
 const no = (message: string): ActionState => ({ ok: false, message });
 const failed = no("We could not save this. Please try again.");
@@ -26,6 +27,31 @@ export async function sendCheckIn(_: ActionState, form: FormData): Promise<Actio
   if (error) return failed;
   revalidatePath("/member", "layout");
   return { ok: true, message: "Check-in sent to your trainer." };
+}
+
+/** Saves one finished workout of this week, with the weights used. Names come from the plan, not from the browser. */
+export async function finishWorkout(week: string, day: number, weights: Record<string, number>): Promise<ActionState> {
+  const viewer = await requireMember();
+  if (week !== weekOf(today())) return no("A new week has started. Reload the page.");
+  if ((await getClient(viewer.id))?.status !== "active") return no("You can save workouts while your plan is running.");
+  const plan = readWeek((await getWorkoutPlans(viewer.id)).workout?.content ?? "");
+  const title = plan.days[day]?.trim();
+  if (!title) return no("Your plan has changed. Reload the page.");
+  const names = plan.exercises[day].map((x) => splitExercise(x).name);
+  const lifts = Object.fromEntries(Object.entries(weights ?? {}).filter(([name, kg]) => names.includes(name) && typeof kg === "number" && kg > 0));
+  if (Object.values(lifts).some((kg) => kg > 500)) return no("Check the weights. The most you can enter is 500 kg.");
+  const { error } = await (await portalDb()).from("workout_logs").insert({ client_id: viewer.id, week_start: week, day, title, lifts });
+  if (error && error.code !== "23505") return failed; // 23505: already saved, from another tab.
+  revalidatePath("/member", "layout");
+  return { ok: true, message: "Workout saved. Your trainer can see it." };
+}
+
+export async function undoWorkout(week: string, day: number): Promise<ActionState> {
+  const viewer = await requireMember();
+  const { error } = await (await portalDb()).from("workout_logs").delete().eq("client_id", viewer.id).eq("week_start", week).eq("day", day);
+  if (error) return failed;
+  revalidatePath("/member", "layout");
+  return { ok: true, message: "Workout open again." };
 }
 
 const requestSchema = z.discriminatedUnion("type", [
