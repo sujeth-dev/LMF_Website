@@ -30,3 +30,7 @@
   .chatbtn{width:52px;padding:0;justify-content:center}
   .chatbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+@media(max-width:760px){
+  .chatbtn{min-height:46px;transition:transform .25s}
+  .chatbtn.away:not(:focus-visible){transform:translateY(calc(100% + 32px + env(safe-area-inset-bottom)))}
+}

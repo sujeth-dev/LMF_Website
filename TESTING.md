@@ -145,6 +145,8 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E12 | On phones prices swipe, the recommended length comes first, the picked program name stays in view and every price button can be reached | ✅ |
 | E13 | The red tapes are never cut, stay clear of the hero numbers, and the hero badge lines up with the page edge | ✅ |
 | E14 | The About heading on Home stays on two lines and nothing in its strip is cut, from 360 to 1920 px; the social strip is above the footer | ✅ |
+| E15 | Home sections fade in once; after a jump to the bottom, and with reduced motion, nothing stays hidden | ✅ |
+| E16 | On phones the chat button hides while scrolling down, returns on the way up, and opens | ✅ |
 
 ## Critical cases
 

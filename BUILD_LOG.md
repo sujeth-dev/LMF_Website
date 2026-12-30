@@ -6,6 +6,7 @@ Newest first.
 
 - Uncut tapes, even gaps, soft fades, cleaner photos, hover states, tidier hero.
 - Social strip back above the footer; About section tidied.
+- The rest of the design review: Two ways, coaches, results, branches, a closing step, fade-ups, chat button on phones.
 
 ## 30 Dec 2026: improvements merged to `main`
 

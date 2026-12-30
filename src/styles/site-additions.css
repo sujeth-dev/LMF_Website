@@ -331,3 +331,34 @@ footer img{width:84px}
 /* The closing line of the footer is as wide as the columns above it */
 .legal{border-top:0;position:relative}
 .legal::before{content:"";position:absolute;top:0;left:var(--gut);right:var(--gut);height:1px;background:rgba(154,161,169,.18)}
+
+/* Two ways: the phone stands in the same soft light as the gym floor; the offer is a tag, not a button */
+.way-pic.online{background:radial-gradient(60% 75% at 50% 30%,#4A4F53,#26292B 60%,var(--ink3))}
+.chip.offer{gap:8px;color:var(--white);border-color:rgba(244,245,246,.55)}
+.chip.offer::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+
+@media(max-width:760px){.phd .chips{gap:8px}.phd .chip{padding-inline:10px}.chip.offer{gap:6px}}
+
+/* Coaches: the photo runs edge to edge; "swipe" only where people swipe */
+.coach .ph{border:0;border-radius:0}
+.cbar .ct i{font-style:normal}
+@media(min-width:761px){.cbar .ct i{display:none}}
+
+/* Results: the arrow sits level with the weights, the dashes keep clear of the heading */
+.ri .kg{align-items:center}
+.ri .kg span{align-self:flex-end;padding-bottom:4px}
+.qd-head::before{-webkit-mask-image:linear-gradient(90deg,transparent 32%,#000 58%,transparent);mask-image:linear-gradient(90deg,transparent 32%,#000 58%,transparent)}
+@media(max-width:760px){.qd-head::before{opacity:.35}}
+
+/* Branches: a shorter map, so the two cards come sooner */
+@media(min-width:761px){.map{height:clamp(280px,26vw,340px)}}
+
+/* Home closes with one next step */
+.closing{padding-top:0}
+.ctaband .ctas{display:flex;gap:12px;flex-wrap:wrap;flex:none}
+
+/* Closer shadows: cards rest on the page. Slower tapes feel heavier */
+.abp,.way,.map,.how3 article{box-shadow:0 16px 36px rgba(0,0,0,.36)}
+.coach,.oc{box-shadow:0 12px 28px rgba(0,0,0,.36)}
+.tape .t{box-shadow:0 10px 22px rgba(0,0,0,.36)}
+.tape .run{animation-duration:66s}

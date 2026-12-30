@@ -315,3 +315,36 @@ test("the About heading keeps to two lines and nothing in the strip below it is 
   }
   await expect(page.locator("#socials")).toContainText("Follow the floor");
 });
+
+test("home sections fade in once and nothing stays hidden, even after a jump down", async ({ page }) => {
+  const parts = ".mission, .fstrip, .way, .track, .ra > *, .bc, .closing .ctaband";
+  const hidden = () => page.locator(parts).evaluateAll((all) => all.filter((el) => getComputedStyle(el).opacity !== "1").length);
+  await page.goto("/");
+  await expect.poll(hidden).toBeGreaterThan(0);
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await expect.poll(hidden).toBe(0);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  expect(await hidden()).toBe(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  // The chat opening shows the page's scripts have run
+  await page.getByRole("button", { name: "Ask SIMBA" }).click();
+  await expect(page.locator("#lmf-chat")).toBeVisible();
+  expect(await hidden()).toBe(0);
+  await page.keyboard.press("Escape");
+  await page.locator(".closing").getByRole("link", { name: "Book a visit" }).click();
+  await expect(page).toHaveURL("/gym-training#book");
+});
+
+test("on phones the chat button steps aside while reading down and returns on the way up", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/");
+  const chat = page.getByRole("button", { name: "Ask SIMBA" });
+  await expect(chat).toBeInViewport();
+  await page.mouse.wheel(0, 900);
+  await expect(chat).not.toBeInViewport();
+  await page.mouse.wheel(0, -200);
+  await expect(chat).toBeInViewport({ ratio: 1 });
+  await chat.click();
+  await expect(page.locator("#lmf-chat")).toBeVisible();
+});

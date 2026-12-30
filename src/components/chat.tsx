@@ -32,6 +32,19 @@ export function Chat({ role, phone, whatsapp }: Props) {
 
   useEffect(() => { if (open && !form) input.current?.focus(); }, [open, form]);
   useEffect(() => { log.current?.scrollTo(0, log.current.scrollHeight); }, [entries, form]);
+  // On phones the button steps aside while the visitor reads down the page, and is back on the way up.
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    let last = scrollY;
+    const onScroll = () => {
+      const y = scrollY;
+      if (Math.abs(y - last) < 12) return;
+      setAway(y > last && y > 120);
+      last = y;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
   const close = () => { setOpen(false); opener.current?.focus(); };
 
   async function send(message: string) {
@@ -83,7 +96,7 @@ export function Chat({ role, phone, whatsapp }: Props) {
   if (path.startsWith("/checkout")) return null;
   return (
     <div className="chat" onKeyDown={(e) => { if (e.key === "Escape" && open) close(); }}>
-      <button ref={opener} type="button" className="chatbtn" aria-expanded={open} aria-controls="lmf-chat" onClick={() => (open ? close() : setOpen(true))}>
+      <button ref={opener} type="button" className={`chatbtn${away && !open ? " away" : ""}`} aria-expanded={open} aria-controls="lmf-chat" onClick={() => (open ? close() : setOpen(true))}>
         <img src={`/brand/icons/white/${open ? "close" : "message"}.svg`} alt="" width="22" height="22" /><span>{open ? "Close" : "Ask SIMBA"}</span>
       </button>
       <section id="lmf-chat" className="chatbox" aria-label="SIMBA, LMF's AI assistant" hidden={!open}>

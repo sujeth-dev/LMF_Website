@@ -66,7 +66,6 @@ export function CoachCarousel({ trainers, branches, children }: Props) {
           <article key={t.id} className={`coach card${i === 0 ? " on" : ""}`}>
             <div className="ph" style={t.photo_path ? { background: `url(${t.photo_path}) center/cover` } : undefined}>
               {!t.photo_path && "[ Photo ]"}
-              {t.is_manager && <span className="chip red">Fitness manager</span>}
             </div>
             <div className="in">
               <h3>{t.display_name}</h3>
@@ -79,7 +78,7 @@ export function CoachCarousel({ trainers, branches, children }: Props) {
       </div>
       <div className="wrap cbar">
         <div className="bar" aria-hidden="true"><i style={{ width: `${(shown / Math.max(1, list.length)) * 100}%` }} /></div>
-        <span className="ct">{pad(shown)} / {pad(list.length)} · SWIPE</span>
+        <span className="ct">{pad(shown)} / {pad(list.length)}<i> · SWIPE</i></span>
         <div className="arrows">
           <button className="prev" type="button" aria-label="Previous trainer" onClick={() => track.current?.scrollBy({ left: -step() })}>
             <img src="/brand/icons/white/arrow.svg" alt="" />

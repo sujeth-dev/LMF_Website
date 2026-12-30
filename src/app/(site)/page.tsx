@@ -4,6 +4,7 @@ import { BeforeAfter } from "@/components/before-after";
 import { BranchCards } from "@/components/branch-cards";
 import { CoachCarousel } from "@/components/coach-carousel";
 import { Icon, PlateEdge, Tape } from "@/components/parts";
+import { Reveal } from "@/components/reveal";
 import { WayPicture } from "@/components/way";
 import { getBranches, getFacts, getTrainers } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
@@ -92,7 +93,7 @@ export default async function Home() {
           <div className="wrap phd">
             <div><div className="eyebrow">Choose your fitness journey</div><h2>Two ways<br />to train.</h2></div>
             <div className="chips">
-              {facts.offer && <span className="chip red">{facts.offer}</span>}
+              {facts.offer && <span className="chip offer">{facts.offer}</span>}
               {facts.contract_policy && <span className="chip">{facts.contract_policy}</span>}
             </div>
           </div>
@@ -139,7 +140,7 @@ export default async function Home() {
               <div className="ra">
                 <BeforeAfter before="Month 0 · 00 kg" after="Month 3 · 00 kg" />
                 <div className="rinfo card">
-                  <div className="ri"><small>Transformation</small><div className="kg">00<em>→</em>00<span>kg</span></div><p>[Result]. [Member name], [Branch].</p></div>
+                  <div className="ri"><small>Transformation</small><div className="kg">00<img src="/brand/icons/red/arrow.svg" alt="to" width="30" height="30" />00<span>kg</span></div><p>[Result]. [Member name], [Branch].</p></div>
                   <div className="ri rq"><q>[Member quote, used with written consent.]</q><p><b>[Member name]</b> · [Branch] · Google review</p></div>
                   {facts.google_rating && (
                     <div className="ri rr"><small>Google rating</small><b>{facts.google_rating}<i>★</i></b><p>Across both branches</p></div>
@@ -167,6 +168,21 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      <div className="flow">
+        <section className="band closing">
+          <div className="wrap">
+            <div className="ctaband card cta-gap">
+              <div><h2>Start with one visit.</h2><p>See the floor. Meet a coach. Ask anything.</p></div>
+              <div className="ctas">
+                <Link className="pill red" href="/gym-training#book">Book a visit</Link>
+                <Link className="pill" href="/contact">Enquire</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <Reveal parts=".abt, .abp, .mission, .fstrip, .sband > .wrap, .way, .track, .qd-head, .ra > *, .map, .bc, .closing .ctaband" />
     </>
   );
 }
