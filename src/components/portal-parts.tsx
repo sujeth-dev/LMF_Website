@@ -64,6 +64,18 @@ export function WeightChart({ start, checkIns }: { start: number | null; checkIn
   );
 }
 
+/** The weight line with nothing on it but where it began and where it is now. */
+export function WeightSpark({ values }: { values: number[] }) {
+  const [low, high] = [Math.min(...values), Math.max(...values)];
+  const at = values.map((v, i) => [(i / (values.length - 1)) * 100, 100 - ((v - low) / (high - low || 1)) * 100]);
+  return (
+    <div className="spark" aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points={at.map((p) => p.join(",")).join(" ")} /></svg>
+      <i style={{ left: "100%", top: `${at.at(-1)![1]}%` }} />
+    </div>
+  );
+}
+
 export function PlanFile({ plan }: { plan: WorkoutPlan }) {
   return plan.file_path ? <a className="pill sm" href={`/files/${plan.file_path}`} target="_blank" rel="noreferrer">Open the file</a> : null;
 }

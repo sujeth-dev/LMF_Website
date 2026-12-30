@@ -19,10 +19,8 @@ export function CheckInStory({ start, checkIns }: { start: number | null; checkI
   return (
     <>
       <div className="stgraph">
-        <div className="wy" aria-hidden="true"><span>{high} kg</span><span>{low} kg</span></div>
         <div className="stplot" role="group" aria-label="Weight at each check-in">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <line x1="0" x2="100" y1={y(base)} y2={y(base)} />
             <polyline points={list.map((p, i) => `${x(i)},${y(p.weight_kg)}`).join(" ")} />
           </svg>
           {list.map((p, i) => (
@@ -34,12 +32,15 @@ export function CheckInStory({ start, checkIns }: { start: number | null; checkI
       <div className="stweek" aria-live="polite">
         {c.photo_path && picture(c)}
         <div>
-          <small>Week of {longDate(c.week_start)}{c.entered_by === "trainer" && ", entered by your trainer"}</small>
-          <p className="stkg"><b>{kg(c.weight_kg)}</b><span>{change === 0 ? "Same as before" : `${kg(Math.abs(change))} ${change < 0 ? "less" : "more"} than ${at ? "the check-in before" : "at the start"}`}</span></p>
+          <div className="stnav">
+            <button type="button" aria-label="Earlier check-in" disabled={at === 0} onClick={() => setAt(at - 1)}>‹</button>
+            <span>Week of {longDate(c.week_start)}</span>
+            <button type="button" aria-label="Later check-in" disabled={at === list.length - 1} onClick={() => setAt(at + 1)}>›</button>
+          </div>
+          <p className="stkg"><b>{kg(c.weight_kg)}</b><span>{change === 0 ? "Same as last time" : `${kg(Math.abs(change))} ${change < 0 ? "less" : "more"} than ${at ? "last time" : "at the start"}`}</span></p>
           {c.note && <p className="stnote"><small>You wrote</small>{c.note}</p>}
           {c.trainer_note && <p className="stnote coach"><small>Your trainer replied</small>{c.trainer_note}</p>}
-          {!c.trainer_note && <p className="note2">{c.reviewed_at ? "Your trainer has reviewed this check-in." : "Waiting for your trainer to review it."}</p>}
-          {list.length > 1 && <div className="stnav"><button type="button" className="pill sm" disabled={at === 0} onClick={() => setAt(at - 1)}>Earlier</button><button type="button" className="pill sm" disabled={at === list.length - 1} onClick={() => setAt(at + 1)}>Later</button></div>}
+          {!c.trainer_note && <p className="note2">{c.reviewed_at ? "Your trainer has seen this." : "Your trainer has not replied yet."}</p>}
         </div>
       </div>
       {photos.length > 1 && (

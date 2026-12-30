@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ClientWeek } from "@/components/client-week";
-import { ClientStatus, Top } from "@/components/portal-parts";
+import { ClientStatus, Top, WeightSpark } from "@/components/portal-parts";
 import { requireMember } from "@/lib/auth";
-import { daysBetween, kg, longDate, plural, rupees, share, today, weekOf, weightChange, whatsappUrl } from "@/lib/format";
+import { daysBetween, kg, longDate, rupees, share, today, weekOf, weightChange, whatsappUrl } from "@/lib/format";
 import { getMemberHome, getMembership } from "@/lib/member";
-import { bestLifts } from "@/lib/lifts";
-import { getCheckIns, getWorkoutLogs, getWorkoutPlans, hasPlan, isEnding } from "@/lib/portal";
+import { getCheckIns, getWorkoutPlans, hasPlan, isEnding } from "@/lib/portal";
 import { readWeek } from "@/lib/week-plan";
 
 export const metadata: Metadata = { title: "Member dashboard" };
 
 export default async function MemberHome() {
   const viewer = await requireMember();
-  const [{ me, whatsapp, link }, m, plans, checkIns, logs] = await Promise.all([getMemberHome(viewer.id), getMembership(), getWorkoutPlans(viewer.id), getCheckIns(viewer.id), getWorkoutLogs(viewer.id)]);
-  const top = bestLifts(logs).slice(0, 4);
+  const [{ me, whatsapp, link }, m, plans, checkIns] = await Promise.all([getMemberHome(viewer.id), getMembership(), getWorkoutPlans(viewer.id), getCheckIns(viewer.id)]);
   const now = today();
   const length = m.current ? daysBetween(m.current.starts_on, m.current.ends_on) + 1 : 0;
   const day = m.current ? Math.min(length, Math.max(0, daysBetween(m.current.starts_on, now) + 1)) : 0;
@@ -73,16 +71,13 @@ export default async function MemberHome() {
           ) : <p className="soft">LMF assigns your trainer after checking your profile. Their name will show here.</p>}
         </section>
       </div>
-      <section className="panel card mt">
-        <div className="pl"><h2>Progress</h2><Link href="/member/progress">Details →</Link></div>
-        <div className="kv k4">
-          <div><small>Start</small><b>{me.start_weight === null ? "–" : kg(me.start_weight)}</b></div>
-          <div><small>Now</small><b>{me.latest_weight === null ? "No check-in yet" : kg(me.latest_weight)}</b></div>
-          <div><small>Change</small><b>{weightChange(me.weight_lost)}</b></div>
-          <div><small>Goal</small><b>{me.goal ?? "–"}</b></div>
+      <section className="panel card mt prs">
+        <div>
+          <h2>{me.weight_lost === null ? "Your progress." : `${weightChange(me.weight_lost)}.`}</h2>
+          <p>{me.start_weight !== null && me.latest_weight !== null ? `From ${kg(me.start_weight)} to ${kg(me.latest_weight)}.` : "It starts with your first weekly check-in."}</p>
+          <Link className="pill sm" href="/member/progress">See your progress</Link>
         </div>
-        {top.length > 0 && <div className="kv k4 mt">{top.map((b) => <div key={b.name}><small>{b.name}</small><b>{kg(b.best)}</b>{b.best > b.first && <small>up from {kg(b.first)}</small>}</div>)}</div>}
-        {me.weeks_due > 0 && <p className="note2">{me.weeks_done} of your last {plural(me.weeks_due, "check-in")} sent.</p>}
+        {me.start_weight !== null && checkIns.length > 0 && <WeightSpark values={[me.start_weight, ...checkIns.map((c) => c.weight_kg).reverse()]} />}
       </section>
     </>
   );
