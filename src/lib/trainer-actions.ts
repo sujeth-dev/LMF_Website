@@ -40,7 +40,7 @@ export async function savePlan(clientId: string, type: "workout" | "diet", _: Ac
   if (orphan) await db.storage.from(bucket).remove([orphan]);
   if (error) return failed;
   revalidatePath("/trainer", "layout");
-  return { ok: true, message: `${type === "workout" ? "Workout" : "Diet"} plan saved. ${client.name.split(" ")[0]} can see it now.` };
+  return { ok: true, message: `${form.get("new_plan") === "yes" ? "New 4-week" : type === "workout" ? "Workout" : "Diet"} plan saved. ${client.name.split(" ")[0]} can see it now.` };
 }
 
 export async function reviewCheckIn(id: string, _: ActionState, form: FormData): Promise<ActionState> {

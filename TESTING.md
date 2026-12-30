@@ -151,6 +151,7 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E18 | A member trains from the dashboard: entries survive a reload, finishing saves the weights, undo brings them back, another day can be done today, and the trainer sees the weights but cannot change them | ✅ |
 | E19 | Members can save and undo only their own workouts, only this week, with weights from above 0 to 500 kg | ✅ |
 | E20 | Share cards draw and save as a picture; the share sheet on a real phone | Drawing ✅, real phone still to check |
+| E21 | Trainer writes a plan day by day, copies another client's plan, and starts the next four weeks | ✅ |
 
 ## Critical cases
 

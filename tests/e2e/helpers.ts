@@ -62,7 +62,7 @@ export async function check(page: Page) {
     await expect(page.locator("h1")).toHaveCount(1);
     const faults = () => page.evaluate(() => {
       const box = (e: Element) => e.getBoundingClientRect();
-      const small = [...document.querySelectorAll("input[type=checkbox]")].filter((e) => box(e).width < 20 || box(e).height < 20).map(() => "small tick box");
+      const small = [...document.querySelectorAll("input[type=checkbox]")].filter((e) => !e.closest("[hidden]") && (box(e).width < 20 || box(e).height < 20)).map(() => "small tick box");
       const cut = [...document.querySelectorAll("h1,h2,p,a,button,input,select,label,.st,.kv b")]
         .filter((e) => box(e).width > 1 && !e.closest(".tblwrap,.track,.tape,.hp,.side nav,.segs") && (box(e).right > innerWidth + 1 || (e.matches(".st,.pill") && e.scrollWidth > e.clientWidth + 1)))
         .map((e) => `cut off: ${e.textContent}`);

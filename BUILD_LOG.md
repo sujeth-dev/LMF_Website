@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 30 Dec 2026: writing plans is shorter
+
+- A plan is a list of seven days or meals. Only the chosen one opens. Workout and Diet are separate views, with one save bar that stays in sight.
+- A plan can start from another client's. Notes are not copied, because they are often about one person.
+- "Start the next 4 weeks" is a button, not a tick box. Goal and injuries show above the plan.
+- The Plans list says what each client needs, and opens it.
+
 ## 30 Dec 2026: member portal people train from
 
 - The week is a row of dates; a ring fills as exercises are ticked. The chosen day opens as a workout: tick, enter the weight, finish. Last time's weight sits beside each exercise.

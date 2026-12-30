@@ -75,24 +75,37 @@ test("sign-up to plan, check-in, pause and refund, through all three portals", a
   const workout = coach.getByRole("form", { name: "Workout plan" });
   await workout.getByRole("button", { name: "Save workout plan" }).click();
   await expect(workout.getByRole("alert")).toHaveText("Write the plan or choose a file.");
-  for (const day of ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]) await workout.getByLabel(day, { exact: true }).fill(`Squat day ${day}`);
-  for (const day of ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]) await workout.getByLabel(`${day} exercises`).fill("Back squat 5 x 5\n- Plank 3 x 40 sec");
+  // Only the chosen day is open. All seven are saved.
+  for (const day of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]) {
+    await workout.getByRole("button", { name: day }).click();
+    await workout.getByLabel(`What is ${day} for?`).fill(`Squat day ${day.slice(0, 3)}`);
+    await workout.getByLabel(`${day} exercises`).fill("Back squat 5 x 5\n- Plank 3 x 40 sec");
+    await expect(workout.getByRole("textbox")).toHaveCount(3);
+  }
+  await expect(workout.getByRole("button", { name: "Monday Squat day Mon, 2 exercises" })).toBeVisible();
+  await expect(workout.getByText("Not saved yet")).toBeVisible();
   await workout.getByLabel("Notes for the whole week").fill("Warm up first");
-  await workout.getByLabel("Or add a file").setInputFiles({ name: "x.pdf", mimeType: "application/pdf", buffer: Buffer.from("<html>not a pdf") });
+  await workout.getByLabel("Add a file (optional)").setInputFiles({ name: "x.pdf", mimeType: "application/pdf", buffer: Buffer.from("<html>not a pdf") });
   await workout.getByRole("button", { name: "Save workout plan" }).click();
   await expect(workout.getByRole("alert")).toHaveText("Use a PDF, JPG, PNG or WebP file.");
-  await expect(workout.getByLabel("Mon", { exact: true })).toHaveValue("Squat day Mon");
-  await workout.getByLabel("Or add a file").setInputFiles({ name: "plan.pdf", mimeType: "application/pdf", buffer: pdf });
+  await expect(workout.getByRole("button", { name: "Monday Squat day Mon, 2 exercises" })).toBeVisible();
+  await workout.getByLabel("Add a file (optional)").setInputFiles({ name: "plan.pdf", mimeType: "application/pdf", buffer: pdf });
   await workout.getByRole("button", { name: "Save workout plan" }).click();
   await expect(coach.getByRole("status").filter({ hasText: "Workout plan saved." })).toBeVisible();
+  await workout.getByRole("button", { name: "Save as a new 4-week plan" }).click();
+  await expect(coach.getByRole("status").filter({ hasText: "New 4-week plan saved." })).toBeVisible();
+  await expect(workout.getByText("Week 1 of 4.")).toBeVisible();
+  await check(coach);
+  await coach.getByRole("button", { name: "Diet", exact: true }).click();
   const diet = coach.getByRole("form", { name: "Diet plan" });
-  await diet.getByLabel("Breakfast").fill("3 eggs\n2 rotis");
+  await diet.getByRole("button", { name: "Breakfast" }).click();
+  await diet.getByLabel("Breakfast foods").fill("3 eggs\n2 rotis");
   await diet.getByLabel("Diet notes").fill("Eat more protein");
   await diet.getByRole("button", { name: "Save diet plan" }).click();
   await expect(coach.getByRole("status").filter({ hasText: "Diet plan saved." })).toBeVisible();
   await check(coach);
   await coach.goto("/trainer/plans");
-  await expect(coach.getByText("Not added")).toHaveCount(0);
+  await expect(coach.getByRole("link", { name: /^Write plan/ })).toHaveCount(0);
   await expect(coach.getByText("Week 1 of 4")).toBeVisible();
   await check(coach);
 
