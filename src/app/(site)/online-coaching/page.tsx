@@ -21,7 +21,7 @@ export default async function OnlineCoaching() {
   const faqs = await getFaqs("online");
   const preview = showPlaceholders();
   return (
-    <>
+    <div className="flow">
       <PageHero
         way="online"
         crumb={<><Link href="/">Home</Link> / Online coaching</>}
@@ -115,6 +115,6 @@ export default async function OnlineCoaching() {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }

@@ -28,8 +28,9 @@ export default async function GymTraining() {
     ["hours", "Open every day", hours ?? "Timings to be confirmed"],
   ];
   return (
-    <>
+    <div className="flow">
       <PageHero way="gym" crumb={<><Link href="/">Home</Link> / Gym training</>} title={["Train on", "the floor"]}
+        photo={{ of: "kettlebells", label: "Kettlebells on the training floor" }}
         sub="Barbells, plates and a coach on the floor, every session."
         aside={
           <HeroFacts facts={[
@@ -92,6 +93,6 @@ export default async function GymTraining() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

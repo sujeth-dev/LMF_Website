@@ -19,7 +19,7 @@ export default async function Programs() {
   const gym = plans.filter((p) => p.type === "gym");
   const online = plans.filter((p) => p.type === "online");
   return (
-    <>
+    <div className="flow">
       <PageHero crumb={<><Link href="/">Home</Link> / Programs and pricing</>} title={["Programs", "& pricing"]} sub="Be coached anywhere, or train on the floor."
         aside={<WayLinks online={`${onlinePrograms.length} programs`} gym={branches.length > 1 ? branchCount(branches.length) : undefined} />}
       />
@@ -68,6 +68,6 @@ export default async function Programs() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

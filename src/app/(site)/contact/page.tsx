@@ -11,7 +11,7 @@ export default async function Contact() {
   const [facts, branches] = await Promise.all([getFacts(), getBranches()]);
   const hours = sharedHours(branches);
   return (
-    <>
+    <div className="flow">
       <PageHero crumb={<><Link href="/">Home</Link> / Contact</>} title={["Talk", "to us"]}
         sub="Ask about training, plans or a visit."
         aside={
@@ -41,6 +41,6 @@ export default async function Contact() {
           <LeadFormSection variant="enquiry" />
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -38,7 +38,7 @@ export default async function ProgramPage({ params }: Props) {
   const others = [strengthTraining, ...onlinePrograms].filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
-    <>
+    <div className="flow">
       <PageHero
         way={gym ? "gym" : "online"}
         crumb={<><Link href="/programs">Programs</Link> / {program.name}</>}
@@ -106,7 +106,7 @@ export default async function ProgramPage({ params }: Props) {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

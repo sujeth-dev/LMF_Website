@@ -52,8 +52,8 @@ export function PageHero({ crumb, title, lead, sub, children, aside, way, photo,
   children?: React.ReactNode;
   aside?: React.ReactNode;
   way?: Way;
-  /** What the photo behind the heading shows. It fades in under the text and out into the next section. */
-  photo?: string;
+  /** A photo behind the heading that fades in under the text and out into the next section. */
+  photo?: { of: "dumbbells" | "kettlebells"; label: string };
   below?: React.ReactNode;
 }) {
   const text = (
@@ -68,7 +68,7 @@ export function PageHero({ crumb, title, lead, sub, children, aside, way, photo,
   );
   return (
     <header className={`phero${photo ? " blend" : ""}`} id="top">
-      {photo && <div className="hero-photo" role="img" aria-label={photo} />}
+      {photo && <div className={`hero-photo ${photo.of}`} role="img" aria-label={photo.label} />}
       <div className={`wrap${aside ? " grid2" : ""}`}>{text}{aside}</div>
       {below}
     </header>

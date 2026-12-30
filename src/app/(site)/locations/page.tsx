@@ -13,7 +13,7 @@ export default async function Locations() {
   const [facts, branches] = await Promise.all([getFacts(), getBranches()]);
   const hours = sharedHours(branches);
   return (
-    <>
+    <div className="flow">
       {branches.length > 0 && <JsonLd data={gyms(branches, facts.phone)} />}
       <PageHero crumb={<><Link href="/">Home</Link> / Locations</>} title={branches.length > 1 ? ["Find your", "branch"] : ["Find", "us"]}
         sub={branches.length > 1 ? "One standard in every branch." : "A strength gym in Bengaluru."}
@@ -32,6 +32,6 @@ export default async function Locations() {
           <TalkLine />
         </div>
       </section>
-    </>
+    </div>
   );
 }

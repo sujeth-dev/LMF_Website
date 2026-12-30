@@ -8,6 +8,7 @@ Newest first.
 - The coach slider is on Home only; other pages have a short strip.
 - Online and gym programs have their own tag, icon and picture.
 - Shorter pages: compact headings with facts beside them, tighter gaps, one footer with the social links, cards that swipe on phones.
+- About flows as one picture; the other pages except Home fade softly between sections.
 
 ## 29 Dec 2026: login by emailed code
 

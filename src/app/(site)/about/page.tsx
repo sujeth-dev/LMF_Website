@@ -21,7 +21,7 @@ export default async function About() {
             facts.google_rating && { value: `${facts.google_rating}★`, label: "Google rating" },
           ]} />
         }
-        photo="Dumbbells on the training floor"
+        photo={{ of: "dumbbells", label: "Dumbbells on the training floor" }}
         below={
           <figure className="wrap hero-mission">
             <small>Our mission</small>
