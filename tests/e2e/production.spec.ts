@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 import { expect, test } from "@playwright/test";
 
-const paths = ["/", "/gym-training", "/online-coaching", "/plans", "/about", "/locations", "/contact", "/health-disclaimer", "/programs/strength-training", "/programs/lean-fit"];
+const paths = ["/", "/gym-training", "/online-coaching", "/programs", "/about", "/locations", "/contact", "/health-disclaimer", "/programs/strength-training", "/programs/lean-fit"];
 
 test("production never shows an unconfirmed fact", async ({ page }) => {
   for (const path of paths) {

@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 30 Dec 2026: fewer repeats
+
+- Programs and Pricing are one page, `/programs`; `/plans` redirects.
+- The coach slider is on Home only; other pages have a short strip.
+
 ## 29 Dec 2026: login by emailed code
 
 - Email code login, its email design (`supabase/templates/login-code.html`) and migration `email_codes`.

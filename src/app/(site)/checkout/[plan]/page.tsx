@@ -32,7 +32,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
     <section className="band">
       <div className="wrap split">
         <div>
-          <div className="crumb"><Link href={`/online-coaching?program=${plan.program_slug}#plans`}>Plans</Link> / Checkout</div>
+          <div className="crumb"><Link href={`/programs?program=${plan.program_slug}#online`}>Programs</Link> / Checkout</div>
           <h1 style={{ fontSize: "clamp(34px,5vw,64px)", marginTop: 18 }}>{plan.name.split(",")[0]}.</h1>
           <p style={{ marginTop: 14, fontWeight: 700 }}>{months(plan.duration_months)} of online coaching</p>
           <ul className="for">{plan.inclusions.map((x) => <li key={x}>{x}</li>)}</ul>

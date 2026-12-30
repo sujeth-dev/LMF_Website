@@ -8,7 +8,7 @@ test("buy, pay, log in with Google, fill the profile, renew and upgrade", async 
   test.setTimeout(90_000);
   const p = person();
   // From the plan page to the summary.
-  await page.goto("/online-coaching?program=lean-fit");
+  await page.goto("/programs?program=lean-fit");
   await expect(page.getByRole("link", { name: "Buy 3 months" })).toHaveAttribute("href", "/checkout/lean-fit-3-month");
   await page.goto("/programs/lean-fit");
   await page.getByRole("link", { name: "Buy this program" }).click();

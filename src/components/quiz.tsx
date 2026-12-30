@@ -37,7 +37,10 @@ export function Quiz() {
       <div className="qnav">
         <button className="pill sm" type="button" disabled={i === 0} onClick={() => setI(i - 1)}>Back</button>
         {done ? (
-          <Link className="pill sm red" href={`/online-coaching?program=${program.slug}#coach`}>Talk to a coach</Link>
+          <>
+            <Link className="pill sm" href={`/programs?program=${program.slug}#online`}>See prices</Link>
+            <Link className="pill sm red" href={`/online-coaching?program=${program.slug}#coach`}>Talk to a coach</Link>
+          </>
         ) : (
           <button className="pill sm red" type="button" onClick={() => setI(i + 1)}>Next</button>
         )}

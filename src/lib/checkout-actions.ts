@@ -109,7 +109,7 @@ export async function checkout(planSlug: string, linkId: string | null, previous
 export async function sendTestPayment(orderId: string, type: "paid" | "failed" | "pending") {
   const payments = testPayments();
   const order = payments && (await getOrder(orderId));
-  if (!order?.provider_order_id || order.provider !== "dummy" || !["paid", "failed", "pending"].includes(type)) redirect("/plans");
+  if (!order?.provider_order_id || order.provider !== "dummy" || !["paid", "failed", "pending"].includes(type)) redirect("/programs");
   // A paid order stays paid, so the page says why the button changed nothing.
   if (order.status === "paid") redirect(`/checkout/result/${order.id}?again=1`);
   const setup = await getCheckout();
@@ -131,7 +131,7 @@ export async function sendTestPayment(orderId: string, type: "paid" | "failed" |
  */
 export async function confirmRazorpay(orderId: string, paymentId: string, signature: string) {
   const order = await getOrder(String(orderId));
-  if (!order) redirect("/plans");
+  if (!order) redirect("/programs");
   const razorpay = razorpayPayments();
   if (razorpay && order.provider === razorpay.id && order.provider_order_id && razorpay.verifyReturn(order.provider_order_id, String(paymentId), String(signature))) {
     try {

@@ -69,8 +69,18 @@ export function OnlinePlans({ plans, checkout }: { plans: Plan[]; checkout: bool
           </button>
         ))}
       </div>
-      <div className="plans c3" id="online-plans" role="tabpanel" aria-labelledby={`tab-${current.slug}`}>
-        <ProgramPlans plans={plans.filter((p) => p.program_slug === current.slug)} name={current.name} checkout={checkout} />
+      <div id="online-plans" role="tabpanel" aria-labelledby={`tab-${current.slug}`}>
+        <div className="about-program card">
+          <div>
+            <h3>{current.summary}</h3>
+            <p>{current.detail}</p>
+            <Link href={`/programs/${current.slug}`}>See how {current.name} works →</Link>
+          </div>
+          <div><small>Is this you?</small><ul>{current.forWho.map((x) => <li key={x}>{x}</li>)}</ul></div>
+        </div>
+        <div className="plans c3">
+          <ProgramPlans plans={plans.filter((p) => p.program_slug === current.slug)} name={current.name} checkout={checkout} />
+        </div>
       </div>
     </>
   );

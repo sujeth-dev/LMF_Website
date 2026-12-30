@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CoachStrip } from "@/components/coach-strip";
-import { Suspense } from "react";
 import { FaqList } from "@/components/faq-list";
 import { faqPage, JsonLd } from "@/lib/seo";
 import { LeadFormSection, TalkLine } from "@/components/lead-section";
 import { Icon, PageHero, Tape } from "@/components/parts";
-import { OnlinePlans } from "@/components/plans";
 import { ProgramCards } from "@/components/program-cards";
 import { Quiz } from "@/components/quiz";
 import { included } from "@/content/online";
 import { onlinePrograms } from "@/content/programs";
-import { PlanNotes } from "@/components/plan-notes";
-import { getCheckout } from "@/lib/checkout";
-import { getFaqs, getPlans } from "@/lib/data";
+import { getFaqs } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
 
 export const metadata: Metadata = {
@@ -22,8 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function OnlineCoaching() {
-  const [plans, faqs, checkout] = await Promise.all([getPlans(), getFaqs("online"), getCheckout()]);
-  const online = plans.filter((p) => p.type === "online");
+  const faqs = await getFaqs("online");
   const preview = showPlaceholders();
   return (
     <>
@@ -35,7 +30,7 @@ export default async function OnlineCoaching() {
       >
         <div className="ctas">
           <Link className="pill red" href="#quiz">Find my program</Link>
-          <Link className="pill" href={online.length ? "#plans" : "#coach"}>{online.length ? "See plans" : "Talk to a coach"}</Link>
+          <Link className="pill" href="/programs#online">Programs &amp; prices</Link>
         </div>
         {preview && (
           <div className="video card" role="img" aria-label="Placeholder for the how it works video">
@@ -90,15 +85,14 @@ export default async function OnlineCoaching() {
         </section>
       )}
 
-      {online.length > 0 && (
-        <section className="band ink" id="plans">
-          <div className="wrap">
-            <div className="sec-head"><div><div className="eyebrow">Plans</div><h2>Pick a program and a length.</h2></div></div>
-            <Suspense><OnlinePlans plans={online} checkout={!!checkout} /></Suspense>
-            <PlanNotes plans={online} />
+      <section className="band ink">
+        <div className="wrap">
+          <div className="ctaband card cta-gap">
+            <div><h2>Pick a program and a length.</h2><p>Compare every program and its price in one place.</p></div>
+            <Link className="pill red" href="/programs#online">See prices</Link>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       <section className="band" id="coach">
         <div className="wrap split">

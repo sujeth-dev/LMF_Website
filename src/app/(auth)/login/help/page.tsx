@@ -17,7 +17,7 @@ export default async function LoginHelpPage({ searchParams }: { searchParams: Pr
       <LoginTop />
       <div><h1>{title}</h1><p style={{ marginTop: 12 }}>{text}</p></div>
       <Link className="pill red block" href="/login">Try another login</Link>
-      <Link className="pill block" href="/online-coaching#plans">See online plans</Link>
+      <Link className="pill block" href="/programs#online">See online plans</Link>
       <LoginHelp />
     </div>
   );

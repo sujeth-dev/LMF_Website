@@ -67,6 +67,7 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D59 | A password login opens nothing, enforced in the database; ten guesses an hour per email or number | Somebody could register a password on another person's email before that person's first login |
 | D60 | The link in Supabase's standard email logs in too | Email login then works before anyone edits the email texts |
 | D61 | The coach slider sits on Home only; About, Gym Training and Online Coaching have a short "Meet your coaches" strip that leads there; program pages show no coaches | The same coaches on many pages felt repetitive (owner, 30 Dec 2026) |
+| D62 | One page, `/programs`, holds every program, membership and price; `/plans` redirects to it. Online Coaching and Gym Training link there instead of repeating prices; each program page keeps its own | Two menu items led to overlapping content (owner approved, 30 Dec 2026) |
 
 ## Assumptions to confirm
 

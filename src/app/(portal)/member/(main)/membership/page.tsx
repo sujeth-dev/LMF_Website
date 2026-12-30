@@ -63,7 +63,7 @@ export default async function MembershipPage() {
                 <Link key={p.id} className="opt" href={`/checkout/${p.slug}`}><small>{months(p.duration_months)}</small><b>{rupees(p.price_inr!)}</b></Link>
               ))}
             </div>
-            <p className="note2"><Link href="/online-coaching#plans">See every program</Link></p>
+            <p className="note2"><Link href="/programs#online">See every program</Link></p>
           </section>
         </div>
       )}

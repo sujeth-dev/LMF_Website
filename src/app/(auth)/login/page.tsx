@@ -23,7 +23,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
     <div className="lbox">
       <LoginTop />
       <LoginForm notice={error ? notices[error] : undefined} phone={phoneLoginOpen()} />
-      <p className="small">New to LMF? <Link href="/gym-training#book">Book a visit</Link> or <Link href="/online-coaching#plans">join online</Link>.</p>
+      <p className="small">New to LMF? <Link href="/gym-training#book">Book a visit</Link> or <Link href="/programs#online">join online</Link>.</p>
       <LoginHelp />
     </div>
   );

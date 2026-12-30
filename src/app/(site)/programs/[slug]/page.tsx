@@ -40,7 +40,7 @@ export default async function ProgramPage({ params }: Props) {
   return (
     <>
       <PageHero
-        crumb={<><Link href={gym ? "/#programs" : "/online-coaching#programs"}>Programs</Link> / {program.name}</>}
+        crumb={<><Link href="/programs">Programs</Link> / {program.name}</>}
         title={words}
         lead={program.summary}
         sub={program.detail}
@@ -49,7 +49,7 @@ export default async function ProgramPage({ params }: Props) {
         <div className="ctas">
           {canBuy && <Link className="pill red" href="#plans">Buy this program</Link>}
           <Link className={canBuy ? "pill" : "pill red"} href={gym ? "/gym-training#book" : talk}>{gym ? "Book a visit" : "Talk to a coach"}</Link>
-          {!canBuy && <Link className="pill" href={gym ? "/online-coaching" : lengths.length ? "#plans" : "/plans"}>{gym ? "Train it online" : "See plans"}</Link>}
+          {!canBuy && <Link className="pill" href={gym ? "/online-coaching" : lengths.length ? "#plans" : "/programs#online"}>{gym ? "Train it online" : "See plans"}</Link>}
         </div>
       </PageHero>
       <div className="wrap"><div className="facts">{facts.map(([k, v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}</div></div>

@@ -7,8 +7,7 @@ import { OpenNow } from "./open-now";
 const links = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/#programs", label: "Programs", match: ["/programs", "/gym-training", "/online-coaching"] },
-  { href: "/plans", label: "Pricing" },
+  { href: "/programs", label: "Programs & pricing", match: ["/programs", "/gym-training", "/online-coaching"] },
   { href: "/contact", label: "Contact" },
 ];
 

@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const pages = [
-  "/", "/gym-training", "/online-coaching", "/plans", "/about", "/locations", "/contact", "/health-disclaimer", "/terms",
+  "/", "/gym-training", "/online-coaching", "/programs", "/about", "/locations", "/contact", "/health-disclaimer", "/terms",
   "/programs/strength-training", "/programs/lean-fit", "/programs/bear-build", "/programs/model-fit", "/programs/athlete-fit", "/programs/longevity-fit",
 ];
 const sql = async (query: string) =>
@@ -103,6 +103,7 @@ test("the quiz suggests a program and the coach form keeps it", async ({ page })
   await page.getByRole("button", { name: "Build muscle" }).click();
   for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page.getByText("We suggest Bear Build.")).toBeVisible();
+  await expect(page.locator("#quiz").getByRole("link", { name: "See prices" })).toHaveAttribute("href", "/programs?program=bear-build#online");
   await page.locator("#quiz").getByRole("link", { name: "Talk to a coach" }).click();
   await expect(page.getByRole("combobox", { name: "Program" })).toHaveValue("bear-build");
   await page.getByLabel("Full name").fill("Coach Test");
@@ -146,12 +147,16 @@ test("menu, trainer filter, plan tabs and slider work", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/");
   await page.getByRole("button", { name: "Menu" }).click();
-  await page.locator("#navlinks").getByRole("link", { name: "Pricing" }).click();
-  await expect(page).toHaveURL("/plans");
+  await page.locator("#navlinks").getByRole("link", { name: "Programs & pricing" }).click();
+  await expect(page).toHaveURL("/programs");
   await expect(page.locator("#navlinks")).not.toHaveClass(/show/);
   await page.getByRole("tab", { name: "Lean Fit" }).press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Bear Build" })).toBeFocused();
   await expect(page.locator("#online-plans")).toContainText("Bear Build · 3 months");
+  await expect(page.locator("#online-plans")).toContainText("Add size and raw strength.");
+  await page.goto("/plans?program=model-fit#online");
+  await expect(page).toHaveURL("/programs?program=model-fit#online");
+  await expect(page.getByRole("tab", { name: "Model Fit" })).toHaveAttribute("aria-selected", "true");
   await page.goto("/programs/bear-build");
   await expect(page.getByText("Coaches for this program")).toHaveCount(0);
   for (const path of ["/about", "/gym-training", "/online-coaching"]) {
@@ -176,8 +181,9 @@ test("a price, timing and FAQ edited in the database reach the site without a de
   const [{ question }] = await sql("select question from faqs where section = 'online' order by sort limit 1");
   await edit(4321, "21:30", "Edited question?");
   await expect(async () => {
-    await page.goto("/gym-training");
+    await page.goto("/programs");
     await expect(page.getByText("₹4,321").first()).toBeVisible({ timeout: 500 });
+    await page.goto("/gym-training");
     await expect(page.locator(".phero")).toContainText("5 AM to 9:30 PM", { timeout: 500 });
     await page.goto("/online-coaching");
     await expect(page.getByText("Edited question?")).toBeVisible({ timeout: 500 });

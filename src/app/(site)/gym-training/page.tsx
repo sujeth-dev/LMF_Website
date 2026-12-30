@@ -3,8 +3,7 @@ import Link from "next/link";
 import { CoachStrip } from "@/components/coach-strip";
 import { LeadFormSection, TalkLine } from "@/components/lead-section";
 import { Icon, PageHero, Tape } from "@/components/parts";
-import { GymPlans } from "@/components/plans";
-import { getBranches, getFacts, getPlans } from "@/lib/data";
+import { getBranches, getFacts } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
 import { branchCount, hoursText, sharedHours } from "@/lib/format";
 
@@ -14,10 +13,9 @@ export const metadata: Metadata = {
 };
 
 export default async function GymTraining() {
-  const [facts, branches, plans] = await Promise.all([getFacts(), getBranches(), getPlans()]);
+  const [facts, branches] = await Promise.all([getFacts(), getBranches()]);
   const shared = sharedHours(branches);
   const hours = shared && hoursText(shared.opens, shared.closes);
-  const gym = plans.filter((p) => p.type === "gym");
   const lead = [branches.length > 1 && `${branchCount(branches.length)}.`, hours && `Open every day, ${hours}.`].filter(Boolean).join(" ");
   // Facilities come from the design and are not confirmed per branch yet.
   const facilities = [
@@ -35,7 +33,7 @@ export default async function GymTraining() {
       <PageHero crumb={<><Link href="/">Home</Link> / Gym training</>} title={["Train on", "the floor"]} lead={lead || "Strength training with a coach on the floor."}>
         <div className="ctas">
           <Link className="pill red" href="#book">Book a visit</Link>
-          {gym.length > 0 && <Link className="pill" href="#plans">See plans</Link>}
+          <Link className="pill" href="/programs#gym">See prices</Link>
         </div>
       </PageHero>
       <Tape words={[...branches.map((b) => b.name), "Coaches on the floor", hours ? "Open every day" : "Strength"]} />
@@ -79,22 +77,14 @@ export default async function GymTraining() {
 
       <CoachStrip />
 
-      {gym.length > 0 && (
-        <section className="band" id="plans">
-          <div className="wrap">
-            <div className="sec-head">
-              <div><div className="eyebrow">Membership plans and pricing</div><h2>Pick a length.<br />Show up.</h2></div>
-              <p>{[facts.contract_policy && `${facts.contract_policy}.`, hours && `Open every day, ${hours}.`].filter(Boolean).join(" ")}</p>
-            </div>
-            <GymPlans plans={gym} />
-            <div className="ptrow card">
-              <div><h3>Personal training</h3><p>One-on-one coaching, added to any plan. Price on enquiry.</p></div>
-              {facts.phone && <a className="pill" href={`tel:${facts.phone}`}>Call the desk</a>}
-            </div>
-            {gym.some((p) => p.is_placeholder) && <p className="fineprint">Prices are placeholders until LMF confirms them.</p>}
+      <section className="band">
+        <div className="wrap">
+          <div className="ctaband card cta-gap">
+            <div><h2>Pick a length. Show up.</h2><p>{facts.contract_policy ? `${facts.contract_policy}. ` : ""}Compare every membership in one place.</p></div>
+            <Link className="pill red" href="/programs#gym">See prices</Link>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </>
   );
 }

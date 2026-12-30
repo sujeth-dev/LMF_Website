@@ -59,7 +59,7 @@ export async function Footer() {
               <li><Link href="/gym-training">Gym training</Link></li>
               <li><Link href="/online-coaching">Online coaching</Link></li>
               <li><Link href="/programs/strength-training">Strength training</Link></li>
-              <li><Link href="/plans">Membership plans</Link></li>
+              <li><Link href="/programs">Programs &amp; pricing</Link></li>
               <li><Link href="/locations">Locations</Link></li>
               {loginOpen() && <><li><Link href="/login">Member login</Link></li><li><Link href="/login">Trainer and staff login</Link></li></>}
               <li><Link href="/health-disclaimer">Health disclaimer</Link></li>

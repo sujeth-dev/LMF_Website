@@ -4,6 +4,10 @@ const config: NextConfig = {
   poweredByHeader: false,
   // Vercel accepts at most 4.5 MB per request; files are limited to 4 MB.
   experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
+  // Pricing and programs became one page.
+  async redirects() {
+    return [{ source: "/plans", destination: "/programs", permanent: true }];
+  },
   async headers() {
     return [
       {

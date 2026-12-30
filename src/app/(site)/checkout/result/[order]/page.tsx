@@ -23,7 +23,7 @@ export default async function OrderResult({ params, searchParams }: { params: Pr
           <>
             <h1>You&apos;re<br />in<i>.</i></h1>
             <p className="lead">Payment received. Your plan is ready.</p>
-            {again && <p className="formnote" role="note">This order was already paid, so the test buttons no longer change it. To see a failed or pending payment, <Link href="/online-coaching#plans">start a new order</Link>.</p>}
+            {again && <p className="formnote" role="note">This order was already paid, so the test buttons no longer change it. To see a failed or pending payment, <Link href="/programs#online">start a new order</Link>.</p>}
             {own ? (
               <div className="ctas"><Link className="pill red" href="/member/membership">See your membership</Link></div>
             ) : (

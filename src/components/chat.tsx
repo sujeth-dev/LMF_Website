@@ -70,7 +70,7 @@ export function Chat({ role, phone, whatsapp }: Props) {
   const button = (name: ButtonName, entry: Entry) => {
     const wa = whatsappUrl(entry.whatsapp ?? whatsapp, "Hi LMF, I have a question.");
     switch (name) {
-      case "plans": return <Link key={name} className="pill sm" href="/plans">View plans</Link>;
+      case "plans": return <Link key={name} className="pill sm" href="/programs">View plans</Link>;
       case "login": return <Link key={name} className="pill sm" href="/login">Log in</Link>;
       case "renew": return <Link key={name} className="pill sm" href="/member/membership">Renew</Link>;
       case "enquire": return <button key={name} type="button" className="pill sm" onClick={() => setForm(true)}>Enquire</button>;

@@ -139,6 +139,7 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E6 | Real email on the hosted preview: the link logs in | ✅ by the owner, 30 Dec 2026 |
 | E7 | Real email on the hosted preview: the 6-digit code logs in | ⬜ needs the email text saved in Supabase |
 | E8 | The strips on About, Gym Training and Online Coaching lead to the coach slider on Home; its branch filter works; program pages show no coaches | ✅ |
+| E9 | Programs & pricing: tabs, prices and buying work; old `/plans` links arrive there with the program kept; the quiz leads to the suggested program's prices | ✅ |
 
 ## Critical cases
 

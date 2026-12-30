@@ -20,7 +20,7 @@ test("a visitor gets facts from the site, and a person when there is no answer",
   await openChat(page);
   await box(page).getByRole("button", { name: "Which plan is good for fat loss?" }).click();
   await expect(box(page).locator(".msg").last()).toHaveText(/Lean Fit is made for that\. 3 months is ₹3,333\.$/);
-  await expect(box(page).getByRole("link", { name: "View plans" })).toHaveAttribute("href", "/plans");
+  await expect(box(page).getByRole("link", { name: "View plans" })).toHaveAttribute("href", "/programs");
 
   // A price that is not on the site is stopped, and nobody sees it.
   await expect(await ask(page, "Any discount?")).toContainText("I don't have a confirmed answer");
@@ -40,7 +40,7 @@ test("a visitor gets facts from the site, and a person when there is no answer",
 });
 
 test("the visitor sends the enquiry, never the AI", async ({ page }) => {
-  await page.goto("/plans");
+  await page.goto("/programs");
   await openChat(page);
   const p = person();
   await ask(page, "Which plan is good for fat loss?");
