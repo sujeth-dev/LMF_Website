@@ -39,9 +39,9 @@ on conflict do nothing;
 insert into public.faqs (id, section, question, answer, sort, is_placeholder) values
   ('00000000-0000-4000-8000-000400000001', 'online', 'How does online coaching work?', 'You answer a short intake, your coach builds your plan, and you train on your own schedule. Your coach reviews your progress and updates the plan.', 1, true),
   ('00000000-0000-4000-8000-000400000002', 'online', 'Do I need a gym?', 'No. Plans can be written for home, a gym or both. Tell us what equipment you have.', 2, true),
-  ('00000000-0000-4000-8000-000400000003', 'online', 'How do check-ins happen?', 'Through the member portal and WhatsApp, on a schedule you agree with your coach.', 3, true),
+  ('00000000-0000-4000-8000-000400000003', 'online', 'How do check-ins happen?', 'Once a week, in the member portal. Your coach reads it, replies and updates your plan when it needs to change.', 3, true),
   ('00000000-0000-4000-8000-000400000004', 'online', 'Can I switch programs later?', 'Yes. Talk to your coach and they move you to the program that fits.', 4, true),
-  ('00000000-0000-4000-8000-000400000011', 'chat', 'How do I join online coaching?', 'Choose a program and length on the Plans page, enter your details, read and accept the health waiver, and pay.', 11, true),
+  ('00000000-0000-4000-8000-000400000011', 'chat', 'How do I join online coaching?', 'Choose a program and length on the Programs and pricing page, enter your details, read and accept the health waiver, and pay.', 11, true),
   ('00000000-0000-4000-8000-000400000012', 'chat', 'What happens after I pay?', 'Log in with the same email you paid with and fill in your profile. LMF then assigns your trainer, who writes your plan.', 12, true),
   ('00000000-0000-4000-8000-000400000013', 'chat', 'How do I join the gym?', 'Book a visit or send an enquiry on this website, and LMF contacts you.', 13, true),
   ('00000000-0000-4000-8000-000400000014', 'chat', 'I''m a beginner, can I join?', 'Yes. You tell us your training experience when you set up your profile, and your coach plans around it.', 14, true),

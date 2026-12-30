@@ -12,11 +12,11 @@ export async function submitLead(_: LeadState, form: FormData): Promise<LeadStat
   if (values.company) return { status: "saved" };
 
   const parsed = leadSchema.safeParse(values);
-  if (!parsed.success) {
-    const errors: LeadState["errors"] = {};
-    for (const issue of parsed.error.issues) errors[issue.path[0] as LeadField] ??= issue.message;
-    return { status: "invalid", errors, values };
-  }
+  const errors: LeadState["errors"] = {};
+  for (const issue of parsed.error?.issues ?? []) errors[issue.path[0] as LeadField] ??= issue.message;
+  if (values.must_pick === "branch_slug" && !values.branch_slug) errors.branch_slug = "Pick a branch.";
+  if (values.must_pick === "interest" && !values.interest) errors.interest = "Pick gym training or online coaching.";
+  if (!parsed.success || Object.keys(errors).length) return { status: "invalid", errors, values };
 
   const db = publicClient();
   if (!db) return { status: "error", values };

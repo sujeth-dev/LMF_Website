@@ -13,9 +13,9 @@ const questions = [
 /** Four questions; the goal picks the program. Answers stay in the browser. */
 export function Quiz() {
   const [i, setI] = useState(0);
-  const [answers, setAnswers] = useState<number[]>(questions.map(() => 0));
+  const [answers, setAnswers] = useState<(number | null)[]>(questions.map(() => null));
   const done = i >= questions.length;
-  const program = onlinePrograms[answers[0]];
+  const program = onlinePrograms[answers[0] ?? 0];
   const progress = done ? 100 : Math.round((i / questions.length) * 100);
   return (
     <div className="quiz card">
@@ -42,7 +42,8 @@ export function Quiz() {
             <Link className="pill sm red" href={`/online-coaching?program=${program.slug}#coach`}>Talk to a coach</Link>
           </>
         ) : (
-          <button className="pill sm red" type="button" onClick={() => setI(i + 1)}>Next</button>
+          // aria-disabled keeps the keyboard focus on the button from one question to the next.
+          <button className="pill sm red" type="button" aria-disabled={answers[i] === null} onClick={() => { if (answers[i] !== null) setI(i + 1); }}>Next</button>
         )}
       </div>
     </div>

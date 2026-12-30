@@ -15,7 +15,7 @@ const copy = {
   visit: { title: "Book a visit", button: "Request a visit", consent: "LMF can call or WhatsApp me about this visit.", done: "Visit requested." },
   enquiry: { title: "Send an enquiry", button: "Send enquiry", consent: "LMF can call or WhatsApp me about this enquiry.", done: "Enquiry sent." },
   chat: { title: "Send an enquiry", button: "Send enquiry", consent: "LMF can call or WhatsApp me about this enquiry.", done: "Enquiry sent." },
-  coach: { title: "Talk to a coach first", button: "Request a call", consent: "LMF can call or WhatsApp me about online coaching.", done: "Request sent." },
+  coach: { title: "Request a call", button: "Request a call", consent: "LMF can call or WhatsApp me about online coaching.", done: "Request sent." },
 };
 const visitGoals = ["Build strength", "Lose fat", "Build muscle", "Get fit for a sport"];
 const idle: LeadState = { status: "idle" };
@@ -59,18 +59,22 @@ export function LeadForm({ variant, branches, phone }: Props) {
   const error = (name: LeadField) =>
     state.errors?.[name] && <span className="err" id={`${uid}-${name}-error`}>{state.errors[name]}</span>;
   const choice = (name: LeadField, legend: string, options: { value: string; label: string }[]) => (
-    <fieldset className="fld">
-      <legend className="lb">{legend}</legend>
+    <fieldset className="fld" role="radiogroup" tabIndex={-1} aria-labelledby={`${uid}-${name}-legend`}
+      aria-invalid={state.errors?.[name] ? true : undefined} aria-describedby={state.errors?.[name] ? `${uid}-${name}-error` : undefined}>
+      <legend className="lb" id={`${uid}-${name}-legend`}>{legend}</legend>
       <div className="seg">
-        {options.map((o, i) => (
+        {options.map((o) => (
           <label key={o.value}>
-            <input type="radio" name={name} value={o.value} defaultChecked={v[name] ? v[name] === o.value : i === 0} />
+            <input type="radio" name={name} value={o.value} defaultChecked={v[name] === o.value} />
             <span>{o.label}</span>
           </label>
         ))}
       </div>
+      {error(name)}
     </fieldset>
   );
+  // Nothing is picked in advance, so LMF never gets an answer the visitor did not give.
+  const mustPick = variant === "visit" && branches.length > 1 ? "branch_slug" : variant === "enquiry" ? "interest" : "";
   const plain = (list: string[]) => list.map((x) => ({ value: x, label: x }));
 
   return (
@@ -80,6 +84,7 @@ export function LeadForm({ variant, branches, phone }: Props) {
       <input type="hidden" name="request_id" ref={requestId} defaultValue={v.request_id ?? ""} />
       <input type="hidden" name="source" value={variant === "coach" ? "coach_first" : variant === "chat" ? "chat" : "form"} />
       {!general && <input type="hidden" name="interest" value={variant === "visit" ? "gym" : "online"} />}
+      {mustPick && <input type="hidden" name="must_pick" value={mustPick} />}
       <div className="hp" aria-hidden="true">
         <label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
       </div>
@@ -107,7 +112,8 @@ export function LeadForm({ variant, branches, phone }: Props) {
       {variant === "visit" && (
         <div className="fld">
           <label htmlFor={`${uid}-goal`}>Your goal</label>
-          <select className="inp" {...bind("goal")} defaultValue={v.goal ?? visitGoals[0]}>
+          <select className="inp" {...bind("goal")} defaultValue={v.goal ?? ""}>
+            <option value="">Not sure yet</option>
             {visitGoals.map((g) => <option key={g}>{g}</option>)}
           </select>
         </div>
@@ -121,7 +127,7 @@ export function LeadForm({ variant, branches, phone }: Props) {
           </select>
         </div>
       )}
-      {!general && choice("preferred_time", variant === "visit" ? "Best time to visit" : "Best time to call", plain(["Morning", "Afternoon", "Evening"]))}
+      {!general && choice("preferred_time", variant === "visit" ? "Best time to visit (optional)" : "Best time to call (optional)", plain(["Morning", "Afternoon", "Evening"]))}
       {general && (
         <div className="fld">
           <label htmlFor={`${uid}-message`}>Your question (optional)</label>

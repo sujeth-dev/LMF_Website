@@ -4,9 +4,10 @@ import { CoachStrip } from "@/components/coach-strip";
 import { FaqList } from "@/components/faq-list";
 import { faqPage, JsonLd } from "@/lib/seo";
 import { LeadFormSection, TalkLine } from "@/components/lead-section";
-import { HeroFacts, Icon, PageHero, Tape } from "@/components/parts";
+import { Icon, PageHero, Tape } from "@/components/parts";
 import { ProgramCards } from "@/components/program-cards";
 import { Quiz } from "@/components/quiz";
+import { CheckInPhone } from "@/components/way";
 import { included } from "@/content/online";
 import { onlinePrograms } from "@/content/programs";
 import { getFaqs } from "@/lib/data";
@@ -28,11 +29,7 @@ export default async function OnlineCoaching() {
         title={["Coached", "anywhere"]}
         lead="A plan for your goal. A coach who checks your progress."
         sub="The same LMF coaches, the same standard, wherever you train. At home, at your gym or on the road."
-        aside={preview ? (
-          <div className="video card" role="img" aria-label="Placeholder for the how it works video">
-            <span className="play"><Icon name="play" /></span><span className="chip">How it works · video to come</span>
-          </div>
-        ) : <HeroFacts facts={[{ value: onlinePrograms.length, label: "programs" }, { value: "Weekly", label: "check-ins with your coach" }]} />}
+        aside={<div className="hero-phone"><CheckInPhone /></div>}
       >
         <div className="ctas">
           <Link className="pill red" href="#quiz">Find my program</Link>

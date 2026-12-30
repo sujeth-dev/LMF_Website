@@ -179,7 +179,6 @@ h2{font-size:clamp(28px,4vw,54px)}
 .phero .ctas{margin-top:20px}
 .phero:has(+.tape) .wrap{padding-bottom:clamp(56px,5.4vw,72px)}
 .band:not(.ink):has(>.wrap>.cta-gap){padding-top:0}
-.phero .video{margin-top:0;width:100%;aspect-ratio:16/8.4}
 .phero .dial{width:min(100%,240px)}
 .hfacts{display:flex;flex-wrap:wrap;row-gap:14px}
 .hfacts>div{flex:1 1 auto;min-width:max-content;display:grid;gap:8px;align-content:start;padding:4px clamp(14px,1.8vw,26px);border-left:1px solid rgba(154,161,169,.35)}
@@ -207,8 +206,6 @@ footer img{width:84px}
   .hfacts span{font-size:14px}
   .hfacts b{font-size:22px}
   .way-links{gap:10px}
-  .phero .video{aspect-ratio:16/7}
-  .phero .video .play{width:60px;height:60px}
   .way-links a{padding:14px 16px;gap:8px}
   /* Cards in one row that swipes, with the edge of the next one showing */
   .swipe,.plans.c3.swipe{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--gut);margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);scrollbar-width:none}
@@ -256,7 +253,6 @@ footer img{width:84px}
 /* Grey sections and steel headers fade in and out instead of starting at a line */
 .flow .band.ink{background:linear-gradient(180deg,var(--black),var(--ink2) 110px,var(--ink2) calc(100% - 110px),var(--black))}
 .sband{-webkit-mask-image:linear-gradient(180deg,transparent,#000 clamp(32px,4.2vw,60px),#000 calc(100% - 110px),transparent);mask-image:linear-gradient(180deg,transparent,#000 clamp(32px,4.2vw,60px),#000 calc(100% - 110px),transparent)}
-.flow .phero .video{border:0;background:radial-gradient(closest-side,rgba(154,161,169,.24),transparent)}
 /* The last band fades up from the footer in brushed steel */
 .flow .ctaband,.flow .team{background:none;border:0;border-radius:0;box-shadow:none;padding-inline:0}
 .flow .team{border-top:1px solid rgba(154,161,169,.3);padding-block:clamp(26px,3.4vw,44px) 0}
@@ -267,7 +263,7 @@ footer img{width:84px}
 .flow .ctaband h2{text-wrap:balance}
 .flow .ctaband{padding-block:clamp(20px,2.4vw,32px) 0}
 @media(max-width:760px){
-  .hero-photo.kettlebells{inset:0;width:auto;opacity:.45;background-position:center top;background-size:auto 130%;-webkit-mask-image:linear-gradient(180deg,transparent 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent 30%,#000 70%,transparent)}
+  .hero-photo.kettlebells{display:none}
   .flow .band .how3 article,.flow .band .how3 article:first-child{padding:16px 0;border-left:0;border-top:1px solid rgba(154,161,169,.22)}
   .flow .band .how3 article:first-child{border-top:0;padding-top:0}
 }
@@ -362,3 +358,11 @@ footer img{width:84px}
 .coach,.oc{box-shadow:0 12px 28px rgba(0,0,0,.36)}
 .tape .t{box-shadow:0 10px 22px rgba(0,0,0,.36)}
 .tape .run{animation-duration:66s}
+
+/* Online coaching heading: the check-in on a phone, fading out at the foot */
+.hero-phone{position:relative;height:230px;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+.hero-phone .phone{top:0}
+@media(max-width:900px){.hero-phone{display:none}}
+.steps.plain div{grid-template-columns:minmax(0,1fr)}
+.pill[aria-disabled=true]{opacity:.55;cursor:default}
+.fld:focus{outline:none}

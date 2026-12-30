@@ -27,16 +27,16 @@ export default async function Contact() {
             <div className="eyebrow">Contact</div>
             <h2>One question. One answer.</h2>
             {branches.length > 0 && (
-              <div className="steps">
-                {branches.map((b, i) => (
+              <div className="steps plain">
+                {branches.map((b) => (
                   <div key={b.id}>
-                    <b>0{i + 1}</b><h3>{b.name}</h3>
+                    <h3>{b.name}</h3>
                     <p>{b.area}. {hoursText(b.opens_at, b.closes_at)}. <a href={directionsUrl(b.maps_query)} target="_blank" rel="noopener noreferrer">Directions</a></p>
                   </div>
                 ))}
               </div>
             )}
-            <TalkLine />
+            <TalkLine phone={false} />
           </div>
           <LeadFormSection variant="enquiry" />
         </div>

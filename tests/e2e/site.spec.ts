@@ -67,9 +67,13 @@ test("book a visit saves one lead, even when sent twice", async ({ page }) => {
   await page.goto("/gym-training");
   await page.getByLabel("Full name").fill("Visit Test");
   await page.getByLabel("Mobile number").fill(phone);
+  await expect(page.locator("#book input[type=radio]:checked")).toHaveCount(0);
+  await page.getByRole("button", { name: "Request a visit" }).click();
+  await expect(page.getByText("Pick a branch.")).toBeVisible();
   await page.getByLabel("HRBR Layout").check();
   await page.getByLabel("Evening").check();
   await page.getByRole("button", { name: "Request a visit" }).click();
+  await expect(page.getByText("Pick a branch.")).toHaveCount(0);
   await expect(page.getByText("Tick the box so we can contact you.")).toBeVisible();
   await expect(page.getByLabel("Full name")).toHaveValue("Visit Test");
   await expect(page.getByLabel("HRBR Layout")).toBeChecked();
@@ -86,6 +90,8 @@ test("an enquiry is saved with its message", async ({ page }) => {
   await page.goto("/contact");
   await page.getByLabel("Full name").fill("Enquiry Test");
   await page.getByLabel("Mobile number").fill(phone);
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(page.getByText("Pick gym training or online coaching.")).toBeVisible();
   await page.getByLabel("Online coaching").check();
   await page.getByLabel("Your question").fill("O'Brien; drop table leads; --");
   await page.getByRole("checkbox").check();
@@ -100,8 +106,12 @@ test("the quiz suggests a program and the coach form keeps it", async ({ page })
   const phone = unique();
   await from(page);
   await page.goto("/online-coaching");
-  await page.getByRole("button", { name: "Build muscle" }).click();
-  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Next", exact: true }).click();
+  const next = page.getByRole("button", { name: "Next", exact: true });
+  await expect(next).toBeDisabled();
+  for (const answer of ["Build muscle", "Under a year", "At home", "3 to 4"]) {
+    await page.getByRole("button", { name: answer, exact: true }).click();
+    await next.click();
+  }
   await expect(page.getByText("We suggest Bear Build.")).toBeVisible();
   await expect(page.locator("#quiz").getByRole("link", { name: "See prices" })).toHaveAttribute("href", "/programs?program=bear-build#online");
   await page.locator("#quiz").getByRole("link", { name: "Talk to a coach" }).click();
@@ -135,6 +145,7 @@ test("repeat enquiries from one number are limited, with a number to call", asyn
   for (let i = 0; i < 4; i++) {
     await page.goto("/contact");
     await page.getByLabel("Full name").fill("Repeat Test");
+    await page.getByLabel("Gym training").check();
     await page.getByLabel("Mobile number").fill(phone);
     await page.getByRole("checkbox").check();
     await page.getByRole("button", { name: "Send enquiry" }).click();

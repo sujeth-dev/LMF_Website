@@ -60,12 +60,12 @@ export const faqs: Faq[] = [
   ...answers("online", 1, [
     ["How does online coaching work?", "You answer a short intake, your coach builds your plan, and you train on your own schedule. Your coach reviews your progress and updates the plan."],
     ["Do I need a gym?", "No. Plans can be written for home, a gym or both. Tell us what equipment you have."],
-    ["How do check-ins happen?", "Through the member portal and WhatsApp, on a schedule you agree with your coach."],
+    ["How do check-ins happen?", "Once a week, in the member portal. Your coach reads it, replies and updates your plan when it needs to change."],
     ["Can I switch programs later?", "Yes. Talk to your coach and they move you to the program that fits."],
   ]),
   // Answered by the chat only. They describe how this website works; LMF still has to approve the wording.
   ...answers("chat", 11, [
-    ["How do I join online coaching?", "Choose a program and length on the Plans page, enter your details, read and accept the health waiver, and pay."],
+    ["How do I join online coaching?", "Choose a program and length on the Programs and pricing page, enter your details, read and accept the health waiver, and pay."],
     ["What happens after I pay?", "Log in with the same email you paid with and fill in your profile. LMF then assigns your trainer, who writes your plan."],
     ["How do I join the gym?", "Book a visit or send an enquiry on this website, and LMF contacts you."],
     ["I'm a beginner, can I join?", "Yes. You tell us your training experience when you set up your profile, and your coach plans around it."],

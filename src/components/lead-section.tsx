@@ -17,16 +17,18 @@ export async function LeadFormSection({ variant }: { variant: "visit" | "enquiry
   );
 }
 
-export async function TalkLine() {
+/** `phone={false}` where the page already shows the number. */
+export async function TalkLine({ phone = true }: { phone?: boolean }) {
   const facts = await getFacts();
   const wa = whatsappUrl(facts.whatsapp, "Hi LMF, I would like to know more.");
-  if (!facts.phone && !wa) return null;
+  const number = phone ? facts.phone : null;
+  if (!number && !wa) return null;
   return (
     <p className="talk">
       Prefer to talk?{" "}
-      {facts.phone && <a href={`tel:${facts.phone}`}>Call {displayPhone(facts.phone)}</a>}
-      {facts.phone && wa && " or "}
-      {wa && <a href={wa} target="_blank" rel="noopener noreferrer">message on WhatsApp</a>}
+      {number && <a href={`tel:${number}`}>Call {displayPhone(number)}</a>}
+      {number && wa && " or "}
+      {wa && <a href={wa} target="_blank" rel="noopener noreferrer">{number ? "message" : "Message"} on WhatsApp</a>}
     </p>
   );
 }

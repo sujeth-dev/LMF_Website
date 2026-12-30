@@ -163,7 +163,7 @@ export default async function Home() {
             </div>
           </div>
           <div className="wrap">
-            {knownMap && <div className="map card"><BranchMapArt /><span className="cap">Map is stylised · pins open Google Maps</span></div>}
+            {knownMap && <div className="map card"><BranchMapArt /><span className="cap">Tap a pin for directions</span></div>}
             <div className={knownMap ? undefined : "lift"}><BranchCards branches={branches} phone={facts.phone} /></div>
           </div>
         </section>

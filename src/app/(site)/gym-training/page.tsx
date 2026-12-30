@@ -23,9 +23,9 @@ export default async function GymTraining() {
     ["cardio", "Cardio zone", "Treadmills, bikes, rowers"],
     ["kettlebell", "Functional area", "Turf, kettlebells, sleds"],
     ["coach", "Coaches on the floor", "Every session, both branches"],
-    ["water", "Steam room", "Branch to be confirmed"],
+    ["water", "Steam room", "Call to check your branch"],
     ["locker", "Lockers and changing rooms", "Showers on site"],
-    ["hours", "Open every day", hours ?? "Timings to be confirmed"],
+    ["hours", "Open every day", hours ?? "Call for timings"],
   ];
   return (
     <div className="flow">
@@ -76,8 +76,8 @@ export default async function GymTraining() {
             </div>
             <div className="bento">
               <div className="ph photo" role="img" aria-label="Kettlebells on the strength floor"><span>Strength floor</span></div>
-              <div className="ph" role="img" aria-label="Cardio zone photo placeholder"><span>Cardio zone · photo</span></div>
-              <div className="ph" role="img" aria-label="Changing rooms photo placeholder"><span>Changing rooms · photo</span></div>
+              <div className="ph" role="img" aria-label="Cardio zone photo placeholder"><span>Cardio zone</span></div>
+              <div className="ph" role="img" aria-label="Changing rooms photo placeholder"><span>Changing rooms</span></div>
             </div>
           </div>
         </section>

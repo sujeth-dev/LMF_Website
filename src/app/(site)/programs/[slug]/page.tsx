@@ -50,6 +50,7 @@ export default async function ProgramPage({ params }: Props) {
         <div className="ctas">
           {canBuy && <Link className="pill red" href="#plans">Buy this program</Link>}
           <Link className={canBuy ? "pill" : "pill red"} href={gym ? "/gym-training#book" : talk}>{gym ? "Book a visit" : "Talk to a coach"}</Link>
+          {gym && <Link className="pill" href="/programs#gym">See gym prices</Link>}
           {!canBuy && <Link className="pill" href={gym ? "/online-coaching" : lengths.length ? "#plans" : "/programs#online"}>{gym ? "Train it online" : "See plans"}</Link>}
         </div>
       </PageHero>
