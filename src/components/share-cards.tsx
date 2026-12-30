@@ -5,7 +5,7 @@ import { toast } from "./action-form";
 export type Lift = { name: string; first: number; best: number };
 export type ShareData = {
   name: string; program: string;
-  week?: { range: string; done: number; planned: number; days: { name: string; plates: number; done: boolean; rest: boolean }[] };
+  week?: { range: string; done: number; planned: number; days: { name: string; done: boolean; rest: boolean }[] };
   lifts: Lift[];
   plan?: { days: { name: string; title: string }[] };
   journey?: { workouts: number; weeks: number; weight?: string };
@@ -14,7 +14,7 @@ export type CardKind = "week" | "best" | "plan" | "journey";
 type Look = { kind: CardKind; lift: string; tall: boolean; name: boolean; weight: boolean; photo: ImageBitmap | null };
 
 const titles: Record<CardKind, string> = { week: "This week", best: "Best lift", plan: "My plan", journey: "My progress" };
-const [white, black, red, steel, graphite] = ["#F4F5F6", "#0B0B0C", "#D9201B", "#B4BAC0", "#353839"];
+const [white, black, red, steel] = ["#F4F5F6", "#0B0B0C", "#D9201B", "#B4BAC0"];
 const W = 1080;
 
 /** Pictures the member can post. Drawn on their own phone: nothing, not even their photo, is sent to LMF. */
@@ -126,10 +126,6 @@ function draw(canvas: HTMLCanvasElement, art: Art, data: ShareData, look: Look) 
       }
     }
   };
-  const slab = (x: number, y: number, w: number, h: number, fill: string | null) => {
-    c.beginPath(); c.roundRect(x, y, w, h, Math.min(8, h / 3));
-    if (fill) { c.fillStyle = fill; c.fill(); } else { c.strokeStyle = "#8A9199"; c.lineWidth = 3; c.stroke(); }
-  };
   /** A weight plate seen from the front, cut by the edge of the card. */
   const plate = (x: number, y: number, r: number) => {
     const ring = (radius: number, fill: string | CanvasGradient) => { c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2); c.fillStyle = fill; c.fill(); };
@@ -169,12 +165,14 @@ function draw(canvas: HTMLCanvasElement, art: Art, data: ShareData, look: Look) 
     y += look.tall ? 260 : 200;
     title(w.done === 1 ? "workout this week" : "workouts this week", pad, y, look.tall ? 82 : 66, W - pad * 2);
     const floor = end - (look.tall ? 230 : 170);
-    const gap = 18, cw = (W - pad * 2 - gap * 6) / 7, h = look.tall ? 50 : 30;
+    const step = (W - pad * 2) / 7, r = 50;
     w.days.forEach((d, i) => {
-      const x = pad + i * (cw + gap);
-      if (!d.rest) for (let n = 0; n < Math.min(8, Math.max(1, d.plates)); n++) slab(x, floor - (n + 1) * (h + 9), cw, h, d.done ? white : null);
-      c.fillStyle = graphite; c.fillRect(x, floor, cw, 4);
-      text(d.name, x + cw / 2, floor + 50, 34, { align: "center", color: d.done ? white : steel });
+      const x = pad + step * (i + 0.5), y = floor - r;
+      c.beginPath();
+      if (d.rest) { c.fillStyle = steel; c.fillRect(x - 14, y - 2, 28, 4); }
+      else { c.arc(x, y, r - 2, 0, Math.PI * 2); if (d.done) { c.fillStyle = white; c.fill(); } else { c.strokeStyle = "#8A9199"; c.lineWidth = 4; c.stroke(); } }
+      if (d.done) { c.beginPath(); c.moveTo(x - 20, y + 1); c.lineTo(x - 6, y + 15); c.lineTo(x + 21, y - 14); c.strokeStyle = black; c.lineWidth = 9; c.lineCap = c.lineJoin = "round"; c.stroke(); }
+      text(d.name, x, floor + 50, 34, { align: "center", color: d.done ? white : steel });
     });
     foot(all ? `Every workout done, ${w.range}` : w.range);
   } else if (look.kind === "plan") {
@@ -192,16 +190,11 @@ function draw(canvas: HTMLCanvasElement, art: Art, data: ShareData, look: Look) 
     const j = data.journey!;
     const rows: [string, string][] = [[String(j.workouts), j.workouts === 1 ? "workout" : "workouts"], [String(j.weeks), j.weeks === 1 ? "week" : "weeks"]];
     if (look.weight && j.weight) rows.push(j.weight.split(" kg ").length === 2 ? [j.weight.split(" ")[0], `kg ${j.weight.split(" ")[2]}`] : ["0", "kg change"]);
-    const size = look.tall ? (rows.length > 2 ? 270 : 330) : rows.length > 2 ? 180 : 240;
+    const size = look.tall ? (rows.length > 2 ? 280 : 380) : rows.length > 2 ? 185 : 270;
     let y = from + size + (look.tall ? 70 : 20);
-    // One plate for every workout, up the right side.
-    const floor = end, n = Math.min(j.workouts, 60), room = floor - from - 60;
-    const pitch = Math.min(look.tall ? 44 : 34, room / n);
-    for (let k = 0; k < n; k++) slab(W - pad - 250, floor - (k + 1) * pitch, 250, pitch * 0.76, k === n - 1 ? red : white);
-    const wide = W - pad * 2 - 300;
     for (const [value, label] of rows) {
-      text(value, pad - 8, y, size, { disp: true, max: wide });
-      text(label.toUpperCase(), pad, y + size * 0.32, size * 0.23, { disp: true, color: steel, max: wide });
+      text(value, pad - 8, y, size, { disp: true, max: W - pad * 2 });
+      text(label.toUpperCase(), pad, y + size * 0.32, size * 0.23, { disp: true, color: steel });
       y += size * 1.5;
     }
     foot(data.program);

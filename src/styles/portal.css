@@ -158,7 +158,7 @@ details[open]>summary{margin-bottom:14px}
   .tbl{min-width:600px}
 }
 
-/* The week: seven stacks of plates, the chosen day below. Sized by its own box, since the trainer sees it in a column. */
+/* The week: seven dates, the chosen day below. Sized by its own box, since the trainer sees it in a column. */
 .wks{container-type:inline-size;display:grid;gap:18px}
 .wkhome{margin:28px 0 18px}
 .wksh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
@@ -166,27 +166,22 @@ details[open]>summary{margin-bottom:14px}
 .wksh h2,.wksh b{font:800 clamp(22px,2.4vw,32px)/1 var(--disp);letter-spacing:-.02em}
 .wksh p{text-align:right;flex:none}
 .wksh span{font-size:15px;color:var(--steel)}
-.plates{display:flex;flex-direction:column-reverse;gap:3px;height:85px;width:100%}
-.plates i{height:8px;border-radius:2px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--plate,#6B7178)}
-.plates .on{background:var(--ink,var(--white));box-shadow:none}
-.wkrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.wkrow button{--ink:var(--white);--soft:#A9AFB6;--face:#1F2123;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px;border-radius:14px;border:1.5px solid rgba(154,161,169,.3);background:var(--face);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s}
-.wkrow button:hover{border-color:var(--steel)}
-.wkrow .rest{--face:transparent;border-color:var(--line-soft)}
-.wkrow .today{border-color:var(--red)}
-.wkrow [aria-pressed=true]{--ink:var(--black);--soft:#45494C;--face:var(--white);border-color:var(--white)}
-.wkrow .dt{font-size:14px;font-weight:600;line-height:24px;color:var(--soft)}
-.wkrow .dt b{font-weight:600}
-.wkrow strong{font-size:16px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.wkrow em{margin-top:auto;min-height:20px;font-style:normal;font-size:14px;font-weight:600;color:var(--soft)}
-.mk{position:absolute;top:14px;right:12px;width:24px;height:24px;fill:none;stroke:var(--soft);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.mk path{stroke-width:2}
-.left .mk circle{stroke-dasharray:3 3}
-.rest .mk circle{stroke:none}
-.done .mk circle{fill:var(--ink);stroke:var(--ink)}
-.done .mk path{stroke:var(--face)}
-.today .mk circle{fill:var(--red);stroke:var(--red)}
-.today .mk path{stroke:#fff;stroke-width:7}
+.wkrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wkrow button{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0;padding:14px 6px;border:0;border-radius:14px;background:none;color:#C9CDD2;font-size:15px;cursor:pointer;transition:background .2s}
+.wkrow button:hover{background:rgba(53,56,57,.4)}
+.wkrow [aria-pressed=true]{background:var(--ink4);color:var(--white)}
+.wkrow strong{font-size:15px;font-weight:600;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.wkrow .rest strong{color:var(--steel)}
+.ring{position:relative;display:grid;place-items:center;width:48px;height:48px;flex:none}
+.ring svg{position:absolute;inset:0;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ring b{position:relative;font-size:18px;color:var(--white)}
+.ring circle{stroke:#6B7178}
+.ring .part{stroke:var(--white);stroke-width:4;transform:rotate(-90deg);transform-origin:center;transition:stroke-dasharray .3s}
+.rest .ring circle{stroke:none}
+.rest .ring b{color:var(--steel);font-weight:500}
+.today .ring circle:first-child{fill:var(--red);stroke:var(--red)}
+.done .ring circle{fill:var(--white);stroke:var(--white)}
+.ring path{stroke:var(--black);stroke-width:4}
 .wkday{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px 48px;padding:26px 28px;background:linear-gradient(160deg,var(--ink4),var(--ink3) 60%)}
 .wkt{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .wkt small{font-size:15px;color:var(--steel)}
@@ -210,15 +205,11 @@ details[open]>summary{margin-bottom:14px}
 .wkkg{flex:none;display:flex;align-items:center;gap:8px;color:var(--steel)}
 .wkkg .inp{width:84px;min-height:48px;padding:0 10px;text-align:center;font:700 18px var(--body)}
 @container (max-width:820px){
-  .wkrow{gap:5px}
-  .wkrow button{align-items:center;gap:8px;padding:11px 5px;border-radius:13px}
-  .wkrow .dt{display:grid;justify-items:center;gap:4px;font-size:13px;line-height:1.2}
-  .wkrow .dt b{font:800 16px/1.1 var(--disp);color:var(--ink)}
-  .wkrow .plates{height:59px;gap:2px}
-  .wkrow .plates i{height:5.6px}
-  .mk{position:static}
+  .wkrow{gap:0}
+  .wkrow button{gap:8px;padding:10px 0}
+  .ring{width:42px;height:42px}
   /* The names are in the card below; screen readers still hear them here. */
-  .wkrow strong,.wkrow em{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%)}
+  .wkrow strong{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .wkday{grid-template-columns:minmax(0,1fr);padding:20px 18px}
   /* On a phone the button comes after the exercises, where the workout ends. */
   .wkday:not(.fin) .wkt{display:contents}
@@ -243,7 +234,6 @@ details[open]>summary{margin-bottom:14px}
 .pdays header>div{min-width:0}
 .pdays header small{font-size:14px;color:var(--steel)}
 .pdays h3{margin-top:6px;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
-.pdays .plates{flex:none;width:56px;height:auto}
 .pdays ul{list-style:none;margin:0;padding:0}
 .pdays li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:11px 0;border-top:1px solid rgba(154,161,169,.16)}
 .pdays li span{font-weight:600;overflow-wrap:anywhere}
@@ -296,9 +286,8 @@ details[open]>summary{margin-bottom:14px}
 .wkhist{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;text-align:center}
 .wkhist>div{display:grid;gap:8px;color:var(--steel);font-size:13px}
 .wkhist b{color:var(--white);font-size:16px}
-.wkhist .plates{--ink:#A9AFB6;height:150px;gap:4px}
-.wkhist .plates i{height:15px}
-.wkhist .now .plates{--ink:var(--red)}
+.wkhist i{display:block;border-radius:4px 4px 0 0;background:#A9AFB6}
+.wkhist .now i{background:var(--red)}
 
 /* Share cards */
 .shr{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px 48px;align-items:start}

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ActionForm } from "@/components/action-form";
 import { PhotoInput } from "@/components/photo-input";
 import { CheckInStory } from "@/components/check-in-story";
-import { Plates } from "@/components/plates";
 import { Top } from "@/components/portal-parts";
 import { requireMember } from "@/lib/auth";
 import { addDays, kg, longDate, plural, share, shortDate, today, weekOf, weightChange } from "@/lib/format";
@@ -63,7 +62,7 @@ export default async function Progress() {
         <section className="panel card">
           <h2 className="pl">Workouts each week</h2>
           <div className="wkhist" role="img" aria-label={`Workouts done: ${weeks.map((w) => `week of ${shortDate(w.from)} ${w.n}`).join(", ")}`}>
-            {weeks.map((w) => <div key={w.from} className={w.from === week ? "now" : ""}><b>{w.n}</b>{w.n > 0 ? <Plates total={w.n} filled={w.n} /> : <span className="plates" />}<span>{shortDate(w.from)}</span></div>)}
+            {weeks.map((w) => <div key={w.from} className={w.from === week ? "now" : ""}><b>{w.n}</b><i style={{ height: w.n * 18 }} /><span>{shortDate(w.from)}</span></div>)}
           </div>
           <p className="note2">{plural(logs.length, "workout")} finished in all.</p>
         </section>

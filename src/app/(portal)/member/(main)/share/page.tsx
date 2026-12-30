@@ -18,7 +18,7 @@ export default async function Share({ searchParams }: { searchParams: Promise<{ 
   const now = logs.filter((l) => l.week_start === week);
   const days = dayNames.map((name, i) => {
     const log = now.find((l) => l.day === i);
-    return { name, title: plan.days[i], plates: plan.exercises[i].length, done: !!log, rest: !plan.days[i] && !log };
+    return { name, title: plan.days[i], done: !!log, rest: !plan.days[i] && !log };
   });
   const training = days.filter((d) => d.title);
   const data: ShareData = {

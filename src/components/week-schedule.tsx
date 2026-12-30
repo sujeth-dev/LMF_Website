@@ -6,10 +6,8 @@ import { addDays, kg, shortDate, whatsappUrl } from "@/lib/format";
 import { lastOf, type WorkoutLog } from "@/lib/lifts";
 import { dayNames, dayStatus, fullDayNames, planWeeks, splitExercise, takesWeight, type DayStatus } from "@/lib/week-plan";
 import { toast } from "./action-form";
-import { Plates } from "./plates";
 
 const words: Record<DayStatus, string> = { done: "Done", today: "Today", next: "Coming up", left: "Still open", rest: "Rest" };
-const marks: Record<DayStatus, string> = { done: "M7.5 12.5l3 3 6-6.5", today: "M12 12h.01", next: "", left: "", rest: "M8 12h8" };
 
 type Props = {
   days: string[]; exercises: string[][];
@@ -30,7 +28,7 @@ type Props = {
   whatsapp?: string;
 };
 
-/** The week as seven stacks of plates. The chosen day opens below, ready to train from. */
+/** The week as seven dates. A ring fills as the exercises are ticked. The chosen day opens below, ready to train from. */
 export function WeekSchedule({ days, exercises, week, now, nth, logs, last, best, finish, undo, closed, trainer, whatsapp }: Props) {
   const id = useId();
   const [saved, setSaved] = useOptimistic(logs, (list, next: WorkoutLog | number) => (typeof next === "number" ? list.filter((l) => l.day !== next) : [...list, next]));
@@ -94,11 +92,10 @@ export function WeekSchedule({ days, exercises, week, now, nth, logs, last, best
       <div className="wkrow" role="group" aria-label="Days of this week">
         {all.map((d, i) => (
           <button key={d.date} type="button" className={d.status} aria-pressed={i === picked} aria-controls={`${id}-day`} onClick={() => setPicked(i)}>
-            <span className="dt"><span>{d.name}</span> <b>{Number(d.date.slice(8))}</b></span>
-            <Mark status={d.status} />
-            {d.status === "rest" ? <span className="plates" /> : <Plates total={d.lines.length} filled={d.filled} />}
+            <span>{d.name}</span>
+            <Ring date={Number(d.date.slice(8))} done={!!d.log} part={d.lines.length ? d.filled / d.lines.length : 0} />
             <strong>{d.title}</strong>
-            <em>{i === 6 && d.status === "rest" ? "Check-in" : d.status === "rest" ? "" : words[d.status]}</em>
+            {d.status !== "rest" && <em className="sr">{words[d.status]}</em>}
           </button>
         ))}
       </div>
@@ -146,8 +143,11 @@ export function WeekSchedule({ days, exercises, week, now, nth, logs, last, best
   );
 }
 
-const Mark = ({ status }: { status: DayStatus }) => (
-  <svg className="mk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" />{marks[status] && <path d={marks[status]} />}</svg>
+const Ring = ({ date, done, part }: { date: number; done: boolean; part: number }) => (
+  <span className="ring">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" />{!done && part > 0 && <circle className="part" cx="24" cy="24" r="22" pathLength={100} strokeDasharray={`${part * 100} 100`} />}{done && <path d="M16 24.5l5.5 5.5L32.5 18.5" />}</svg>
+    <b className={done ? "sr" : undefined}>{date}</b>
+  </span>
 );
 
 type Entry = { ok: boolean; kg: string };

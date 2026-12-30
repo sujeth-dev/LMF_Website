@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MealList } from "@/components/meal-list";
-import { Plates } from "@/components/plates";
 import { PlanFile, Tabs, Top } from "@/components/portal-parts";
 import { requireMember } from "@/lib/auth";
 import { addDays, kg, longDate, shortDate, today, weekOf } from "@/lib/format";
@@ -46,7 +45,7 @@ export default async function MyPlan({ searchParams }: { searchParams: Promise<{
         <div className="pdays">
           {training.map(({ i, title, lines }) => (
             <section key={i} className={`card ${i === current ? "now" : ""}`}>
-              <header><div><small>{fullDayNames[i]}{i === current && ", today"}</small><h3>{title}</h3></div><Plates total={lines.length} filled={lines.length} /></header>
+              <header><div><small>{fullDayNames[i]}{i === current && ", today"}</small><h3>{title}</h3></div></header>
               {lines.length > 0 && <ul>{lines.map(({ name, sets }, n) => { const w = lastOf(last, name); return <li key={n}><span>{name}</span><b>{sets}</b>{w !== undefined && <small>Last {kg(w)}</small>}</li>; })}</ul>}
               {i === current && <Link className="pill red sm" href="/member">Start this workout</Link>}
             </section>
