@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { FaqList } from "@/components/faq-list";
 import { faqPage, JsonLd } from "@/lib/seo";
 import { LeadFormSection, TalkLine } from "@/components/lead-section";
-import { OnlineCoaches } from "@/components/online-coaches";
 import { Icon, PageHero, Tape } from "@/components/parts";
 import { OnlinePlans } from "@/components/plans";
 import { ProgramCards } from "@/components/program-cards";
@@ -13,7 +12,7 @@ import { included } from "@/content/online";
 import { onlinePrograms } from "@/content/programs";
 import { PlanNotes } from "@/components/plan-notes";
 import { getCheckout } from "@/lib/checkout";
-import { getFaqs, getPlans } from "@/lib/data";
+import { getFaqs, getPlans, getTrainers } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
 
 export const metadata: Metadata = {
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default async function OnlineCoaching() {
-  const [plans, faqs, checkout] = await Promise.all([getPlans(), getFaqs("online"), getCheckout()]);
+  const [plans, faqs, trainers, checkout] = await Promise.all([getPlans(), getFaqs("online"), getTrainers(), getCheckout()]);
   const online = plans.filter((p) => p.type === "online");
   const preview = showPlaceholders();
   return (
@@ -72,8 +71,6 @@ export default async function OnlineCoaching() {
         </div>
       </section>
 
-      <OnlineCoaches />
-
       {preview && (
         <section className="band">
           <div className="wrap">
@@ -107,6 +104,7 @@ export default async function OnlineCoaching() {
             <h2>Talk to a coach first.</h2>
             <p style={{ marginTop: 18, color: "#C9CDD2", maxWidth: 420 }}>Tell us your goal. A coach calls you, answers your questions and suggests a program. No payment needed.</p>
             <TalkLine />
+            {trainers.length > 0 && <p className="talk"><Link href="/about#coaches">Meet the team</Link></p>}
           </div>
           <LeadFormSection variant="coach" />
         </div>

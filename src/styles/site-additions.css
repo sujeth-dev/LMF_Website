@@ -48,7 +48,17 @@ fieldset.fld legend{padding:0;margin-bottom:8px}
 .mapframe{margin-top:18px;aspect-ratio:16/8;width:100%;border:0;border-radius:14px;display:block;background:var(--ink2)}
 .cta-gap{margin-top:0}
 .feature-photo{min-height:clamp(260px,34vw,440px);background:var(--leak),url(/images/dumbbells-placeholder.webp) center/cover}
-.oc h3{overflow-wrap:anywhere}
+
+/* Home: a short way to the full team on About */
+.team{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,3.4vw,40px)}
+.team h2{font-size:clamp(24px,3vw,38px)}
+.team p{margin-top:10px;color:#DADDE0}
+.team .eyebrow{color:#DADDE0}
+.team .pill{justify-self:start}
+.faces{display:flex}
+.faces .ph{width:clamp(64px,7vw,92px);height:clamp(64px,7vw,92px);min-height:0;border-radius:50%;border:3px solid var(--ink2)}
+.faces .ph+.ph{margin-left:-20px}
+@media(max-width:900px){.team{grid-template-columns:minmax(0,1fr)}}
 
 /* v5 headlines ran off the side of phones */
 html{overflow-x:clip}
