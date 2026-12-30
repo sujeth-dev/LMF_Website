@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CoachCarousel } from "@/components/coach-carousel";
+import { CoachStrip } from "@/components/coach-strip";
 import { PageHero } from "@/components/parts";
-import { getBranches, getFacts, getTrainers } from "@/lib/data";
+import { getFacts } from "@/lib/data";
 
 export const metadata: Metadata = { title: "About", description: "LMF is a strength gym in Bengaluru built on iron and discipline." };
 
 export default async function About() {
-  const [facts, branches, trainers] = await Promise.all([getFacts(), getBranches(), getTrainers()]);
+  const facts = await getFacts();
   const years = facts.years_in_bengaluru?.replace("+", "");
   return (
     <>
@@ -31,11 +31,7 @@ export default async function About() {
           </div>
         </div>
       </section>
-      {trainers.length > 0 && (
-        <CoachCarousel trainers={trainers} branches={branches.map(({ id, name }) => ({ id, name }))}>
-          <div className="eyebrow">Meet your coaches</div><h2>Train with the<br />best trainers.</h2>
-        </CoachCarousel>
-      )}
+      <CoachStrip />
       <section className="band">
         <div className="wrap">
           <div className="ctaband card cta-gap">

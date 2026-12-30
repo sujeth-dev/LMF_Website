@@ -152,16 +152,17 @@ test("menu, trainer filter, plan tabs and slider work", async ({ page }) => {
   await page.getByRole("tab", { name: "Lean Fit" }).press("ArrowRight");
   await expect(page.getByRole("tab", { name: "Bear Build" })).toBeFocused();
   await expect(page.locator("#online-plans")).toContainText("Bear Build · 3 months");
-  await page.goto("/online-coaching");
-  await expect(page.locator("#coach").getByRole("link", { name: "Meet the team" })).toHaveAttribute("href", "/about#coaches");
-  await page.goto("/");
-  await expect(page.locator(".coach")).toHaveCount(0);
-  await page.getByRole("link", { name: "Meet the team" }).click();
-  await expect(page).toHaveURL("/about#coaches");
-  await expect(page.locator("#coaches")).toBeInViewport();
+  await page.goto("/programs/bear-build");
+  await expect(page.getByText("Coaches for this program")).toHaveCount(0);
+  for (const path of ["/about", "/gym-training", "/online-coaching"]) {
+    await page.goto(path);
+    await expect(page.locator(".coach")).toHaveCount(0);
+    await page.getByRole("link", { name: "Meet the team" }).click();
+    await expect(page).toHaveURL("/#coaches");
+    await expect(page.locator("#coaches")).toBeInViewport();
+  }
   await page.getByRole("button", { name: /^HRBR Layout · 3/ }).click();
   await expect(page.locator(".coach")).toHaveCount(3);
-  await page.goto("/");
   await page.getByRole("slider").fill("80");
   await expect(page.locator(".ba")).toHaveAttribute("style", /80%/);
 });

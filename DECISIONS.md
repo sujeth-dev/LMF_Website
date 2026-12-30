@@ -66,7 +66,7 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D58 | Text message codes stay built but hidden until `PHONE_LOGIN=on` | They need an SMS company and LMF's DLT approval; a box that sends nothing misleads people |
 | D59 | A password login opens nothing, enforced in the database; ten guesses an hour per email or number | Somebody could register a password on another person's email before that person's first login |
 | D60 | The link in Supabase's standard email logs in too | Email login then works before anyone edits the email texts |
-| D61 | The full coach section sits on About only; Home has a short strip that leads there, Online Coaching a link, and program pages keep their own coaches | The same slider on two pages felt repetitive (owner, 30 Dec 2026) |
+| D61 | The coach slider sits on Home only; About, Gym Training and Online Coaching have a short "Meet your coaches" strip that leads there; program pages show no coaches | The same coaches on many pages felt repetitive (owner, 30 Dec 2026) |
 
 ## Assumptions to confirm
 

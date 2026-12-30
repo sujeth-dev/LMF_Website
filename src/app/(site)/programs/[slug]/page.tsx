@@ -8,7 +8,7 @@ import { ProgramPlans } from "@/components/plans";
 import { onlinePrograms, programBySlug } from "@/content/programs";
 import { strengthTraining } from "@/content/strength-training";
 import { getCheckout } from "@/lib/checkout";
-import { getBranches, getPlans, getTrainers } from "@/lib/data";
+import { getBranches, getPlans } from "@/lib/data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,8 +27,7 @@ export default async function ProgramPage({ params }: Props) {
   const gym = slug === strengthTraining.slug;
   const program = gym ? strengthTraining : programBySlug(slug);
   if (!program) notFound();
-  const [branches, trainers, plans, checkout] = await Promise.all([getBranches(), getTrainers(), getPlans(), getCheckout()]);
-  const coaches = trainers.filter((t) => (gym ? t.is_manager : t.program_slugs.includes(slug))).slice(0, 2);
+  const [branches, plans, checkout] = await Promise.all([getBranches(), getPlans(), getCheckout()]);
   const lengths = plans.filter((p) => p.program_slug === slug);
   const canBuy = !gym && !!checkout && lengths.some((p) => p.price_inr);
   const words = program.name.split(" ");
@@ -98,22 +97,6 @@ export default async function ProgramPage({ params }: Props) {
 
       <section className="band">
         <div className="wrap">
-          {coaches.length > 0 && (
-            <>
-              <div className="split" style={{ alignItems: "center" }}>
-                <div><div className="eyebrow">Coaches for this program</div><h2>Coached by lifters.</h2></div>
-                <div className="cc-list">
-                  {coaches.map((c) => (
-                    <div className="cc card" key={c.id}>
-                      <div className="ph" role="img" aria-label={c.photo_path ? c.display_name : "Coach photo placeholder"} style={c.photo_path ? { background: `url(${c.photo_path}) center/cover` } : undefined} />
-                      <div><h3>{c.display_name}</h3><span>{c.title}</span></div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div style={{ height: 1, background: "var(--line)", margin: "clamp(40px,5vw,64px) 0" }} />
-            </>
-          )}
           <div className="eyebrow">More programs</div>
           <div className="more3">{others.map((p) => <Link className="card" key={p.slug} href={`/programs/${p.slug}`}>{p.name}</Link>)}</div>
           <div className="ctaband card">

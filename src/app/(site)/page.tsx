@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BranchMapArt, HeroBadgeArt } from "@/components/artwork";
 import { BeforeAfter } from "@/components/before-after";
 import { BranchCards } from "@/components/branch-cards";
+import { CoachCarousel } from "@/components/coach-carousel";
 import { Icon, PlateEdge, Tape } from "@/components/parts";
 import { getBranches, getFacts, getTrainers } from "@/lib/data";
 import { showPlaceholders } from "@/lib/env";
@@ -114,23 +115,9 @@ export default async function Home() {
       </section>
 
       {trainers.length > 0 && (
-        <section className="band" id="coaches">
-          <div className="wrap">
-            <div className="team steel card">
-              <div className="faces" aria-hidden="true">
-                {trainers.slice(0, 4).map((t) => (
-                  <div className="ph" key={t.id} style={t.photo_path ? { background: `url(${t.photo_path}) center/cover` } : undefined} />
-                ))}
-              </div>
-              <div>
-                <div className="eyebrow">Your coaches</div>
-                <h2>Know who trains you.</h2>
-                <p>See each coach’s experience and what they specialise in.</p>
-              </div>
-              <Link className="pill red" href="/about#coaches">Meet the team</Link>
-            </div>
-          </div>
-        </section>
+        <CoachCarousel trainers={trainers} branches={branches.map(({ id, name }) => ({ id, name }))}>
+          <div className="eyebrow">Meet your coaches</div><h2>Train with the<br />best trainers.</h2>
+        </CoachCarousel>
       )}
 
       {/* Results and reviews need written consent, so production shows none yet. */}

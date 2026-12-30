@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CoachStrip } from "@/components/coach-strip";
 import { LeadFormSection, TalkLine } from "@/components/lead-section";
 import { Icon, PageHero, Tape } from "@/components/parts";
 import { GymPlans } from "@/components/plans";
@@ -75,6 +76,8 @@ export default async function GymTraining() {
           </div>
         </section>
       )}
+
+      <CoachStrip />
 
       {gym.length > 0 && (
         <section className="band" id="plans">
