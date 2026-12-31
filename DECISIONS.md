@@ -82,6 +82,7 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D74 | A plan can start from a ready-made plan, the trainer's own, another client's, or blank. Exercises and foods are picked from a list; sets, reps and amounts are changed in place. A trainer's own ready-made plans are private to them, and notes are never copied |
 | D75 | The ready-made plans and lists in `src/lib/plan-library.ts` are samples written for testing. **Launch blocker:** an LMF trainer approves or replaces each one, diets above all, before members use them |
 | D76 | "Reviewed" became "answered": a check-in is finished by sending a reply or by marking it done without one. Quick replies are plain sentences the trainer sees and can change before sending; nothing is sent on its own |
+| D77 | The trainer's dashboard became "Today", a to-do list. A plan is due when a client has none or its four weeks are over. Renewals show from 7 days before the end to 7 days after. WhatsApp does not report back, so a message is ticked off when its button is pressed, on that device only, with an undo |
 
 ## Assumptions to confirm
 

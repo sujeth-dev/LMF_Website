@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 31 Dec 2026: the trainer's day
+
+- The trainer's first page is a list of what to do now: answer check-ins, write plans, ask for a missed check-in, talk about renewing. Each line says who, why, and has one button to the right place.
+- The four figures that stood there are on Attendance and My clients.
+
 ## 31 Dec 2026: answering check-ins
 
 - One check-in at a time, oldest first, with the weight change, workouts done, the client's words, the last reply and the photo beside the one before.

@@ -7,6 +7,7 @@ import { reportRange } from "../../src/lib/report-range";
 import { bestLifts, lastLifts, lastOf } from "../../src/lib/lifts";
 import { dayStatus, exerciseLines, planWeek, readDiet, readItem, readWeek, splitExercise, takesWeight, writeDiet, writeItem, writeWeek } from "../../src/lib/week-plan";
 import { exerciseList, foodList, readyPlans } from "../../src/lib/plan-library";
+import { toDo } from "../../src/lib/to-do";
 import writeXlsxFile from "write-excel-file/node";
 import type { Report } from "../../src/lib/admin";
 import type { ClientRow } from "../../src/lib/portal";
@@ -133,5 +134,28 @@ describe("plans made by picking", () => {
       for (const l of lines) expect(p.type === "workout" ? exercises : foods.concat("roti"), `${p.name}: ${l}`).toContain(readItem(p.type, l).name);
     }
     for (const [n, a] of Object.values(foodList).flat()) expect(readItem("diet", `${a} ${n}`)).toEqual({ name: n, sets: "", amount: a });
+  });
+});
+
+describe("the trainer's day", () => {
+  const now = "2026-12-31";
+  const client = (id: string, more: Partial<ClientRow> = {}) => ({ id, name: `${id} Rao`, phone: "+919800000000", status: "active", goal: "Lose fat", days_left: 40, ends_on: "2027-02-09", missed_last: false, last_check_in: null, ...more }) as ClientRow;
+  const plan = (client_id: string, type: "workout" | "diet", starts_on = "2026-12-28") => ({ client_id, type, starts_on });
+  const both = (id: string) => [plan(id, "workout"), plan(id, "diet")];
+  it("is empty when nothing is due", () => expect(toDo([client("Asha")], both("Asha"), [], now)).toEqual([]));
+  it("lists who, why and where, most urgent kind first", () => {
+    const groups = toDo(
+      [client("Asha"), client("Bala", { goal: null }), client("Chitra"), client("Dev"), client("Esha", { missed_last: true }), client("Farid", { missed_last: true, phone: null }), client("Gita", { days_left: 2, ends_on: "2027-01-02" }), client("Hari", { status: "ended", days_left: 0, ends_on: "2026-12-29" }), client("Indu", { status: "ended", days_left: 0, ends_on: "2026-12-01", missed_last: true }), client("Jaya", { status: "paused", missed_last: true })],
+      [...both("Asha"), plan("Chitra", "workout"), plan("Dev", "workout", "2026-11-30"), plan("Dev", "diet"), ...both("Esha"), ...both("Farid"), ...both("Gita")],
+      [{ id: "c1", client_id: "Asha", week_start: "2026-12-21" }], now,
+    );
+    expect(groups.map((g) => [g.title, ...g.tasks.map((t) => `${t.name}: ${t.why}: ${t.label}`)])).toEqual([
+      ["Answer check-ins", "Asha Rao: Week of 21 Dec: Answer"],
+      ["Write plans", "Bala Rao: No workout or diet plan yet. Profile not filled in: Write plan", "Chitra Rao: No diet plan yet: Write plan", "Dev Rao: 4-week plan is over: New plan"],
+      ["Ask for a missed check-in", "Esha Rao: None sent yet: Message", "Farid Rao: None sent yet: View client"],
+      ["Talk about renewing", "Hari Rao: Plan ended on 29 Dec: Message", "Gita Rao: Plan ends on 2 Jan: Message"],
+    ]);
+    expect(groups[1].tasks.map((t) => t.href)).toEqual(["/trainer/plans?client=Bala", "/trainer/plans?client=Chitra&view=diet", "/trainer/plans?client=Dev"]);
+    expect(groups[2].tasks[0].href).toMatch(/^https:\/\/wa\.me\/919800000000\?text=Hi%20Esha/);
   });
 });

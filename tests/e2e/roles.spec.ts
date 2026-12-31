@@ -62,7 +62,11 @@ test("sign-up to plan, check-in, pause and refund, through all three portals", a
   // Trainer sees this client, and writes both plans.
   const coach = await open(browser);
   await google(coach, t.email);
-  await expect(coach.getByRole("heading", { name: "Dashboard." })).toBeVisible();
+  await expect(coach.getByRole("heading", { name: "Today." })).toBeVisible();
+  // One new client, so one thing to do: write the plan.
+  await expect(coach.getByText("1 thing to do. Start at the top.")).toBeVisible();
+  await expect(coach.getByText("No workout or diet plan yet")).toBeVisible();
+  await expect(coach.getByRole("link", { name: `Write plan ${c.name}` })).toHaveAttribute("href", /^\/trainer\/plans\?client=/);
   await check(coach);
   await coach.getByRole("navigation", { name: "Trainer portal" }).getByRole("link", { name: "My clients" }).click();
   await check(coach);
@@ -227,7 +231,9 @@ test("sign-up to plan, check-in, pause and refund, through all three portals", a
   await check(client);
 
   // The trainer answers it with a quick reply and their own words. The client sees them.
-  await coach.goto("/trainer/check-ins");
+  await coach.goto("/trainer");
+  await expect(coach.getByText("1 thing to do. Start at the top.")).toBeVisible();
+  await coach.getByRole("link", { name: `Answer ${c.name}` }).click();
   await expect(coach.getByText("Slept well")).toBeVisible();
   await expect(coach.getByText("1 kg down")).toBeVisible();
   await expect(coach.getByRole("definition").filter({ hasText: /^2$/ })).toBeVisible(); // Two workouts that week.
@@ -272,6 +278,9 @@ test("sign-up to plan, check-in, pause and refund, through all three portals", a
   await reply.getByRole("textbox").fill("");
   await reply.getByRole("button", { name: "Mark done, no reply" }).click();
   await expect(coach.getByRole("heading", { name: "All done." })).toBeVisible();
+  await coach.goto("/trainer");
+  await expect(coach.getByText("Nothing left to do. New tasks show here.")).toBeVisible();
+  await check(coach);
   await coach.goto("/trainer/attendance");
   await expect(coach.getByRole("link", { name: c.name })).toBeVisible();
   await check(coach);
@@ -282,7 +291,7 @@ test("sign-up to plan, check-in, pause and refund, through all three portals", a
   const stranger = await open(browser);
   expect(new URL((await stranger.request.get(file, { maxRedirects: 0 })).headers().location, "http://x").pathname).toBe("/login");
   await google(stranger, other.email);
-  await expect(stranger.getByRole("heading", { name: "Dashboard." })).toBeVisible();
+  await expect(stranger.getByRole("heading", { name: "Today." })).toBeVisible();
   for (const path of [file, photoUrl]) expect((await stranger.request.get(path)).status()).toBe(404);
   expect((await stranger.goto(clientUrl))!.status()).toBe(404);
   await stranger.goto("/trainer/clients");
