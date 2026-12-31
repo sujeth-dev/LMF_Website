@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 31 Dec 2026: answering check-ins
+
+- One check-in at a time, oldest first, with the weight change, workouts done, the client's words, the last reply and the photo beside the one before.
+- Quick replies fill the box and can be changed. One button sends the reply, or marks it done with no reply, and opens the next.
+- Replies can be corrected under "Answered".
+
 ## 31 Dec 2026: trainers pick instead of typing
 
 - Five workout and six diet plans to start from, marked as samples until an LMF trainer approves them.

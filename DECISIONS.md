@@ -81,6 +81,7 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D73 | Share cards are drawn in the browser and nothing is uploaded. Body weight is off unless the member turns it on. No web address on the cards until LMF has its domain |
 | D74 | A plan can start from a ready-made plan, the trainer's own, another client's, or blank. Exercises and foods are picked from a list; sets, reps and amounts are changed in place. A trainer's own ready-made plans are private to them, and notes are never copied |
 | D75 | The ready-made plans and lists in `src/lib/plan-library.ts` are samples written for testing. **Launch blocker:** an LMF trainer approves or replaces each one, diets above all, before members use them |
+| D76 | "Reviewed" became "answered": a check-in is finished by sending a reply or by marking it done without one. Quick replies are plain sentences the trainer sees and can change before sending; nothing is sent on its own |
 
 ## Assumptions to confirm
 

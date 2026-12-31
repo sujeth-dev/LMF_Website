@@ -64,7 +64,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
             <p className="note2">Workout plan: {plans.workout ? `updated ${longDate(plans.workout.updated_at)}` : "not added yet"}. Diet plan: {plans.diet ? `updated ${longDate(plans.diet.updated_at)}` : "not added yet"}.</p>
           </section>
           <section className="panel card">
-            <div className="pl"><h2>Check-ins</h2><Link href="/trainer/check-ins">Review →</Link></div>
+            <div className="pl"><h2>Check-ins</h2>{checkIns.some((x) => !x.reviewed_at) && <Link href={`/trainer/check-ins?client=${c.id}`}>Answer →</Link>}</div>
             {checkIns.length ? checkIns.slice(0, 12).map((x) => <CheckInDetail key={x.id} checkIn={x} />) : <p className="soft">No check-ins yet.</p>}
           </section>
         </div>

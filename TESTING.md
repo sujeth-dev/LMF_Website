@@ -153,6 +153,7 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E20 | Share cards draw and save as a picture; the share sheet on a real phone | Drawing ✅, real phone still to check |
 | E21 | Trainer writes a plan day by day, copies another client's plan, and starts the next four weeks | ✅ |
 | E22 | Trainer starts from a ready-made plan, adds, changes, moves and removes exercises and foods by picking, and keeps, reuses and removes their own ready-made plan. Nobody else can read it | ✅ |
+| E23 | Trainer answers check-ins one by one: quick reply, own words, skip keeps what was typed, done without a reply, and a sent reply corrected; the client sees it | ✅ |
 
 ## Critical cases
 

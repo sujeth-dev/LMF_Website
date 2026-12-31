@@ -73,7 +73,7 @@ export async function reviewCheckIn(id: string, _: ActionState, form: FormData):
   const { data, error } = await (await portalDb()).from("check_ins").update({ trainer_note: note || null, reviewed_at: new Date().toISOString() }).eq("id", id).select("id");
   if (error || !data?.length) return failed;
   revalidatePath("/trainer", "layout");
-  return { ok: true, message: note ? "Reviewed. The client can see your note." : "Marked as reviewed." };
+  return { ok: true, message: note ? "Reply sent. The client can see it now." : "Marked as done." };
 }
 
 /** For a client who sent their weight some other way. */

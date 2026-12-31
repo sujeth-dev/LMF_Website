@@ -231,7 +231,7 @@ details[open]>summary{margin-bottom:14px}
 .plrows>li>button .none{color:var(--steel)}
 .plrows>li>button em{font-style:normal;font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:rgba(154,161,169,.5);text-underline-offset:3px}
 .plrows>li>div:not([hidden]){display:grid;gap:14px;padding:4px 0 22px}
-.tlink{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:#C9CDD2;font:400 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tlink{display:inline-flex;align-items:center;justify-self:start;min-height:44px;padding:0;border:0;background:none;color:#C9CDD2;font:400 15px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .plrows[hidden]{display:none}
 .plfrom{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;color:#DADDE0}
 .plfrom .tlink{font-size:inherit}
@@ -288,6 +288,44 @@ details[open]>summary{margin-bottom:14px}
   .plsave .pill{min-height:46px;padding:0 16px;font-size:15px}
   .plcell .pill{padding:0 12px;font-size:13px}
 }
+
+/* Trainer: answering check-ins */
+.rv{display:grid;gap:18px}
+.rvlist{display:flex;gap:10px;margin:0;padding:2px;list-style:none;overflow-x:auto}
+.rvlist li{flex:none}
+.rvlist button{display:grid;gap:2px;min-height:60px;padding:9px 16px;border:1px solid rgba(154,161,169,.3);border-radius:14px;background:none;color:var(--white);font:400 15px/1.35 var(--body);text-align:left;white-space:nowrap;cursor:pointer}
+.rvlist span{color:#C9CDD2}
+.rvlist [aria-pressed=true]{background:var(--white);border-color:var(--white);color:var(--black)}
+.rvlist [aria-pressed=true] span{color:var(--graphite)}
+.rv>section{display:grid;gap:20px;max-width:900px}
+.rvh{font:700 22px/1.25 var(--body);letter-spacing:0;text-transform:none;outline:none;overflow-wrap:anywhere}
+.rvtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:4px 20px}
+.rvtop p{margin-top:4px;color:#C9CDD2}
+.rvfacts{display:flex;flex-wrap:wrap;gap:14px 40px;margin:0}
+.rvfacts dt{color:#C9CDD2;font-size:15px}
+.rvfacts dd{margin:2px 0 0;font-weight:700;font-size:18px}
+.rvtalk{display:grid;gap:10px;max-width:640px}
+.rvtalk .stnote{justify-self:start}
+.rvtalk .coach{justify-self:end}
+.rvpics{display:flex;flex-wrap:wrap;gap:14px}
+.rvpics figure{margin:0}
+.rvpics img{display:block;width:min(210px,38vw);aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.rvpics figcaption{margin-top:6px;color:#C9CDD2;font-size:15px}
+.rvform{display:grid;gap:14px;padding-top:20px;border-top:1px solid rgba(154,161,169,.2)}
+.rvform .pgrp button{font-weight:500;text-align:left;padding:8px 14px;line-height:1.3}
+.rvend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.rvdone,.rvadd{max-width:900px}
+.rvdone ul{margin:12px 0 0;padding:0;list-style:none}
+.rvdone li{border-top:1px solid rgba(154,161,169,.2)}
+.rvdone summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;min-height:56px;padding:8px 0;cursor:pointer;list-style:none}
+.rvdone summary::-webkit-details-marker{display:none}
+.rvdone summary span{color:#C9CDD2}
+.rvdone em{margin-left:auto;font-style:normal;font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:rgba(154,161,169,.5);text-underline-offset:3px}
+.rvdone details[open]{padding-bottom:20px}
+.rvdone details .stnote{margin-bottom:14px}
+.rvadd summary{min-height:32px;font-weight:600;cursor:pointer}
+.rvadd .stack{margin-top:18px}
+@media(max-width:600px){.rvform .pgrp{flex-wrap:nowrap;overflow-x:auto;margin-right:-26px;padding:2px 26px 6px 2px}.rvform .pgrp button{flex:none}.rvend .pill{width:100%;justify-content:center}.rvfacts{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
 
 /* My plan */
 .plan4 ol{list-style:none;margin:22px 0 0;padding:0 3px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}

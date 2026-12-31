@@ -52,13 +52,13 @@ async function as(req: IncomingMessage, sql: string, values: unknown[]) {
 const cast = (v: unknown) => (v !== null && typeof v === "object" && !Array.isArray(v) ? JSON.stringify(v) : v);
 /** The filters the site uses: column=op.value */
 function filter(column: string, value: string, values: unknown[]) {
-  const [, not, op, v] = /^(not\.)?(eq|neq|is|in|ilike)\.(.*)$/s.exec(value) ?? [];
+  const [, not, op, v] = /^(not\.)?(eq|neq|lt|is|in|ilike)\.(.*)$/s.exec(value) ?? [];
   if (!op) throw new Error(`unsupported filter ${value}`);
   const col = name(column);
   if (op === "is") return `${col} is ${not ? "not " : ""}${v === "null" ? "null" : v === "true"}`;
   values.push(op === "in" ? v.slice(1, -1).split(",") : v);
   const at = `$${values.length}`;
-  return op === "in" ? `${col}::text = any(${at}::text[])` : op === "ilike" ? `${col} ilike ${at}` : `${col} ${op === "eq" ? "=" : "<>"} ${at}`;
+  return op === "in" ? `${col}::text = any(${at}::text[])` : op === "ilike" ? `${col} ilike ${at}` : `${col} ${{ eq: "=", neq: "<>", lt: "<" }[op]} ${at}`;
 }
 async function table(req: IncomingMessage, url: URL, body: string) {
   const { select, order, limit, offset, on_conflict, ...filters } = Object.fromEntries(url.searchParams);
