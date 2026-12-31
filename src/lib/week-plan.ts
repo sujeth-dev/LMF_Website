@@ -29,8 +29,26 @@ export const writeWeek = ({ days, exercises, notes }: WeekPlan) =>
 
 /** "Back squat 5 x 5" → name and sets. Anything unclear stays whole. */
 export function splitExercise(line: string) {
-  const m = /^(.*?\D)[\s,:–-]+((?:\d+\s*[x×]\s*\d.*)|(?:\d+(?:[.-]\d+)?\s*(?:min|mins|minutes|sec|secs|seconds|km|m|reps|sets)\b.*))$/i.exec(line);
+  const m = /^(.*?\D)[\s,:–-]+((?:\d+\s*[x×]\s*(?:\d|max|failure|amrap).*)|(?:\d+(?:[.-]\d+)?\s*(?:min|mins|minutes|sec|secs|seconds|km|m|reps|sets)\b.*))$/i.exec(line);
   return m ? { name: m[1].replace(/[\s,:–-]+$/, ""), sets: m[2] } : { name: line, sets: "" };
+}
+
+/** One line of a plan in the parts a trainer changes: "Back squat | 5 | 5", "rotis | | 2". */
+export type PlanItem = { name: string; sets: string; amount: string };
+export function readItem(type: "workout" | "diet", line: string): PlanItem {
+  if (type === "diet") {
+    const m = /^((?:\d+(?:[./]\d+)?|½)(?:\s*(?:g|ml|cups?|bowls?|tbsp|tsp|slices?|glass(?:es)?|scoops?|pieces?|handfuls?)\b(?: of\b)?)?)\s+(.+)$/i.exec(line);
+    return { name: m ? m[2] : line, sets: "", amount: m ? m[1] : "" };
+  }
+  const { name, sets } = splitExercise(line);
+  const m = /^(\d+)\s*[x×]\s*(.+)$/i.exec(sets);
+  return { name, sets: m ? m[1] : "", amount: m ? m[2] : sets };
+}
+export function writeItem(type: "workout" | "diet", { name, sets, amount }: PlanItem) {
+  const [n, a] = [name.trim(), amount.trim()];
+  if (!n) return "";
+  if (type === "diet") return `${a} ${n}`.trim();
+  return `${n} ${sets ? `${sets} x ${a || "10"}` : /^\d+(-\d+)?$/.test(a) ? `${a} reps` : a}`.trim();
 }
 
 /** Sets of a fixed number of reps can be loaded. Timed work and walks cannot. */

@@ -79,6 +79,8 @@ Order of authority: the project owner's instructions → LMF-FINAL-PLAN.md ("the
 | D71 | A finished workout is saved once, with the weights used (`workout_logs`). Exercise names and the title come from the plan on the server. Ticks before that, and meal ticks, stay on the member's device |
 | D72 | Exercises and meals are stored inside the existing plan text, so older plans still open. They show as day names or notes until the trainer adds the lists |
 | D73 | Share cards are drawn in the browser and nothing is uploaded. Body weight is off unless the member turns it on. No web address on the cards until LMF has its domain |
+| D74 | A plan can start from a ready-made plan, the trainer's own, another client's, or blank. Exercises and foods are picked from a list; sets, reps and amounts are changed in place. A trainer's own ready-made plans are private to them, and notes are never copied |
+| D75 | The ready-made plans and lists in `src/lib/plan-library.ts` are samples written for testing. **Launch blocker:** an LMF trainer approves or replaces each one, diets above all, before members use them |
 
 ## Assumptions to confirm
 

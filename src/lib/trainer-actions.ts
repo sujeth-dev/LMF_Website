@@ -6,7 +6,7 @@ import { checkInSchema, readForm } from "./check-in";
 import { bucket, storeFile } from "./files";
 import { getClient, getWorkoutPlans, portalDb, recentWeeks } from "./portal";
 import { today, weekOf } from "./format";
-import { dayNames, exerciseLines, meals, writeDiet, writeWeek } from "./week-plan";
+import { dayNames, exerciseLines, meals, readDiet, readWeek, writeDiet, writeWeek } from "./week-plan";
 
 const no = (message: string): ActionState => ({ ok: false, message });
 const failed = no("We could not save this. Please try again.");
@@ -41,6 +41,29 @@ export async function savePlan(clientId: string, type: "workout" | "diet", _: Ac
   if (error) return failed;
   revalidatePath("/trainer", "layout");
   return { ok: true, message: `${form.get("new_plan") === "yes" ? "New 4-week" : type === "workout" ? "Workout" : "Diet"} plan saved. ${client.name.split(" ")[0]} can see it now.` };
+}
+
+/** A trainer's own ready-made plan. Notes stay out: they are often about one person. */
+export async function saveTemplate(type: "workout" | "diet", name: string, content: string): Promise<ActionState> {
+  await requireRole("trainer");
+  if (!["workout", "diet"].includes(type) || typeof name !== "string" || typeof content !== "string") return failed;
+  const title = name.trim();
+  if (!title || title.length > 60) return no("Give the plan a name of up to 60 letters.");
+  const clean = type === "workout" ? writeWeek({ ...readWeek(content), notes: "" }) : writeDiet({ ...readDiet(content), notes: "" });
+  if (!clean || clean.length > 6000) return no("There is no plan here to save yet.");
+  const { error } = await (await portalDb()).from("plan_templates").insert({ type, name: title, content: clean });
+  if (error?.code === "23505") return no("You already have a ready-made plan with this name.");
+  if (error) return failed;
+  revalidatePath("/trainer/plans");
+  return { ok: true, message: `"${title}" is in your ready-made plans.` };
+}
+
+export async function removeTemplate(id: string): Promise<ActionState> {
+  await requireRole("trainer");
+  const { error } = await (await portalDb()).from("plan_templates").delete().eq("id", id);
+  if (error) return failed;
+  revalidatePath("/trainer/plans");
+  return { ok: true, message: "Removed from your ready-made plans." };
 }
 
 export async function reviewCheckIn(id: string, _: ActionState, form: FormData): Promise<ActionState> {

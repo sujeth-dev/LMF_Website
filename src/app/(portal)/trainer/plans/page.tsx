@@ -16,10 +16,11 @@ export default async function Plans({ searchParams }: { searchParams: Promise<{ 
   const client = id ? await getClient(id) : null;
   if (client) {
     const db = await portalDb();
-    const [plans, clients, written, { data: profile }] = await Promise.all([
+    const [plans, clients, written, { data: profile }, templates] = await Promise.all([
       getWorkoutPlans(client.id), getClients(),
       must(db.from("workout_plans").select("client_id,type,content").neq("client_id", client.id).neq("content", "")),
       db.from("client_profiles").select("goal,injuries").eq("user_id", client.id).limit(1).maybeSingle(),
+      must(db.from("plan_templates").select("id,type,name,content").order("name")),
     ]);
     // Notes are often about one person, so they are not offered to copy.
     const others = clients.flatMap((c) => written.filter((p) => p.client_id === c.id).map((p) => {
@@ -31,7 +32,7 @@ export default async function Plans({ searchParams }: { searchParams: Promise<{ 
         <Top small={<><Link href="/trainer/plans">Plans</Link> / {client.name}</>} title="Edit plans."><Link className="pill sm" href={`/trainer/clients/${client.id}`}>View client</Link></Top>
         {profile && <p className="plfor"><b>Goal:</b> {profile.goal}<br /><b>Injuries or health conditions:</b> {profile.injuries}</p>}
         <PlanEditor
-          key={client.id} plans={plans} others={others} first={client.name.split(" ")[0]} now={today()} view={view === "diet" ? "diet" : "workout"}
+          key={client.id} plans={plans} mine={templates.map((t) => ({ ...t, type: t.type as OtherPlan["type"], about: "" }))} others={others} first={client.name.split(" ")[0]} now={today()} view={view === "diet" ? "diet" : "workout"}
           actions={{ workout: savePlan.bind(null, client.id, "workout"), diet: savePlan.bind(null, client.id, "diet") }}
         />
       </>

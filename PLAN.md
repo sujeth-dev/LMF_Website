@@ -257,6 +257,7 @@ supabase/{migrations,seed,functions,tests}   tests/{unit,e2e}
 - [ ] AI test set and all payment cases re-run on the release build
 - [ ] User acceptance by the LMF owner, one trainer and two or three members
 - [ ] Real prices, branches, timings, photos and consented testimonials loaded; no placeholders left
+- [ ] Ready-made workout and diet plans approved or replaced by an LMF trainer (D75)
 - [ ] Waiver, Terms and required policy pages approved and published with version numbers
 - [ ] Production Supabase, live Razorpay keys and webhook, SMS, domain, SSL, email records
 - [ ] Error monitoring, uptime check, backups on, one restore and one rollback rehearsed

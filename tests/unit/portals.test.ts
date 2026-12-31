@@ -5,7 +5,8 @@ import { addDays, percent, weekOf, weightChange } from "../../src/lib/format";
 import { makePdf, printable } from "../../src/lib/pdf";
 import { reportRange } from "../../src/lib/report-range";
 import { bestLifts, lastLifts, lastOf } from "../../src/lib/lifts";
-import { dayStatus, exerciseLines, planWeek, readDiet, readWeek, splitExercise, takesWeight, writeDiet, writeWeek } from "../../src/lib/week-plan";
+import { dayStatus, exerciseLines, planWeek, readDiet, readItem, readWeek, splitExercise, takesWeight, writeDiet, writeItem, writeWeek } from "../../src/lib/week-plan";
+import { exerciseList, foodList, readyPlans } from "../../src/lib/plan-library";
 import writeXlsxFile from "write-excel-file/node";
 import type { Report } from "../../src/lib/admin";
 import type { ClientRow } from "../../src/lib/portal";
@@ -110,4 +111,27 @@ describe("weights lifted", () => {
     expect([lastOf(lastLifts(logs, "2026-12-28", 0), "Back Squat"), lastOf(lastLifts(logs, "2026-12-28", 1), "Back squat"), lastOf(lastLifts([], "x"), "Row")]).toEqual([65, 62.5, undefined]));
   it("finds the best, biggest gain first", () =>
     expect(bestLifts(logs).map((b) => [b.name, b.first, b.best, b.on, b.times])).toEqual([["Back squat", 50, 65, "2026-12-21", 3], ["Row", 40, 40, "2026-12-21", 2]]));
+});
+
+describe("plans made by picking", () => {
+  it("splits a line into parts and puts it back", () => {
+    expect(readItem("workout", "Back squat 5 x 5")).toEqual({ name: "Back squat", sets: "5", amount: "5" });
+    expect(readItem("workout", "Brisk walk 30 min")).toEqual({ name: "Brisk walk", sets: "", amount: "30 min" });
+    expect(readItem("diet", "150 g chicken breast")).toEqual({ name: "chicken breast", sets: "", amount: "150 g" });
+    for (const line of ["Back squat 5 x 5", "Plank 3 x 40 sec", "Push-up 3 x max", "Brisk walk 30 min", "Mobility"]) expect(writeItem("workout", readItem("workout", line))).toBe(line);
+    for (const line of ["2 rotis", "1 bowl of fruit", "3 eggs or 100 g paneer", "Curd and a handful of nuts", "½ cup oats"]) expect(writeItem("diet", readItem("diet", line))).toBe(line);
+    expect(writeItem("workout", { name: "Push-up", sets: "", amount: "12" })).toBe("Push-up 12 reps");
+    expect(writeItem("workout", { name: " ", sets: "3", amount: "10" })).toBe("");
+  });
+  it("offers only plans that read back whole and use the lists", () => {
+    const [exercises, foods] = [exerciseList, foodList].map((l) => Object.values(l).flat().map(([n]) => n));
+    expect(new Set(exercises).size).toBe(exercises.length);
+    expect(new Set(foods).size).toBe(foods.length);
+    for (const p of readyPlans) {
+      expect(p.type === "workout" ? writeWeek(readWeek(p.content)) : writeDiet(readDiet(p.content)), p.name).toBe(p.content);
+      const lines = p.type === "workout" ? readWeek(p.content).exercises.flat() : readDiet(p.content).meals.flat();
+      for (const l of lines) expect(p.type === "workout" ? exercises : foods.concat("roti"), `${p.name}: ${l}`).toContain(readItem(p.type, l).name);
+    }
+    for (const [n, a] of Object.values(foodList).flat()) expect(readItem("diet", `${a} ${n}`)).toEqual({ name: n, sets: "", amount: a });
+  });
 });

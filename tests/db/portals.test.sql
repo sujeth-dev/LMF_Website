@@ -184,6 +184,20 @@ select pg_temp.act('01');
 select pg_temp.is(public.admin_add_trainer('New Coach', 'New@Example.com', '+919000000555', 'Coach', 10), 'ok', 'add trainer');
 select pg_temp.is(public.admin_add_trainer('New Coach', 'new@example.com', '+919000000556', 'Coach', 10), 'exists', 'not twice');
 
+-- Ready-made plans belong to one trainer.
+select pg_temp.act('11');
+insert into public.plan_templates (type, name, content) values ('workout', 'Mine', 'Mon: Legs');
+select pg_temp.ok((select count(*) from public.plan_templates) = 1, 'own ready-made plan');
+do $$ begin insert into public.plan_templates (type, name, content) values ('workout', 'Mine', 'Mon: Legs'); raise 'allowed'; exception when unique_violation then null; end $$;
+do $$ begin insert into public.plan_templates (trainer_id, type, name, content) values (pg_temp.tr('12'), 'diet', 'Theirs', 'x'); raise 'allowed'; exception when insufficient_privilege then null; end $$;
+select pg_temp.act('21');
+select pg_temp.ok((select count(*) from public.plan_templates) = 0, 'clients read no ready-made plans');
+do $$ begin insert into public.plan_templates (type, name, content) values ('workout', 'Client', 'x'); raise 'allowed'; exception when insufficient_privilege or not_null_violation then null; end $$;
+delete from public.plan_templates;
+select pg_temp.act('11'); select pg_temp.ok((select count(*) from public.plan_templates) = 1, 'only the owner removes it');
+delete from public.plan_templates; select pg_temp.ok((select count(*) from public.plan_templates) = 0, 'removed');
+select pg_temp.act('01');
+
 -- Lifecycle: lead, client, lapsed lead on day 15, joined again.
 reset role;
 insert into public.leads (request_id, name, phone, source, contact_consent_at) values (gen_random_uuid(), 'Walk In', '+919000000777', 'form', now());

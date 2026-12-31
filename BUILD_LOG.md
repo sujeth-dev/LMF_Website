@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 31 Dec 2026: trainers pick instead of typing
+
+- Five workout and six diet plans to start from, marked as samples until an LMF trainer approves them.
+- Exercises by body part and foods by group, with search. Sets, reps and amounts are filled in and can be changed.
+- "Save as ready-made" keeps a plan for the trainer's next client. Migration `plan_templates`.
+
 ## 30 Dec 2026: writing plans is shorter
 
 - A plan is a list of seven days or meals. Only the chosen one opens. Workout and Diet are separate views, with one save bar that stays in sight.
