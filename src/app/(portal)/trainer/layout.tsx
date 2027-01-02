@@ -9,7 +9,7 @@ export default async function TrainerLayout({ children }: { children: React.Reac
     <PortalShell
       viewer={viewer}
       nav={[
-        { href: "/trainer", label: "Today", icon: "home" },
+        { href: "/trainer", label: "Dashboard", icon: "home" },
         { href: "/trainer/clients", label: "My clients", icon: "group-class" },
         { href: "/trainer/plans", label: "Plans", icon: "dumbbell" },
         { href: "/trainer/check-ins", label: "Check-ins", icon: "weigh-in", count: n.to_review, urgent: true },

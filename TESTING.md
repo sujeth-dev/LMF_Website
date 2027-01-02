@@ -155,6 +155,7 @@ The login service in these checks is a stand-in. E5 needs the owner's Supabase s
 | E22 | Trainer starts from a ready-made plan, adds, changes, moves and removes exercises and foods by picking, and keeps, reuses and removes their own ready-made plan. Nobody else can read it | ✅ |
 | E23 | Trainer answers check-ins one by one: quick reply, own words, skip keeps what was typed, done without a reply, and a sent reply corrected; the client sees it | ✅ |
 | E24 | The trainer's to-do list: a new client asks for a plan, a check-in asks for an answer, and it is empty when both are done | ✅ |
+| E25 | Replaces E23 and E24. Dashboard row with work, review with a private note, "Call client" until marked done, next check-in opens by itself, "Change plan" opens the plan, a review corrected; the client sees only that it was reviewed | ✅ |
 
 ## Critical cases
 

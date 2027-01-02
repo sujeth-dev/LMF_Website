@@ -1,5 +1,5 @@
-import { initials, kg, longDate, shortDate } from "@/lib/format";
-import type { CheckIn, ClientRow, WorkoutPlan } from "@/lib/portal";
+import { initials, kg, longDate, shortDate, reviewResults } from "@/lib/format";
+import type { CheckIn, ClientRow, Review, WorkoutPlan } from "@/lib/portal";
 
 export function Top({ small, title, children }: { small: React.ReactNode; title: string; children?: React.ReactNode }) {
   return (
@@ -80,7 +80,7 @@ export function PlanFile({ plan }: { plan: WorkoutPlan }) {
   return plan.file_path ? <a className="pill sm" href={`/files/${plan.file_path}`} target="_blank" rel="noreferrer">Open the file</a> : null;
 }
 
-export function CheckInDetail({ checkIn: c }: { checkIn: CheckIn }) {
+export function CheckInDetail({ checkIn: c, review }: { checkIn: CheckIn; review?: Review }) {
   return (
     <div className="cin">
       {c.photo_path && <a href={`/files/${c.photo_path}`} target="_blank" rel="noreferrer"><img src={`/files/${c.photo_path}`} alt={`Progress photo, week of ${longDate(c.week_start)}`} loading="lazy" /></a>}
@@ -88,7 +88,8 @@ export function CheckInDetail({ checkIn: c }: { checkIn: CheckIn }) {
         <b>{kg(c.weight_kg)}</b>
         <small>Week of {longDate(c.week_start)}{c.entered_by === "trainer" ? " · entered by the trainer" : ""}</small>
         {c.note && <p>{c.note}</p>}
-        {c.trainer_note && <p className="tnote"><small>Trainer&apos;s note</small>{c.trainer_note}</p>}
+        {review?.note && <p>Private note: {review.note}</p>}
+        <small>{review ? reviewResults[review.result] : c.reviewed_at ? "Reviewed" : "To review"}</small>
       </div>
     </div>
   );

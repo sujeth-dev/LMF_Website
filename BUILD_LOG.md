@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2 Jan 2027: a plain trainer dashboard, check-ins without chat
+
+- Dashboard: one table with client, plan and work to do. Everything else is on the client's page.
+- Check-ins: a list, then one page per check-in with three results (On track, Change plan, Call client) and a private note. Replies, quick replies and message bubbles are gone, also from the member portal.
+- Plain headings in the trainer portal. The online coaching picture no longer shows a coach texting back.
+
 ## 31 Dec 2026: the trainer's day
 
 - The trainer's first page is a list of what to do now: answer check-ins, write plans, ask for a missed check-in, talk about renewing. Each line says who, why, and has one button to the right place.

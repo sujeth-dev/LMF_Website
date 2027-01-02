@@ -20,7 +20,6 @@ export default async function MemberHome() {
   const sent = checkIns.some((c) => c.week_start === weekOf(now));
   const checkInDay = new Date(now).getUTCDay() === 0;
   const week = plans.workout && readWeek(plans.workout.content).days.some(Boolean);
-  const note = checkIns.find((c) => c.trainer_note);
   const chat = whatsappUrl(whatsapp, "Hi, I have a question about my plan.");
   return (
     <>
@@ -65,7 +64,6 @@ export default async function MemberHome() {
           {me.trainer_name ? (
             <>
               <p style={{ fontSize: 20, fontWeight: 700 }}>{me.trainer_name}</p>
-              {note && <><p className="quote2" style={{ marginTop: 12 }}>{note.trainer_note}</p><p className="note2">On your check-in of {longDate(note.week_start)}</p></>}
               {chat && <a className="pill sm" style={{ marginTop: 16 }} href={chat} target="_blank" rel="noreferrer">Chat on WhatsApp</a>}
             </>
           ) : <p className="soft">LMF assigns your trainer after checking your profile. Their name will show here.</p>}

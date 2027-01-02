@@ -6,7 +6,7 @@ import { Avatar, CheckInDetail, ClientStatus, PlanFile, WeightChart } from "@/co
 import { requireRole } from "@/lib/auth";
 import { kg, longDate, plural, weightChange, whatsappUrl } from "@/lib/format";
 import { choices } from "@/lib/profile";
-import { getCheckIns, getClient, getWorkoutPlans, portalDb } from "@/lib/portal";
+import { getCheckIns, getClient, getReviews, getWorkoutPlans, portalDb } from "@/lib/portal";
 
 export const metadata: Metadata = { title: "Client" };
 
@@ -14,10 +14,11 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   await requireRole("trainer");
   const c = await getClient((await params).id);
   if (!c) notFound();
-  const [{ data: p }, checkIns, plans] = await Promise.all([
-    (await portalDb()).from("client_profiles").select("*").eq("user_id", c.id).limit(1).maybeSingle(), getCheckIns(c.id), getWorkoutPlans(c.id),
+  const [{ data: p }, checkIns, plans, reviews] = await Promise.all([
+    (await portalDb()).from("client_profiles").select("*").eq("user_id", c.id).limit(1).maybeSingle(), getCheckIns(c.id), getWorkoutPlans(c.id), getReviews(c.id),
   ]);
   const chat = whatsappUrl(c.phone ?? undefined, `Hi ${c.name.split(" ")[0]}, this is your LMF trainer.`);
+  const waiting = checkIns.findLast((x) => !x.reviewed_at);
   const word = (key: keyof typeof choices, v: string) => (choices[key] as Record<string, string>)[v] ?? v;
   return (
     <>
@@ -64,8 +65,8 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
             <p className="note2">Workout plan: {plans.workout ? `updated ${longDate(plans.workout.updated_at)}` : "not added yet"}. Diet plan: {plans.diet ? `updated ${longDate(plans.diet.updated_at)}` : "not added yet"}.</p>
           </section>
           <section className="panel card">
-            <div className="pl"><h2>Check-ins</h2>{checkIns.some((x) => !x.reviewed_at) && <Link href={`/trainer/check-ins?client=${c.id}`}>Answer →</Link>}</div>
-            {checkIns.length ? checkIns.slice(0, 12).map((x) => <CheckInDetail key={x.id} checkIn={x} />) : <p className="soft">No check-ins yet.</p>}
+            <div className="pl"><h2>Check-ins</h2>{waiting && <Link href={`/trainer/check-ins?id=${waiting.id}`}>Review</Link>}</div>
+            {checkIns.length ? checkIns.slice(0, 12).map((x) => <CheckInDetail key={x.id} checkIn={x} review={reviews.find((r) => r.check_in_id === x.id)} />) : <p className="soft">No check-ins yet.</p>}
           </section>
         </div>
       </div>

@@ -64,7 +64,7 @@ export async function check(page: Page) {
       const box = (e: Element) => e.getBoundingClientRect();
       const small = [...document.querySelectorAll("input[type=checkbox]")].filter((e) => !e.closest("[hidden]") && (box(e).width < 20 || box(e).height < 20)).map(() => "small tick box");
       const cut = [...document.querySelectorAll("h1,h2,p,a,button,input,select,label,.st,.kv b")]
-        .filter((e) => box(e).width > 1 && !e.closest(".tblwrap,.track,.tape,.hp,.side nav,.segs,.rvlist,.rvform .pgrp") && (box(e).right > innerWidth + 1 || (e.matches(".st,.pill") && e.scrollWidth > e.clientWidth + 1)))
+        .filter((e) => box(e).width > 1 && !e.closest(".tblwrap,.track,.tape,.hp,.side nav,.segs") && (box(e).right > innerWidth + 1 || (e.matches(".st,.pill") && e.scrollWidth > e.clientWidth + 1)))
         .map((e) => `cut off: ${e.textContent}`);
       // The portal menu may scroll sideways, but the open page must be in view and no label squeezed.
       const nav = document.querySelector(".side nav");

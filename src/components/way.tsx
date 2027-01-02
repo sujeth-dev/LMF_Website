@@ -28,14 +28,15 @@ export const WayLinks = ({ online, gym }: { online: string; gym?: string }) => (
 
 /** A weekly check-in, drawn on a phone. */
 export const CheckInPhone = () => (
-  <div className="phone" role="img" aria-label="Drawing of a weekly check-in with a coach on a phone">
+  <div className="phone" role="img" aria-label="Drawing of a weekly check-in on a phone, reviewed by the coach">
     <b>Week 3 check-in</b>
-    <span>Squat felt strong today</span>
-    <span>Good. Add 2.5 kg next week.</span>
+    <span>Weight <i>71.2 kg</i></span>
+    <span>Workouts <i>4 of 4</i></span>
+    <span>Coach <i>Reviewed</i></span>
   </div>
 );
 
-/** The picture on top of a card: a coach chat on a phone, or the training floor. */
+/** The picture on top of a card: a check-in on a phone, or the training floor. */
 export const WayPicture = ({ way }: { way: Way }) => (
   <div className={`way-pic ${way}`}>
     {way === "online" ? <CheckInPhone /> : <div className="floor" role="img" aria-label="Dumbbells on the training floor" />}

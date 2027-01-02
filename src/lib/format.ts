@@ -80,3 +80,6 @@ export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n ==
 export const kg = (n: number) => `${Number(n.toFixed(1))} kg`;
 /** Positive means weight lost. */
 export const weightChange = (lost: number | null) => (lost === null ? "–" : lost === 0 ? "No change" : `${kg(Math.abs(lost))} ${lost > 0 ? "down" : "up"}`);
+
+/** What the trainer decided. Clients cannot read these. */
+export const reviewResults = { on_track: "On track", change_plan: "Change plan", call: "Call client" };

@@ -12,7 +12,7 @@ const labels = { client: "Member", trainer: "Trainer", admin: "Admin" };
 export async function PortalShell({ viewer, nav, children }: { viewer: Viewer; nav: NavItem[]; children: React.ReactNode }) {
   const { phone, whatsapp } = await getFacts();
   return (
-    <div className="app">
+    <div className={`app ${viewer.role}`}>
       <aside className="side">
         <Link className="brand" href="/" aria-label="LMF website"><img src="/brand/logos/lmf-symbol-red.svg" alt="" /><span>LMF</span></Link>
         <span className="chip role">{labels[viewer.role]} portal</span>

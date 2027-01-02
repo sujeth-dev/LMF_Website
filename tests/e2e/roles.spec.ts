@@ -62,11 +62,9 @@ test("sign-up to plan, check-in, pause and refund, through all three portals", a
   // Trainer sees this client, and writes both plans.
   const coach = await open(browser);
   await google(coach, t.email);
-  await expect(coach.getByRole("heading", { name: "Today." })).toBeVisible();
-  // One new client, so one thing to do: write the plan.
-  await expect(coach.getByText("1 thing to do. Start at the top.")).toBeVisible();
-  await expect(coach.getByText("No workout or diet plan yet")).toBeVisible();
-  await expect(coach.getByRole("link", { name: `Write plan ${c.name}` })).toHaveAttribute("href", /^\/trainer\/plans\?client=/);
+  await expect(coach.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  // One row for the new client, with the work: write the plans.
+  await expect(coach.getByRole("row", { name: c.name }).getByRole("link", { name: "Write workout and diet plan" })).toHaveAttribute("href", /^\/trainer\/plans\?client=/);
   await check(coach);
   await coach.getByRole("navigation", { name: "Trainer portal" }).getByRole("link", { name: "My clients" }).click();
   await check(coach);
@@ -230,31 +228,30 @@ test("sign-up to plan, check-in, pause and refund, through all three portals", a
   const photoUrl = (await photo.getAttribute("src"))!;
   await check(client);
 
-  // The trainer answers it with a quick reply and their own words. The client sees them.
+  // The trainer reviews it from the dashboard: a private note and one of three results.
+  const row = coach.getByRole("row", { name: c.name });
   await coach.goto("/trainer");
-  await expect(coach.getByText("1 thing to do. Start at the top.")).toBeVisible();
-  await coach.getByRole("link", { name: `Answer ${c.name}` }).click();
+  await row.getByRole("link", { name: "Review check-in" }).click();
+  const review = coach.getByRole("form", { name: `Review ${c.name}` });
   await expect(coach.getByText("Slept well")).toBeVisible();
   await expect(coach.getByText("1 kg down")).toBeVisible();
   await expect(coach.getByRole("definition").filter({ hasText: /^2$/ })).toBeVisible(); // Two workouts that week.
   await check(coach);
-  const reply = coach.getByRole("form", { name: `Reply to ${c.name}`, exact: true });
-  await expect(reply.getByRole("button", { name: "Mark done, no reply" })).toBeVisible();
-  await reply.getByRole("button", { name: "Good week. Keep going." }).click();
-  await expect(reply.getByRole("textbox")).toHaveValue("Good week. Keep going.");
-  await reply.getByRole("textbox").fill("Great week.");
-  await reply.getByRole("button", { name: "Send reply" }).click();
-  await expect(coach.getByRole("heading", { name: "All done." })).toBeFocused();
-  // A reply can be corrected afterwards.
-  await coach.getByText("Change reply").click();
-  const fix = coach.getByRole("form", { name: `Change the reply to ${c.name}` });
-  await fix.getByLabel("Your reply").fill("Great week. Keep the depth.");
+  await review.getByLabel("Private note").fill("Knee pain, no lunges.");
+  await review.getByRole("button", { name: "Call client" }).click();
+  await expect(coach.getByRole("status").filter({ hasText: "Reviewed: Call client." })).toBeVisible();
+  await expect(coach.getByText("No check-ins to review.")).toBeVisible();
+  await expect(row.getByText("Call client")).toBeVisible();
   await check(coach);
-  await fix.getByRole("button", { name: "Save reply" }).click();
-  await expect(coach.getByRole("status").filter({ hasText: "Reply sent." })).toBeVisible();
-  await expect(fix).toBeHidden();
-  // Two older weeks added by the trainer make a list: one is skipped, and finishing one opens the other.
-  await coach.getByText("A client sent their weight another way?").click();
+  // The call stays on the dashboard until it is marked done.
+  await coach.goto("/trainer");
+  await expect(row.getByRole("link", { name: "Call client" })).toHaveAttribute("href", /^tel:/);
+  await check(coach);
+  await row.getByRole("button", { name: "Mark done" }).click();
+  await expect(row.getByText("None")).toBeVisible();
+  // Two older weeks added by the trainer: finishing one opens the next, and "Change plan" opens the plan.
+  await coach.goto("/trainer/check-ins");
+  await coach.getByText("Add a check-in for a client").click();
   const backup = coach.getByRole("form", { name: "Add a check-in for a client" });
   await backup.getByLabel("Weight (kg)").fill("60");
   await backup.getByRole("button", { name: "Add check-in" }).click();
@@ -263,35 +260,34 @@ test("sign-up to plan, check-in, pause and refund, through all three portals", a
     await backup.getByLabel("Week of").selectOption({ index: n });
     await backup.getByLabel("Weight (kg)").fill(String(60 + n));
     await backup.getByRole("button", { name: "Add check-in" }).click();
-    await expect(coach.getByRole("definition").filter({ hasText: "62 kg" })).toBeVisible();
     await expect(backup.getByLabel("Weight (kg)")).toHaveValue("");
   }
-  await expect(coach.getByRole("list", { name: "Waiting" }).getByRole("listitem")).toHaveCount(2);
-  await check(coach);
-  await reply.getByRole("textbox").fill("Half written");
-  await reply.getByRole("button", { name: "Skip for now" }).click();
-  await expect(coach.getByRole("definition").filter({ hasText: "61 kg" })).toBeVisible();
-  await expect(reply.getByRole("textbox")).toHaveValue("");
-  await reply.getByRole("button", { name: "Mark done, no reply" }).click();
+  await expect(coach.getByRole("link", { name: `Review ${c.name}` })).toHaveCount(2);
+  await coach.getByRole("link", { name: `Review ${c.name}` }).first().click();
   await expect(coach.getByRole("definition").filter({ hasText: "62 kg" })).toBeVisible();
-  await expect(reply.getByRole("textbox")).toHaveValue("Half written");
-  await reply.getByRole("textbox").fill("");
-  await reply.getByRole("button", { name: "Mark done, no reply" }).click();
-  await expect(coach.getByRole("heading", { name: "All done." })).toBeVisible();
-  await coach.goto("/trainer");
-  await expect(coach.getByText("Nothing left to do. New tasks show here.")).toBeVisible();
-  await check(coach);
+  await review.getByRole("button", { name: "On track" }).click();
+  await expect(coach.getByRole("definition").filter({ hasText: "61 kg" })).toBeVisible();
+  await review.getByRole("button", { name: "Change plan" }).click();
+  await coach.waitForURL(/\/trainer\/plans\?client=/);
+  // A review can be corrected, and the note is still there.
+  await coach.goto("/trainer/check-ins");
+  await coach.getByRole("link", { name: `View ${c.name}` }).click();
+  await expect(review.getByLabel("Private note")).toHaveValue("Knee pain, no lunges.");
+  await review.getByRole("button", { name: "On track" }).click();
+  await expect(row.getByText("On track")).toBeVisible();
   await coach.goto("/trainer/attendance");
   await expect(coach.getByRole("link", { name: c.name })).toBeVisible();
   await check(coach);
-  await client.goto("/member");
-  await expect(client.getByText("Great week. Keep the depth.")).toBeVisible();
+  // The client sees that it was reviewed, and nothing else.
+  await client.goto("/member/progress");
+  await expect(client.getByText("Reviewed by your trainer.")).toBeVisible();
+  await expect(client.getByText("Knee pain")).toHaveCount(0);
 
   // Files and pages of this client are closed to everyone else.
   const stranger = await open(browser);
   expect(new URL((await stranger.request.get(file, { maxRedirects: 0 })).headers().location, "http://x").pathname).toBe("/login");
   await google(stranger, other.email);
-  await expect(stranger.getByRole("heading", { name: "Today." })).toBeVisible();
+  await expect(stranger.getByRole("heading", { name: "Dashboard" })).toBeVisible();
   for (const path of [file, photoUrl]) expect((await stranger.request.get(path)).status()).toBe(404);
   expect((await stranger.goto(clientUrl))!.status()).toBe(404);
   await stranger.goto("/trainer/clients");

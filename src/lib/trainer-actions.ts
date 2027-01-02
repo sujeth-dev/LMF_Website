@@ -4,8 +4,8 @@ import type { ActionState } from "./action-state";
 import { requireRole } from "./auth";
 import { checkInSchema, readForm } from "./check-in";
 import { bucket, storeFile } from "./files";
-import { getClient, getWorkoutPlans, portalDb, recentWeeks } from "./portal";
-import { today, weekOf } from "./format";
+import { getClient, getWorkoutPlans, portalDb, recentWeeks, type Review } from "./portal";
+import { reviewResults, today, weekOf } from "./format";
 import { dayNames, exerciseLines, meals, readDiet, readWeek, writeDiet, writeWeek } from "./week-plan";
 
 const no = (message: string): ActionState => ({ ok: false, message });
@@ -66,14 +66,30 @@ export async function removeTemplate(id: string): Promise<ActionState> {
   return { ok: true, message: "Removed from your ready-made plans." };
 }
 
+/** Saves the decision and a private note, then opens what comes next: the plan to change, the next check-in, or the list. */
 export async function reviewCheckIn(id: string, _: ActionState, form: FormData): Promise<ActionState> {
   await requireRole("trainer");
-  const note = String(form.get("trainer_note") ?? "").trim();
+  const note = String(form.get("note") ?? "").trim();
+  const result = String(form.get("result")) as Review["result"];
+  if (!Object.hasOwn(reviewResults, result)) return no("Choose a result.");
   if (note.length > 1000) return no("Please keep the note under 1,000 letters.");
-  const { data, error } = await (await portalDb()).from("check_ins").update({ trainer_note: note || null, reviewed_at: new Date().toISOString() }).eq("id", id).select("id");
-  if (error || !data?.length) return failed;
+  const db = await portalDb();
+  const { error } = await db.rpc("review_check_in", { p_id: id, p_result: result, p_note: note });
+  if (error) return failed;
   revalidatePath("/trainer", "layout");
-  return { ok: true, message: note ? "Reply sent. The client can see it now." : "Marked as done." };
+  const query = result === "change_plan" ? db.from("check_ins").select("id,client_id").eq("id", id) : db.from("check_ins").select("id,client_id").is("reviewed_at", null).order("week_start").order("created_at");
+  const { data: next } = await query.limit(1).maybeSingle();
+  const go = !next ? "/trainer/check-ins" : result === "change_plan" ? `/trainer/plans?client=${next.client_id}` : `/trainer/check-ins?id=${next.id}`;
+  return { ok: true, message: `Reviewed: ${reviewResults[result]}.`, go };
+}
+
+/** A call or message the trainer has dealt with. Marking it twice is fine. */
+export async function finishWork(clientId: string, task: string): Promise<ActionState> {
+  if (!(await ownClient(clientId))) return no("This client is not assigned to you.");
+  const { error } = await (await portalDb()).from("trainer_done").insert({ client_id: clientId, task });
+  if (error && error.code !== "23505") return failed;
+  revalidatePath("/trainer");
+  return { ok: true, message: "Marked as done." };
 }
 
 /** For a client who sent their weight some other way. */

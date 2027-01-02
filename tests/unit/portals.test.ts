@@ -137,25 +137,29 @@ describe("plans made by picking", () => {
   });
 });
 
-describe("the trainer's day", () => {
+describe("the trainer's dashboard", () => {
   const now = "2026-12-31";
-  const client = (id: string, more: Partial<ClientRow> = {}) => ({ id, name: `${id} Rao`, phone: "+919800000000", status: "active", goal: "Lose fat", days_left: 40, ends_on: "2027-02-09", missed_last: false, last_check_in: null, ...more }) as ClientRow;
+  const client = (id: string, more: Partial<ClientRow> = {}) => ({ id, name: `${id} Rao`, phone: "+919800000000", plan_name: "Online, 3 months", status: "active", days_left: 40, ends_on: "2027-02-09", missed_last: false, ...more }) as ClientRow;
   const plan = (client_id: string, type: "workout" | "diet", starts_on = "2026-12-28") => ({ client_id, type, starts_on });
   const both = (id: string) => [plan(id, "workout"), plan(id, "diet")];
-  it("is empty when nothing is due", () => expect(toDo([client("Asha")], both("Asha"), [], now)).toEqual([]));
-  it("lists who, why and where, most urgent kind first", () => {
-    const groups = toDo(
-      [client("Asha"), client("Bala", { goal: null }), client("Chitra"), client("Dev"), client("Esha", { missed_last: true }), client("Farid", { missed_last: true, phone: null }), client("Gita", { days_left: 2, ends_on: "2027-01-02" }), client("Hari", { status: "ended", days_left: 0, ends_on: "2026-12-29" }), client("Indu", { status: "ended", days_left: 0, ends_on: "2026-12-01", missed_last: true }), client("Jaya", { status: "paused", missed_last: true })],
-      [...both("Asha"), plan("Chitra", "workout"), plan("Dev", "workout", "2026-11-30"), plan("Dev", "diet"), ...both("Esha"), ...both("Farid"), ...both("Gita")],
-      [{ id: "c1", client_id: "Asha", week_start: "2026-12-21" }], now,
+  const text = (rows: ReturnType<typeof toDo>) => rows.map((r) => `${r.name}: ${r.work.map((w) => w.text).join(", ")}`);
+  it("gives each client one row with all their work, clients with work first", () => {
+    const rows = toDo(
+      [client("Asha"), client("Bala"), client("Chitra"), client("Dev"), client("Esha", { missed_last: true }), client("Farid", { missed_last: true, phone: null }), client("Gita", { days_left: 2, ends_on: "2027-01-02" }), client("Hari", { status: "ended", days_left: 0, ends_on: "2026-12-29" }), client("Indu", { status: "ended", days_left: 0, ends_on: "2026-12-01", missed_last: true }), client("Jaya", { status: "paused", missed_last: true }), client("Kiran", { missed_last: true })],
+      [...both("Asha"), plan("Chitra", "workout"), plan("Dev", "workout", "2026-11-30"), plan("Dev", "diet"), ...["Esha", "Farid", "Gita", "Kiran"].flatMap(both)],
+      [{ id: "c1", client_id: "Kiran" }], [{ check_in_id: "c2", client_id: "Gita" }, { check_in_id: "c3", client_id: "Asha" }], [{ client_id: "Asha", task: "call:c3" }], now,
     );
-    expect(groups.map((g) => [g.title, ...g.tasks.map((t) => `${t.name}: ${t.why}: ${t.label}`)])).toEqual([
-      ["Answer check-ins", "Asha Rao: Week of 21 Dec: Answer"],
-      ["Write plans", "Bala Rao: No workout or diet plan yet. Profile not filled in: Write plan", "Chitra Rao: No diet plan yet: Write plan", "Dev Rao: 4-week plan is over: New plan"],
-      ["Ask for a missed check-in", "Esha Rao: None sent yet: Message", "Farid Rao: None sent yet: View client"],
-      ["Talk about renewing", "Hari Rao: Plan ended on 29 Dec: Message", "Gita Rao: Plan ends on 2 Jan: Message"],
+    expect(text(rows)).toEqual([
+      "Kiran Rao: Review check-in, Ask for missed check-in", "Bala Rao: Write workout and diet plan", "Chitra Rao: Write diet plan", "Dev Rao: Write next workout plan",
+      "Gita Rao: Call client, Discuss renewal, ends on 2 Jan", "Esha Rao: Ask for missed check-in", "Farid Rao: Ask for missed check-in", "Hari Rao: Discuss renewal, ended on 29 Dec", "Asha Rao: ", "Jaya Rao: ",
     ]);
-    expect(groups[1].tasks.map((t) => t.href)).toEqual(["/trainer/plans?client=Bala", "/trainer/plans?client=Chitra&view=diet", "/trainer/plans?client=Dev"]);
-    expect(groups[2].tasks[0].href).toMatch(/^https:\/\/wa\.me\/919800000000\?text=Hi%20Esha/);
+    const links = (name: string) => rows.find((r) => r.id === name)!.work.map((w) => w.href);
+    expect([links("Chitra"), links("Dev"), links("Farid")]).toEqual([["/trainer/plans?client=Chitra&view=diet"], ["/trainer/plans?client=Dev"], ["/trainer/clients/Farid"]]);
+    expect(links("Gita")[0]).toBe("tel:+919800000000");
+    expect(links("Esha")[0]).toMatch(/^https:\/\/wa\.me\/919800000000\?text=Hi%20Esha/);
+  });
+  it("shows marked work again when it is due again", () => {
+    const missed = (day: string) => text(toDo([client("Esha", { missed_last: true })], both("Esha"), [], [], [{ client_id: "Esha", task: "missed:2026-12-28" }], day));
+    expect([missed(now), missed("2027-01-04")]).toEqual([["Esha Rao: "], ["Esha Rao: Ask for missed check-in"]]);
   });
 });

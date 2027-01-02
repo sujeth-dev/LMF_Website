@@ -37,9 +37,9 @@ begin
       values (v_client, 25 + n, 'undisclosed', 165 + n, c.weight, 'Lose fat', '1_to_3_years', 'None (sample)', v_at, 'demo', 'gym', 'Full gym', 'morning');
     for w in 1 .. least(c.bought / 7, 12) loop
       continue when c.ends < 0 or w % c.every <> 0;
-      insert into public.check_ins (client_id, week_start, weight_kg, note, entered_by, reviewed_at, trainer_note, created_at)
+      insert into public.check_ins (client_id, week_start, weight_kg, note, entered_by, reviewed_at, created_at)
         values (v_client, private.week_of(private.today()) - 7 * w, c.weight + c.step * (c.bought / 7 - w), 'Sample note about the week.', 'client',
-          case when w > 1 then now() - make_interval(days => 7 * w - 6) end, case when w = 2 then 'Sample reply. Keep the same depth next week.' end, now() - make_interval(days => 7 * w - 5));
+          case when w > 1 then now() - make_interval(days => 7 * w - 6) end, now() - make_interval(days => 7 * w - 5));
     end loop;
     if c.coached then
       insert into public.workout_plans (client_id, trainer_id, type, content) values

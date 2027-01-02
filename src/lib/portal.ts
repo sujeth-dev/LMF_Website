@@ -1,6 +1,6 @@
 import "server-only";
 import { cache } from "react";
-import { addDays, today, weekOf } from "./format";
+import { addDays, today, weekOf, type reviewResults } from "./format";
 import type { WorkoutLog } from "./lifts";
 import { sessionClient } from "./supabase";
 
@@ -17,8 +17,9 @@ export type ClientRow = {
 };
 export type CheckIn = {
   id: string; client_id: string; week_start: string; weight_kg: number; photo_path: string | null; note: string;
-  entered_by: "client" | "trainer"; trainer_note: string | null; reviewed_at: string | null; created_at: string;
+  entered_by: "client" | "trainer"; reviewed_at: string | null; created_at: string;
 };
+export type Review = { check_in_id: string; client_id: string; result: keyof typeof reviewResults; note: string | null };
 export type WorkoutPlan = { client_id: string; type: "workout" | "diet"; content: string; file_path: string | null; updated_at: string; starts_on: string };
 export type Numbers = {
   clients: number; active: number; ending: number; missed: number; no_trainer: number; weeks_due: number; weeks_done: number; to_review: number; renewals_month: number;
@@ -58,6 +59,12 @@ export const getClient = cache(async (id: string) => {
 
 export const getCheckIns = cache(async (clientId: string) =>
   must<CheckIn[]>((await portalDb()).from("check_ins").select("*").eq("client_id", clientId).order("week_start", { ascending: false }).limit(60)));
+
+/** Newest first: of one client, or of all clients this trainer has. */
+export const getReviews = cache(async (clientId?: string) => {
+  const reviews = (await portalDb()).from("check_in_reviews").select("check_in_id,client_id,result,note");
+  return must<Review[]>((clientId ? reviews.eq("client_id", clientId) : reviews).order("reviewed_at", { ascending: false }));
+});
 
 export const getWorkoutPlans = cache(async (clientId: string) => {
   const rows = await must<WorkoutPlan[]>((await portalDb()).from("workout_plans").select("client_id,type,content,file_path,updated_at,starts_on").eq("client_id", clientId));

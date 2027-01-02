@@ -1,5 +1,6 @@
 "use client";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { ActionState, PortalAction } from "@/lib/action-state";
 
 export const toast = (detail: string) => window.dispatchEvent(new CustomEvent("lmf-toast", { detail }));
@@ -8,12 +9,14 @@ type Props = { action: PortalAction; children: React.ReactNode; className?: stri
 
 /** A form that keeps what was typed if saving fails, and says what happened. */
 export function ActionForm({ action, children, className, confirm, label }: Props) {
+  const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [state, run, pending] = useActionState<ActionState, FormData>(async (previous, data) => {
     const result = await action(previous, data);
     // Said here and not in an effect: saving often redraws the page without this form.
     if (result?.ok) toast(result.message);
-    if (result?.ok && !result.link) form.current?.reset();
+    if (result?.go) router.push(result.go);
+    if (result?.ok && !result.link && !result.go) form.current?.reset();
     return result;
   }, null);
   return (

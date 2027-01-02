@@ -38,9 +38,8 @@ export function CheckInStory({ start, checkIns }: { start: number | null; checkI
             <button type="button" aria-label="Later check-in" disabled={at === list.length - 1} onClick={() => setAt(at + 1)}>›</button>
           </div>
           <p className="stkg"><b>{kg(c.weight_kg)}</b><span>{change === 0 ? "Same as last time" : `${kg(Math.abs(change))} ${change < 0 ? "less" : "more"} than ${at ? "last time" : "at the start"}`}</span></p>
-          {c.note && <p className="stnote"><small>You wrote</small>{c.note}</p>}
-          {c.trainer_note && <p className="stnote coach"><small>Your trainer replied</small>{c.trainer_note}</p>}
-          {!c.trainer_note && <p className="note2">{c.reviewed_at ? "Your trainer has seen this." : "Your trainer has not replied yet."}</p>}
+          {c.note && <p className="stown"><small>Your note</small>{c.note}</p>}
+          <p className="note2">{c.reviewed_at ? "Reviewed by your trainer." : "Not reviewed yet."}</p>
         </div>
       </div>
       {photos.length > 1 && (

@@ -95,7 +95,7 @@ select pg_temp.is((select string_agg(name, ',' order by name) from storage.objec
 insert into public.check_ins (client_id, week_start, weight_kg, entered_by) values (pg_temp.u('21'), private.week_of(private.today()), 77.5, 'client');
 select pg_temp.denied(format('insert into public.check_ins (client_id, week_start, weight_kg, entered_by) values (%L, %L, 70, %L)', c, w, b))
   from (values (pg_temp.u('23'), private.week_of(private.today()), 'client'), (pg_temp.u('21'), private.week_of(private.today()) - 7, 'client'), (pg_temp.u('21'), private.week_of(private.today()) - 7, 'trainer')) v (c, w, b);
-select pg_temp.nothing('update public.check_ins set trainer_note = ''x''');
+select pg_temp.nothing('update public.check_ins set reviewed_at = now()');
 select pg_temp.denied('update public.check_ins set weight_kg = 60');
 insert into public.workout_logs (client_id, week_start, day, title, lifts) values (pg_temp.u('21'), private.week_of(private.today()), 6, 'Squat', '{"Back squat": 62.5}');
 select pg_temp.denied(format('insert into public.workout_logs (client_id, week_start, day, title) values (%L, %L, 1, ''x'')', c, d))
@@ -126,7 +126,13 @@ select pg_temp.ok((select weight_lost = 2.5 and days_left = 7 and status = 'acti
 -- Trainer: own clients only.
 select pg_temp.act('11');
 select pg_temp.ok((select count(*) from storage.objects) = 3 and not exists (select 1 from storage.objects where name like pg_temp.u('23') || '%'), 'trainer reads own clients'' files');
-update public.check_ins set trainer_note = 'Good', reviewed_at = now() where client_id = pg_temp.u('21') and week_start = private.week_of(private.today());
+select pg_temp.denied('update public.check_ins set trainer_note = ''x''');
+select public.review_check_in(id, 'call', ' Knee pain ') from public.check_ins where client_id = pg_temp.u('21') and week_start = private.week_of(private.today());
+select public.review_check_in(id, 'on_track', '') from public.check_ins where client_id = pg_temp.u('21') and week_start = private.week_of(private.today());
+select pg_temp.ok((select count(*) = 1 and bool_and(result = 'on_track' and note is null) from public.check_in_reviews), 'a review can be corrected');
+do $$ begin perform public.review_check_in(gen_random_uuid(), 'call', null); raise 'allowed'; exception when no_data_found then null; end $$;
+insert into public.trainer_done (client_id, task) values (pg_temp.u('21'), 'call:x');
+select pg_temp.denied(format('insert into public.trainer_done (client_id, task) values (%L, ''call:x'')', pg_temp.u('23')));
 insert into public.check_ins (client_id, week_start, weight_kg, entered_by) values (pg_temp.u('22'), private.week_of(private.today()) - 7, 75, 'trainer');
 select pg_temp.denied(format('insert into public.check_ins (client_id, week_start, weight_kg, entered_by) values (%L, %L, 70, ''trainer'')', c, private.week_of(private.today()) - d)) from (values (pg_temp.u('23'), 14), (pg_temp.u('22'), 35)) v (c, d);
 select pg_temp.nothing(format('update public.check_ins set reviewed_at = now() where client_id = %L', pg_temp.u('23')));
@@ -183,6 +189,16 @@ select pg_temp.act('12'); select pg_temp.ok((select count(*) from public.client_
 select pg_temp.act('01');
 select pg_temp.is(public.admin_add_trainer('New Coach', 'New@Example.com', '+919000000555', 'Coach', 10), 'ok', 'add trainer');
 select pg_temp.is(public.admin_add_trainer('New Coach', 'new@example.com', '+919000000556', 'Coach', 10), 'exists', 'not twice');
+
+-- Reviews and finished work stay between a client's trainer and LMF.
+select pg_temp.act('21');
+select pg_temp.ok((select count(*) from public.check_ins where reviewed_at is not null) > 0 and (select count(*) from public.check_in_reviews) = 0 and (select count(*) from public.trainer_done) = 0, 'a client sees that it was reviewed, not what was decided');
+do $$ begin perform public.review_check_in((select id from public.check_ins limit 1), 'call', null); raise 'allowed'; exception when no_data_found then null; end $$;
+select pg_temp.denied('insert into public.check_in_reviews (check_in_id, client_id, result) select id, client_id, ''call'' from public.check_ins limit 1');
+select pg_temp.act('12');
+select pg_temp.ok((select count(*) from public.check_in_reviews where client_id = pg_temp.u('21')) = 0 and (select count(*) from public.trainer_done) = 0, 'another trainer sees neither');
+select pg_temp.act('01');
+select pg_temp.ok((select count(*) from public.check_in_reviews) > 0, 'admin reads reviews');
 
 -- Ready-made plans belong to one trainer.
 select pg_temp.act('11');
