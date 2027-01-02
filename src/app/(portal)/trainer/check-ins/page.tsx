@@ -84,7 +84,7 @@ export default async function CheckIns({ searchParams }: { searchParams: Promise
             <tr key={c.id}>
               <td><b><Link href={`/trainer/clients/${c.client_id}`}>{name}</Link></b></td>
               <td>{shortDate(c.week_start)}</td>
-              <td>{!c.reviewed_at ? "" : result ? reviewResults[result] : "Reviewed"}</td>
+              <td>{!c.reviewed_at ? "" : result ? reviewResults[result] : "–"}</td>
               <td className="r"><Link className="mini" href={`/trainer/check-ins?id=${c.id}`}>{action}<span className="sr"> {name}</span></Link></td>
             </tr>
           );
